@@ -2,9 +2,9 @@ html, body, #root {
   --button-color: linear-gradient(45deg, #8c80bf, #83b2ff);
   --text-main-color: #b5b5b5;
   --text-second-color: #ffffff;
+
   height: 100vh;
   margin: 0;
   padding: 0;
   font-family: cursive, sans-serif;
-
 }

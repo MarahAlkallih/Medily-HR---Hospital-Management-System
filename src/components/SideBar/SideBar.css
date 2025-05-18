@@ -2,9 +2,10 @@
     box-sizing: border-box;
 }
 .sidebar {
-    width: 280px;
-    height: 100vh;
-    position: fixed;
+    z-index: 1;
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    position: absolute;
     right: 0;
     top: 0;
     background-color: #eeedee;
@@ -13,7 +14,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-shadow: -6px 0 10px rgba(0, 0, 0, 0.482);
+    box-shadow: -4px 0 5px rgba(101, 100, 100, 0.48);
     padding-top: 20px;
 }
 

@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import "./splash.css";
-import logo from "../../assets/medly.png";
+import logo from "../../assets/sidebar/medly.png";
 
 const SplashScreen = ({ onFinish }) => {
     useEffect(() => {

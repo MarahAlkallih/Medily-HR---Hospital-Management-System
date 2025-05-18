@@ -1,9 +1,9 @@
 import React from 'react';
-import employeeIcon from '../../assets/organization-chart.png';
-import deductionsIcon from '../../assets/Low-Price.svg';
-import rightsIcon from '../../assets/Get-Cash.svg';
-import decisionsIcon from '../../assets/Project-Management.svg';
-import proceduresIcon from '../../assets/Services.svg';
+import employeeIcon from '../../assets/sidebar/organization-chart.png';
+import deductionsIcon from '../../assets/sidebar/Low-Price.svg';
+import rightsIcon from '../../assets/sidebar/Get-Cash.svg';
+import decisionsIcon from '../../assets/sidebar/Project-Management.svg';
+import proceduresIcon from '../../assets/sidebar/Services.svg';
 
 export const SideBarData = [
   { title: "الموظفين", icon: <img src={employeeIcon} height={45} width={45} alt="الموظفين" />, link: "manageEmp" },

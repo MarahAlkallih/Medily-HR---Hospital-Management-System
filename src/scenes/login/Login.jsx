@@ -2,8 +2,8 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import "./login.css"
 import React, { useState } from "react";
-import logo from "../../assets/medly.png";
-import company from "../../assets/Company-pana 1.svg"
+import logo from "../../assets/sidebar/medly.png";
+import company from "../../assets/sidebar/Company-pana 1.svg"
 
 const Login = () => {
     const [form, setForm] = useState({

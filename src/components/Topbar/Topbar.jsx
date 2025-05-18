@@ -1,0 +1,57 @@
+import React, {useEffect} from "react";
+import {useLocation, useNavigate} from "react-router-dom";
+import "./Topbar.css";
+import profile from "../../assets/topbar/Male User.svg"
+import {useSelector} from "react-redux";
+import topbarConfig from "../../routes/topbarConfig.js";
+
+const Topbar = () => {
+
+    const navigate = useNavigate();
+    const location = useLocation();
+    const path= location.pathname;
+    const config = topbarConfig[path] ?? {
+        sectionTitle: "",
+        breadcrumbs: [],
+        tabs: [],
+    };
+
+    return (
+        <div className="topbar-container">
+            <div className="header">
+                <div className="profile">
+                    <img src={profile} alt="profile"/>
+                </div>
+                <div className="paths">
+                    {config?.paths?.map((tab, idx) => (
+                        <span key={idx}>
+                    {idx > 0 && <span className="separator">›</span>}
+                            {tab}
+                </span>
+                    ))}
+
+                </div>
+            </div>
+
+            <div className="topbar-content">
+                {config.sectionTitle && <h1 className="section-title">{config.sectionTitle}</h1>}
+                <div className="topbar-tabs">
+                    {config.tabs.length > 0 &&
+                        config.tabs.map((tab) => (
+                            <button
+                                key={tab.label}
+                                className={`tab-button ${location.pathname === tab.path ? "active" : ""}`}
+                                onClick={() => navigate(tab.path)}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+
+                </div>
+            </div>
+        </div>
+
+    );
+};
+
+export default Topbar;

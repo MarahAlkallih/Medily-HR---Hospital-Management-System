@@ -4,6 +4,7 @@ import "./Topbar.css";
 import profile from "../../assets/topbar/Male User.svg"
 import {useSelector} from "react-redux";
 import topbarConfig from "../../routes/topbarConfig.js";
+import Profile from "./Profile";
 
 const Topbar = () => {
 
@@ -16,11 +17,13 @@ const Topbar = () => {
         tabs: [],
     };
 
+
+
     return (
         <div className="topbar-container">
             <div className="header">
                 <div className="profile">
-                    <img src={profile} alt="profile"/>
+                    <Profile />
                 </div>
                 <div className="paths">
                     {config?.paths?.map((tab, idx) => (
@@ -34,7 +37,7 @@ const Topbar = () => {
             </div>
 
             <div className="topbar-content">
-                {config.sectionTitle && <h1 className="section-title">{config.sectionTitle}</h1>}
+                {config.sectionTitle && <h2  className="section-title">{config.sectionTitle}</h2>}
                 <div className="topbar-tabs">
                     {config.tabs.length > 0 &&
                         config.tabs.map((tab) => (

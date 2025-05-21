@@ -3,7 +3,7 @@ import React from 'react';
 import { Link } from "react-router-dom";
 import './SideBar.css';
 import { SideBarData } from "./SideBarData";
-import medly from '../../assets/sidebar/medly.png';
+import medly from '/medly.svg';
 function SideBar() {
     return (
         <div className="sidebar">

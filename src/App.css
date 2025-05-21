@@ -1,20 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
-
 @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&display=swap');
-
 
 html, body, #root {
   --button-color: linear-gradient(45deg, #8c80bf, #83b2ff);
-  --text-main-color: #b5b5b5;
+  --text-main-color: #000000;
   --text-second-color: #ffffff;
   --frame-background:#EDEDED;
   --sidebar-width:280px;
-  font-family: 'Noto Kufi Arabic', sans-serif !important;
 
+  font-family: 'Cairo', sans-serif;
   background-color: var(--frame-background);
   height: 100vh;
   margin: 0;
   padding: 0;
 }
-
-

@@ -4,15 +4,23 @@ import "./login.css"
 import React, { useState } from "react";
 import logo from "../../assets/sidebar/medly.png";
 import company from "../../assets/sidebar/Company-pana 1.svg"
+import {useDispatch, useSelector} from "react-redux";
+import {loginUser} from "../../features/auth/AuthSlice.js";
 
 const Login = () => {
     const [form, setForm] = useState({
         username: "",
         password: "",
     });
+    const {error , loading} = useSelector(state => state.auth);
+    const dispatch = useDispatch();
 
     const handleChange =(e)=>{
         setForm({...form, [e.target.name]: e.target.value});
+    }
+
+    const handleSubmit =()=>{
+        dispatch(loginUser(form));
     }
 
     return(
@@ -40,11 +48,12 @@ const Login = () => {
                     <div className={"box-field"}>
                         <input onChange={handleChange} value={form.username} name="username" autoComplete="username"/>
                     </div>
+                    <p color={"red"}>{error}</p>
                 </div>
 
 
                 <div className="login-button">
-                    <button className={"submit"}>
+                    <button onClick={handleSubmit} disabled={loading} className={"submit"}>
                         تسجيل الدخول
                     </button>
                 </div>

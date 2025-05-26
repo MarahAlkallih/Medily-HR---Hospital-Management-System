@@ -49,7 +49,7 @@ const Profile = () => {
                     <img src={profile} alt="profile" />
                 </div>
                 <div className="profile-info">
-                    <span>عبدالقادر</span>
+                    <span>اسم المستخدم</span>
                     <span className="arrow-icon">▾</span>
                 </div>
             </div>

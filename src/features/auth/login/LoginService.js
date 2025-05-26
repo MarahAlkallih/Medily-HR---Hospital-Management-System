@@ -6,7 +6,7 @@ const LoginService = async ( form ) => {
         return response.data;
     }
     catch (error) {
-        throw error.response?.data|| {message: "خطأ غير متوقع أثناء تسجيل الدخوب"};
+        throw error.response?.data|| {message: "خطأ غير متوقع أثناء تسجيل الدخول"};
     }
 }
 

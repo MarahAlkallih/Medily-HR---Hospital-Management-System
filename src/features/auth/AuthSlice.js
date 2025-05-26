@@ -1,12 +1,17 @@
 // features/auth/authSlice.js
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import LoginService from "./login/LoginService";
+import {setToken} from "../../app/Api.js";
 
 export const loginUser = createAsyncThunk(
     "auth/loginUser",
-    async (form, { rejectWithValue }) => {
+    async (form, { rejectWithValue}) => {
         try {
-            return await LoginService(form);
+            const response= await LoginService(form);
+            const {user, token} = response;
+            setToken(token);
+            return user;
+
         } catch (error) {
             return rejectWithValue(error.message || "فشل تسجيل الدخول");
         }

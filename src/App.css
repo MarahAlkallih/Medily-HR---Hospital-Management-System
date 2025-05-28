@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&display=swap');
 
 html, body, #root {
-  --button-color: linear-gradient(45deg, #8c80bf, #83b2ff);
+  --button-color: linear-gradient(45deg,#E38EE9, #8C80BF);
   --text-main-color: #000000;
   --text-second-color: #ffffff;
   --frame-background:#EDEDED;

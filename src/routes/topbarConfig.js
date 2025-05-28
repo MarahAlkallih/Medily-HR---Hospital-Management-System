@@ -1,6 +1,6 @@
 // routes/topbarConfig.js
 const topbarConfig = {
-    "/": {
+    "/login": {
         sectionTitle: "إضافة موظف",
         paths: ["الموظفين", "إضافة موظف"],
         tabs: [

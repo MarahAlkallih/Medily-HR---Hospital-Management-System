@@ -1,0 +1,29 @@
+.input-form {
+  border-radius: 40px;
+  border: 1px solid gray; 
+  width: 220px;
+  height: 40px;
+  padding: 10px;
+  margin: 10px;
+  outline: none; 
+}
+
+.text {
+  color: rgb(132, 131, 133);
+  margin-right: 28px;
+}
+.select-form{
+   border-radius: 40px;
+  border: 1px solid gray;
+  width: 220px;
+  height: 40px;
+  padding: 10px;
+  margin: 10px;
+  font-size: 14px;
+  background-color: white;
+  appearance: none;     
+
+  background-position: right 10px center;
+  background-size: 16px;
+
+}

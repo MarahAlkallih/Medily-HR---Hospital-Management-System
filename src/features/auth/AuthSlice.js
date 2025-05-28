@@ -1,14 +1,14 @@
 // features/auth/authSlice.js
-import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import LoginService from "./login/LoginService";
-import {setToken} from "../../app/Api.js";
+import { setToken } from "../../app/Api.js";
 
 export const loginUser = createAsyncThunk(
     "auth/loginUser",
-    async (form, { rejectWithValue}) => {
+    async (form, { rejectWithValue }) => {
         try {
-            const response= await LoginService(form);
-            const {user, token} = response;
+            const response = await LoginService(form);
+            const { user, token } = response;
             setToken(token);
             return user;
 
@@ -22,12 +22,14 @@ const authSlice = createSlice({
     name: "auth",
     initialState: {
         user: null,
+
         loading: false,
         error: null,
     },
     reducers: {
         logout: (state) => {
             state.user = null;
+
         },
     },
     extraReducers: (builder) => {
@@ -39,13 +41,16 @@ const authSlice = createSlice({
             .addCase(loginUser.fulfilled, (state, action) => {
                 state.loading = false;
                 state.user = action.payload;
+
             })
             .addCase(loginUser.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
+
             });
     },
 });
+
 
 export const { logout } = authSlice.actions;
 export default authSlice.reducer;

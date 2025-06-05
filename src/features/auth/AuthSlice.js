@@ -1,3 +1,4 @@
+
 // features/auth/authSlice.js
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import LoginService from "./login/LoginService";
@@ -10,7 +11,7 @@ export const loginUser = createAsyncThunk(
             const response = await LoginService(form);
             const { user, token } = response;
             setToken(token);
-            return user;
+            return {user,token};
 
         } catch (error) {
             return rejectWithValue(error.message || "فشل تسجيل الدخول");
@@ -18,18 +19,38 @@ export const loginUser = createAsyncThunk(
     }
 );
 
+export const checkAuth = createAsyncThunk(
+    "auth/checkAuth",
+    async (_, thunkAPI) => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            setToken(token);
+            return { token };
+        } else {
+            throw new Error("No token found");
+        }
+    }
+);
+
+
+
 const authSlice = createSlice({
     name: "auth",
     initialState: {
         user: null,
-
-        loading: false,
+        token: null,
+        loading: true,
         error: null,
+        isAuthenticated: false,
     },
     reducers: {
         logout: (state) => {
             state.user = null;
-
+            state.token = null;
+            state.loading = false;
+            state.error = null;
+            state.isAuthenticated = false;
+            setToken(null)
         },
     },
     extraReducers: (builder) => {
@@ -37,18 +58,35 @@ const authSlice = createSlice({
             .addCase(loginUser.pending, (state) => {
                 state.loading = true;
                 state.error = null;
+                state.token = null;
+                state.isAuthenticated = false;
             })
             .addCase(loginUser.fulfilled, (state, action) => {
                 state.loading = false;
-                state.user = action.payload;
-
+                state.user = action.payload.user;
+                state.token = action.payload.token;
+                state.isAuthenticated = true;
             })
             .addCase(loginUser.rejected, (state, action) => {
                 state.loading = false;
+                state.user = null;
+                state.token = null;
                 state.error = action.payload;
-
+                state.isAuthenticated = false;
+            })
+            .addCase(checkAuth.fulfilled, (state, action) => {
+                state.token = action.payload.token;
+                state.isAuthenticated = true;
+                state.loading = false;
+            })
+            .addCase(checkAuth.rejected, (state) => {
+                state.token = null;
+                state.user = null;
+                state.isAuthenticated = false;
+                state.loading = false;
             });
-    },
+    }
+
 });
 
 

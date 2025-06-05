@@ -4,7 +4,6 @@
   width: 220px;
   height: 40px;
   padding: 10px;
-  margin: 10px;
   outline: none; 
 }
 
@@ -18,11 +17,9 @@
   width: 220px;
   height: 40px;
   padding: 10px;
-  margin: 10px;
   font-size: 14px;
   background-color: white;
-  appearance: none;     
-
+  appearance: none;
   background-position: right 10px center;
   background-size: 16px;
 

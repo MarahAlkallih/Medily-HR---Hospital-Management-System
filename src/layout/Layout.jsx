@@ -18,6 +18,7 @@ const Layout = () => {
             <div className="main-content">
                     <Topbar className="topbar" />
                     <Outlet/>
+
                 <div className="page-content">
                     {/* <ProtectedRoute>
 

@@ -1,4 +1,5 @@
 .topbar-container {
+    height: var(--topbar-height);
     width: calc(100% - var(--sidebar-width) + 70px);
     position: fixed;
     top: 0;

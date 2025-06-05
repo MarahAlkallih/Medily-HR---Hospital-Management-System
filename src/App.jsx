@@ -13,7 +13,7 @@ function App() {
   useEffect(() => {
 
   },[
-
+ user
   ])
 
   return splash?(

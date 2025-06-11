@@ -7,7 +7,7 @@ const initialState = {
 }
 
 const topbarSlice = createSlice({
-    name:"topbar",
+    name:"login",
     initialState,
     reducers: {
         setTopbar: (state, action) => {

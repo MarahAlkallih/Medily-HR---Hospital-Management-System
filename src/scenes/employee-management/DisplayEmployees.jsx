@@ -44,7 +44,7 @@ const fakeEmployees = [
     department: "مهندس برمجيات",
     type:"فئة أولى",
     date:"1/1/2020",
-    phone: "0912345678",
+    phone: "09123tt45678",
     mainsalary:"30000"
   },
  

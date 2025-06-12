@@ -48,7 +48,7 @@ const Login = () => {
                     <div className={"box-field"}>
                         <input onChange={handleChange} value={form.username} name="username" autoComplete="username"/>
                     </div>
-                    <p color={"red"}>{error}</p>
+                    <p className={"error"} color={"red"}>{error}</p>
                 </div>
 
 

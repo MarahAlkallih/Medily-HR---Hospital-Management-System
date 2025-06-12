@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import profile from '../../assets/topbar/Male User.svg';
+import { IoChevronDown, IoChevronUp } from "react-icons/io5";
 import './Profile.css';
 
 const Profile = () => {
@@ -50,7 +51,17 @@ const Profile = () => {
                 </div>
                 <div className="profile-info">
                     <span>اسم المستخدم</span>
-                    <span className="arrow-icon">▾</span>
+                    <span className="arrow-icon">    {isVisible ?
+                        <IoChevronUp style={{
+                        color:"white",
+                        width:"25px",
+                        height:"25px"
+                    }} className="icon" /> :
+                        <IoChevronDown style={{
+                            color:"white",
+                            width:"25px",
+                            height:"25px"
+                        }} className="icon" />}</span>
                 </div>
             </div>
 

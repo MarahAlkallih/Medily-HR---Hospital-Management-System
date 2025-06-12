@@ -51,30 +51,8 @@ const fakeEmployees = [
 ];
 
 const DisplayEmployees=()=>{
-  const [employees, setEmployees] = useState(fakeEmployees);
- 
     return <div>
-       
-     <DataGrid
-  className="grid"
-  rows={employees}
-  columns={columns}
-  pageSize={5}
-  localeText={{
-    noRowsLabel: 'لا يوجد موظفين لعرضهم',
-    footerRowSelected: count => `${count.toLocaleString()} صف مختار`,
-    columnMenuLabel: 'القائمة',
-    columnMenuShowColumns: 'إظهار الأعمدة',
-    columnMenuFilter: 'فلترة',
-    columnMenuHideColumn: 'إخفاء',
-    columnMenuUnsort: 'إلغاء الفرز',
-    columnMenuSortAsc: 'فرز تصاعدي',
-    columnMenuSortDesc: 'فرز تنازلي',
-  }}
-/>
-
-  
-  
+        Display emp
     </div>
 
 }

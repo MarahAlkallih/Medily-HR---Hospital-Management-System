@@ -43,26 +43,3 @@
   cursor: pointer;
   margin: 16px;
 }
-.grid {
-  direction: rtl;
-  font-family: 'Cairo', sans-serif;
-}
-
-
-.grid .MuiDataGrid-columnHeaders {
- font-family: 'Cairo', sans-serif;
-  font-weight: bold;
-  font-size: 16px;
-  text-align: center;
-}
-
-
-.grid .MuiDataGrid-cell {
-  font-family: 'Cairo', sans-serif;
-  text-align: center;
-  font-size: 15px;
-}
-
-.grid .MuiDataGrid-row {
-  direction: rtl;
-}

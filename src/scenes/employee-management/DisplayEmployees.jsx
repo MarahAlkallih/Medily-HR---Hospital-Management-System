@@ -1,4 +1,55 @@
 import React from "react";
+import { useState } from "react";
+import { DataGrid } from "@mui/x-data-grid";
+import { IconButton } from "@mui/material";
+import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+import './Employee.css';
+const columns = [
+  { field: "firstname", headerName: "الاسم الأول ", flex: 1, align: "center", headerAlign: "center" },
+  { field: "lastname", headerName: "الاسم الأخير ", flex: 1, align: "center", headerAlign: "center" },
+  { field: "department", headerName: "الوظيفة", flex: 1, align: "center", headerAlign: "center" },
+  { field: "type", headerName: "الفئة", flex: 1, align: "center", headerAlign: "center" },
+  { field: "date", headerName: "تاريخ التعيين", flex: 1, align: "center", headerAlign: "center" },
+  { field: "phone", headerName: "رقم الهاتف", flex: 1, align: "center", headerAlign: "center" },
+  { field: "mainsalary", headerName: "الراتب الأساسي", flex: 1, align: "center", headerAlign: "center" },
+  {
+    field: "actions",
+    headerName: "إجراءات",
+    flex: 1,
+    align: "center",
+    headerAlign: "center",
+    renderCell: (params) => (
+      <>
+        <IconButton onClick={() => alert("تعديل الموظف")} color="grey">
+          <EditIcon />
+        </IconButton>
+        <IconButton onClick={() => alert("حذف الموظف")} color="grey">
+          <DeleteIcon />
+        </IconButton>
+        <IconButton onClick={()=>alert("عرض بيانات الموظف")  } color="#8C80BF">
+          <ArrowCircleLeftIcon/>
+        </IconButton>
+      </>
+    ),
+  },
+];
+
+const fakeEmployees = [
+  {
+    id: 1,
+    firstname:"منى",
+    lastname: " دخيل",
+    department: "مهندس برمجيات",
+    type:"فئة أولى",
+    date:"1/1/2020",
+    phone: "09123tt45678",
+    mainsalary:"30000"
+  },
+ 
+];
+
 const DisplayEmployees=()=>{
     return <div>
         Display emp

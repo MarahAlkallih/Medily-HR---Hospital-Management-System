@@ -9,9 +9,9 @@ export const loginUser = createAsyncThunk(
     async (form, { rejectWithValue }) => {
         try {
             const response = await LoginService(form);
-            const { user, token } = response;
+            const { token } = response;
             setToken(token);
-            return {user,token};
+            return {token};
 
         } catch (error) {
             return rejectWithValue(error.message || "فشل تسجيل الدخول");
@@ -37,7 +37,6 @@ export const checkAuth = createAsyncThunk(
 const authSlice = createSlice({
     name: "auth",
     initialState: {
-        user: null,
         token: null,
         loading: true,
         error: null,
@@ -45,7 +44,6 @@ const authSlice = createSlice({
     },
     reducers: {
         logout: (state) => {
-            state.user = null;
             state.token = null;
             state.loading = false;
             state.error = null;
@@ -63,13 +61,11 @@ const authSlice = createSlice({
             })
             .addCase(loginUser.fulfilled, (state, action) => {
                 state.loading = false;
-                state.user = action.payload.user;
                 state.token = action.payload.token;
                 state.isAuthenticated = true;
             })
             .addCase(loginUser.rejected, (state, action) => {
                 state.loading = false;
-                state.user = null;
                 state.token = null;
                 state.error = action.payload;
                 state.isAuthenticated = false;
@@ -81,7 +77,6 @@ const authSlice = createSlice({
             })
             .addCase(checkAuth.rejected, (state) => {
                 state.token = null;
-                state.user = null;
                 state.isAuthenticated = false;
                 state.loading = false;
             });

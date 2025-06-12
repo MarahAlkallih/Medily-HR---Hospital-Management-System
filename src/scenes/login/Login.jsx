@@ -46,7 +46,7 @@ const Login = () => {
                         <p>كلمة السر</p>
                     </div>
                     <div className={"box-field"}>
-                        <input onChange={handleChange} value={form.username} name="username" autoComplete="username"/>
+                        <input onChange={handleChange} value={form.password} name="password" autoComplete="password"/>
                     </div>
                     <p className={"error"} color={"red"}>{error}</p>
                 </div>

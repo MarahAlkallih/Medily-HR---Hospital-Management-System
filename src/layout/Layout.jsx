@@ -9,13 +9,16 @@ import AddEmployee from "../scenes/employee-management/AddEmployee.jsx"
 import DisplayEmployees from '../scenes/employee-management/DisplayEmployees.jsx';
 const Layout = () => {
     const currentPage = useSelector((state) => state.employeespage.currentPage);
+    const collapsed = useSelector((state)=> state.sidebar.collapsed);
 
     return (
         <div className="layout">
-            <div className="sidebar">
                 <SideBar />
-            </div>
-            <div className="main-content">
+            <div className="main-content"
+            style={{
+                marginRight: collapsed ? "70px" : "250px",
+                transition: "margin-right 0.3s ease"
+            }}>
                     <Topbar className="topbar" />
                     <Outlet/>
 

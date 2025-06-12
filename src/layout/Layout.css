@@ -21,6 +21,8 @@
     flex-direction: column;
     background-color: #f7f7f9;
     overflow: hidden;
+    transition: margin-right 0.3s ease;
+    margin-right: var(--sidebar-width);
     
 }
 
@@ -38,9 +40,8 @@
 }
 
 .page-content {
-    width: calc(100% - var(--sidebar-width));
-    margin-top: var(--topbar-height);
 
+    margin-top: var(--topbar-height);
     flex: 1;
     padding: 1rem;
     overflow-y: auto;

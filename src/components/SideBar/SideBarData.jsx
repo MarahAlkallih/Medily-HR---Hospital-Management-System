@@ -6,9 +6,9 @@ import decisionsIcon from '../../assets/sidebar/Project-Management.svg';
 import proceduresIcon from '../../assets/sidebar/Services.svg';
 
 export const SideBarData = [
-  { title: "الموظفين", icon: <img src={employeeIcon} height={45} width={45} alt="الموظفين" />, link: "manageEmp" },
-  { title: "الخصومات", icon: <img src={deductionsIcon} height={45} width={45} alt="الخصومات" />, link: "deducation" },
-  { title: "المستحقات", icon: <img src={rightsIcon} height={45} width={45} alt="المستحقات" />, link: "rights" },
-  { title: "القرارات", icon: <img src={decisionsIcon} height={45} width={45} alt="القرارات" />, link: "decisions" },
-  { title: "الاجراءات", icon: <img src={proceduresIcon} height={45} width={45} alt="الاجراءات" />, link: "procedures" }
+  { title: "إدارة الموظفين", icon: <img src={employeeIcon} height={30} width={30} alt="الموظفين" />, link: "manageEmp" },
+  { title: "إدارة الخصومات", icon: <img src={deductionsIcon} height={30} width={30} alt="الخصومات" />, link: "deducation" },
+  { title: " إدارة المستحقات", icon: <img src={rightsIcon} height={30} width={30} alt="المستحقات" />, link: "rights" },
+  { title: "إدارة القرارات", icon: <img src={decisionsIcon} height={30} width={30} alt="القرارات" />, link: "decisions" },
+  { title: "الاجراءات", icon: <img src={proceduresIcon} height={30} width={30} alt="الاجراءات" />, link: "procedures" }
 ];

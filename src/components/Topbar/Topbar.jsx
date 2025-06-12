@@ -19,11 +19,13 @@ const Topbar = () => {
         breadcrumbs: [],
         tabs: [],
     };
-
-
+    const collapsed = useSelector((state) => state.sidebar.collapsed);
 
     return (
-        <div className="topbar-container">
+        <div className="topbar-container"
+        style={{
+            width: !collapsed ? "calc(100% - var(--sidebar-width) + 70px)":"100%"
+        }}>
             <div className="header">
                 <div className="profile">
                     <Profile />

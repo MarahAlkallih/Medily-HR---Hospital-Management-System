@@ -1,30 +1,53 @@
-
-import React from 'react';
-import { Link } from "react-router-dom";
+import React, {useEffect, useState} from 'react';
+import { Link, useLocation } from "react-router-dom";
 import './SideBar.css';
 import { SideBarData } from "./SideBarData";
 import medly from '/medly.svg';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import {toggleSidebar} from "../../features/layout/sidebar/SidebarSlice.js";
+import {useDispatch, useSelector} from "react-redux";
+
 function SideBar() {
+    const location = useLocation();
+    const collapsed = useSelector((state) => state.sidebar.collapsed);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        document.documentElement.style.setProperty('--sidebar-width', collapsed ? '70px' : '240px');
+    }, [collapsed]);
+
     return (
-        <div className="sidebar">
+        <div className={`sidebar ${collapsed ? 'collapsed' : ''}`}>
+            <button className="toggle-btn" onClick={() => dispatch(toggleSidebar())}>
+                {collapsed ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
+            </button>
+
             <div className="sidebar-header">
                 <img src={medly} className="logo" alt="logo" />
             </div>
 
             <ul className="sidebar-list">
-                {SideBarData.map((val, key) => (
-                    <li className="sidebar-item" key={key}>
-                        <Link to={val.link} className="sidebar-link">
-                            <div className="icon">{val.icon}</div>
-                            <div className="title">{val.title}</div>
-                        </Link>
-                    </li>
-                ))}
+                {SideBarData.map((val, key) => {
+                    const isActive = location.pathname.includes(val.link);
+                    return (
+                        <li
+                            className={`sidebar-item ${isActive ? "selected" : ""}`}
+                            key={key}
+                        >
+                            <Link to={val.link} className="sidebar-link">
+                                <div className="icon">{val.icon}</div>
+                                {!collapsed && <div className="title">{val.title}</div>}
+                            </Link>
+                        </li>
+                    );
+                })}
             </ul>
 
-            <div className="sidebar-footer">
-                جميع الحقوق محفوظة © 2025
-            </div>
+            {!collapsed && (
+                <div className="sidebar-footer">
+                    جميع الحقوق محفوظة © 2025
+                </div>
+            )}
         </div>
     );
 }

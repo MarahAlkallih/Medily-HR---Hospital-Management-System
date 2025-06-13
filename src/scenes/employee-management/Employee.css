@@ -1,7 +1,7 @@
 .content {
   background-color: white;
   box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.2), 0 4px 2px 0 rgba(0, 0, 0, 0.19);
-  margin-top: 3%;
+
   border-radius: 15px;
   direction: rtl;
   display: flex;

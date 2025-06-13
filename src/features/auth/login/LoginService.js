@@ -2,7 +2,7 @@ import api from "../../../app/Api.js"
 
 const LoginService = async ( form ) => {
     try{
-        const response = await api.post("/login", form);
+        const response = await api.post("auth/login", form);
         return response.data;
     }
     catch (error) {

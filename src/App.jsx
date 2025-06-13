@@ -1,17 +1,31 @@
-import * as React from 'react'
-import './App.css'
-import SplashScreen from "./scenes/splash/SplashScreen.jsx"
+// App.jsx
+import React, { useEffect, useState } from 'react';
+import './App.css';
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { checkAuth } from "./features/auth/AuthSlice.js";
+import SplashScreen from "./scenes/splash/SplashScreen.jsx";
 import Layout from "./layout/Layout.jsx";
-import Login from "./scenes/login/Login.jsx"
-import {useDispatch, useSelector} from "react-redux";
-import {useEffect} from "react";
-import {checkAuth} from "./features/auth/AuthSlice.js";
-function App() {
-    const [splash, setSplash] = React.useState(true);
-    const [showConnectionMessage, setShowConnectionMessage] = React.useState(false);
+import Login from "./scenes/login/Login.jsx";
+import ProtectedRoute from "./components/ProtectedRouter.jsx";
+import AddEmployee from "./scenes/employee-management/AddEmployee.jsx";
+import DisplayEmployees from "./scenes/employee-management/DisplayEmployees.jsx";
+import AddDecision from "./scenes/decision/AddDecision.jsx";
+import DisplayDecisions from "./scenes/decision/DisplayDecisions.jsx";
+import AddDeduction from "./scenes/deduction/AddDeduction.jsx";
+import DisplayDeductions from "./scenes/deduction/DisplayDeductions.jsx";
+import AddRight from "./scenes/rights/AddRight.jsx";
+import DisplayRights from "./scenes/rights/DisplayRights.jsx";
+import SalaryOverview from "./scenes/procedures/SalaryOverview.jsx";
+import EmployeeSalaryDetails from "./scenes/procedures/EmployeeSalaryDetails.jsx";
+import AddAdmins from "./scenes/Admins/AddAdmins.jsx";
+import ViewAdmins from "./scenes/Admins/ViewAdmins.jsx";
 
+function App() {
+    const [splash, setSplash] = useState(true);
+    const [showConnectionMessage, setShowConnectionMessage] = useState(false);
     const dispatch = useDispatch();
-    const { isAuthenticated, loading } = useSelector((state) => state.auth);
+    const { loading } = useSelector((state) => state.auth);
 
     useEffect(() => {
         dispatch(checkAuth());
@@ -23,7 +37,7 @@ function App() {
         return () => clearTimeout(timer);
     }, [dispatch]);
 
-    if (loading) {
+    if (loading || splash) {
         return (
             <SplashScreen onFinish={() => setSplash(false)}>
                 {showConnectionMessage && (
@@ -35,9 +49,59 @@ function App() {
         );
     }
 
-    return isAuthenticated ? <Layout /> : <Login />;
+    return (
+        <Routes>
+            <Route path="/login" element={<Login />} />
+
+            <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+                {/* employees */}
+                <Route path="employees">
+                    <Route index element={<Navigate to="list" />} />
+                    <Route path="list" element={<DisplayEmployees />} />
+                    <Route path="add" element={<AddEmployee />} />
+                </Route>
+
+                {/* decisions */}
+                <Route path="decisions">
+                    <Route index element={<Navigate to="list" />} />
+                    <Route path="list" element={<DisplayDecisions />} />
+                    <Route path="add" element={<AddDecision />} />
+                </Route>
+
+                {/* deductions */}
+                <Route path="deductions">
+                    <Route index element={<Navigate to="list" />} />
+                    <Route path="list" element={<DisplayDeductions />} />
+                    <Route path="add" element={<AddDeduction />} />
+                </Route>
+
+                {/* rights */}
+                <Route path="rights">
+                    <Route index element={<Navigate to="list" />} />
+                    <Route path="list" element={<DisplayRights />} />
+                    <Route path="add" element={<AddRight />} />
+                </Route>
+
+                {/* procedures */}
+                <Route path="procedures">
+                    <Route path="salaries" element={<SalaryOverview />} />
+                    <Route path="employee/:id" element={<EmployeeSalaryDetails />} />
+                </Route>
+
+                {/* admins */}
+                <Route path={"admins"}>
+                    <Route index element={<Navigate to="list" />} />
+                    <Route path="list" element={<ViewAdmins />} />
+                    <Route path="add" element={<AddAdmins />} />
+                </Route>
+
+
+                <Route index element={<Navigate to="/employees/list" replace />} />
+            </Route>
+
+            <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+    );
 }
 
-
-
-export default App
+export default App;

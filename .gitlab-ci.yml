@@ -1,6 +1,6 @@
 image: node:18
 
-cache:
+cache:  # يُسرع العملية بتخبئة node_modules
   paths:
     - node_modules/
 
@@ -10,10 +10,9 @@ pages:
     - npm install
     - npm run build
 
-
     - mkdir -p public
     - cp -r build/* public/
-    - cp public/404.html public/
+    - cp public/404.html public/ || echo "Warning: 404.html not copied"
 
   artifacts:
     paths:

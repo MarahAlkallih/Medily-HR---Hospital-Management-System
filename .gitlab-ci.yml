@@ -12,7 +12,7 @@ pages:
 
     - mkdir -p public
     - cp -r build/* public/
-    - cp public/404.html public/ || echo "Warning: 404.html not copied"
+    - cp public/404.html public/ 
 
   artifacts:
     paths:

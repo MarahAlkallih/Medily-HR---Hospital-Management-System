@@ -75,10 +75,13 @@ const ViewAdmins = () => {
     const handleDelete = async () => {
         if (!selectedAdmin) return;
         try {
-            await dispatch(removeAdmin(selectedAdmin.id));
+            await dispatch(removeAdmin(selectedAdmin.id)).unwrap();
             toast.success("تم حذف المشرف بنجاح");
-        } catch {
-            toast.error("فشل في حذف المشرف");
+
+
+            dispatch(getAllAdmins());
+        } catch (error) {
+            toast.error(error.message || "فشل في حذف المشرف");
         } finally {
             setOpenDeleteDialog(false);
             handleCloseMenu();
@@ -92,15 +95,18 @@ const ViewAdmins = () => {
             id: selectedAdmin.id,
             name: selectedAdmin.name,
             username: selectedAdmin.username,
-            role_id: newRole,
+            role: roles.find(r => r.id === newRole),
             password: selectedAdmin.password || "",
         };
 
         try {
-            await dispatch(updateAdmin(updatedAdmin));
+            await dispatch(updateAdmin(updatedAdmin)).unwrap();
             toast.success("تم تعديل دور المشرف بنجاح");
-        } catch {
-            toast.error("فشل في تعديل الدور");
+
+
+            dispatch(getAllAdmins());
+        } catch (error) {
+            toast.error(error.message || "فشل في تعديل الدور");
         } finally {
             setOpenRoleDialog(false);
             handleCloseMenu();
@@ -115,14 +121,8 @@ const ViewAdmins = () => {
             field: "role",
             headerName: "الدور",
             flex: 1,
-
-            valueGetter: (params) => {
-                if (!params || !params.row) return "غير معروف";
-                const role = roles.find((r) => r.id === params.row.role_id);
-                return role ? role.name : "غير معروف";
-            },
+            valueGetter: (params) => params?.row?.role_name || "غير معروف",
             renderCell: (params) => {
-
                 const roleName = params.value || "غير معروف";
                 const icon =
                     roleName === "super" ? (
@@ -157,6 +157,9 @@ const ViewAdmins = () => {
     return (
         <ThemeProvider theme={rtlTheme}>
             <Box m={3} dir="rtl">
+                <Typography variant="h4" gutterBottom fontWeight="bold" textAlign="right">
+                    قائمة المشرفين
+                </Typography>
 
                 {loading ? (
                     <Skeleton
@@ -200,7 +203,6 @@ const ViewAdmins = () => {
                     </Box>
                 )}
 
-
                 <Menu
                     anchorEl={anchorEl}
                     open={Boolean(anchorEl)}
@@ -210,7 +212,7 @@ const ViewAdmins = () => {
                 >
                     <MenuItem
                         onClick={() => {
-                            setNewRole(selectedAdmin?.role_id || "");
+                            setNewRole(selectedAdmin?.role?.id || "");
                             setOpenRoleDialog(true);
                             handleCloseMenu();
                         }}

@@ -8,8 +8,8 @@ const api = axios.create({
     timeout: 5000,
     headers: {
         Accept: "application/json",
-        "Content-Type": "application/json", // أضف هذا السطر
-        "ngrok-skip-browser-warning": "any-value" // حل لمشكلة ngrok
+        "Content-Type": "application/json",
+        "ngrok-skip-browser-warning": "any-value"
     }
 });
 

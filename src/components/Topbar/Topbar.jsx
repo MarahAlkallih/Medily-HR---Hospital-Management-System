@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate,useParams } from "react-router-dom";
 import "./Topbar.css";
 import profile from "../../assets/topbar/Male User.svg"
 import { useSelector } from "react-redux";
@@ -7,18 +7,44 @@ import topbarConfig from "../../routes/topbarConfig.js";
 import Profile from "../profile/Profile.jsx";
 import { useDispatch } from "react-redux";
 import { setEmployeePage } from "../../features/employees/EmployeesPageSlice.js";
+const fillParams = (path, params) => {
+    let result = path;
+    for (const key in params) {
+        result = result.replace(`:${key}`, params[key]);
+    }
+    return result;
+};
 
 const Topbar = () => {
     const dispatch = useDispatch();
-
+    const params = useParams();
     const navigate = useNavigate();
     const location = useLocation();
     const path = location.pathname;
-    const config = topbarConfig[path] ?? {
+ const getMatchedConfig = () => {
+    for (const key in topbarConfig) {
+        const pattern = new RegExp("^" + key.replace(/:\w+/g, "[^/]+") + "$");
+        if (pattern.test(path)) {
+            return {
+                ...topbarConfig[key],
+                pattern: key, 
+            };
+        }
+    }
+    return {
         sectionTitle: "",
-        breadcrumbs: [],
+        paths: [],
         tabs: [],
+        pattern: "",
     };
+};
+
+const config = getMatchedConfig();
+    // const config = topbarConfig[path] ?? {
+    //     sectionTitle: "",
+    //     breadcrumbs: [],
+    //     tabs: [],
+    // };
     const collapsed = useSelector((state) => state.sidebar.collapsed);
 
     return (
@@ -44,25 +70,28 @@ const Topbar = () => {
             <div className="topbar-content">
                 {config.sectionTitle && <h2 className="section-title">{config.sectionTitle}</h2>}
                 <div className="topbar-tabs">
-                    {config.tabs.length > 0 &&
-                        config.tabs.map((tab) => (
-                            <button
-                                key={tab.label}
-                                className={`tab-button ${location.pathname === tab.path ? "active" : ""}`}
-                                onClick={() => {
-                                    navigate(tab.path);
+                 {config.tabs.length > 0 &&
+  config.tabs.map((tab) => {
+    const finalPath = tab.path.includes(":") ? fillParams(tab.path, params) : tab.path;
+    return (
+      <button
+        key={tab.label}
+        className={`tab-button ${location.pathname === finalPath ? "active" : ""}`}
+        onClick={() => {
+          navigate(finalPath);
 
-                                 if (tab.path.includes("add")) {
-                                        dispatch(setEmployeePage("add"));
-                                    } else if (tab.path.includes("list")) {
-                                        dispatch(setEmployeePage("list"));
-                                    }
-                                }}
+          if (tab.path.includes("add")) {
+            dispatch(setEmployeePage("add"));
+          } else if (tab.path.includes("list")) {
+            dispatch(setEmployeePage("list"));
+          }
+        }}
+      >
+        {tab.label}
+      </button>
+    );
+  })}
 
-                            >
-                                {tab.label}
-                            </button>
-                        ))}
 
                 </div>
             </div>

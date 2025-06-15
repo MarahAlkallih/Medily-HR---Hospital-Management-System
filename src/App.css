@@ -3,6 +3,8 @@
 
 html, body, #root {
   --button-color: linear-gradient(45deg,#E38EE9, #8C80BF);
+  --lelac-color:#E38EE9;
+  --purble:#8C80BF;
   --text-main-color: #000000;
   --text-second-color: #ffffff;
   --frame-background:#EDEDED;

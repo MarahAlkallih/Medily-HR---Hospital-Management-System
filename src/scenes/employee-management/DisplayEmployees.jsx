@@ -5,8 +5,37 @@ import { IconButton } from "@mui/material";
 import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { useNavigate } from "react-router-dom";
 import './Employee.css';
-const columns = [
+
+
+const fakeEmployees = [
+  {
+    id: 1,
+    firstname:"منى",
+    lastname: " دخيل",
+    department: "مهندس برمجيات",
+    type:"فئة أولى",
+    date:"1/1/2020",
+    phone: "09123tt45678",
+    mainsalary:"30000"
+  },
+   {
+    id: 2,
+    firstname:"مرح",
+    lastname: " القليح",
+    department: "مهندس برمجيات",
+    type:"فئة أولى",
+    date:"1/1/2020",
+    phone: "09123tt45678",
+    mainsalary:"30000"
+  },
+ 
+];
+
+const DisplayEmployees=()=>{
+  const navigate = useNavigate();
+  const columns = [
   { field: "firstname", headerName: "الاسم الأول ", flex: 1, align: "center", headerAlign: "center" },
   { field: "lastname", headerName: "الاسم الأخير ", flex: 1, align: "center", headerAlign: "center" },
   { field: "department", headerName: "الوظيفة", flex: 1, align: "center", headerAlign: "center" },
@@ -28,31 +57,32 @@ const columns = [
         <IconButton onClick={() => alert("حذف الموظف")} color="grey">
           <DeleteIcon />
         </IconButton>
-        <IconButton onClick={()=>alert("عرض بيانات الموظف")  } color="#8C80BF">
+        <IconButton onClick={()=>navigate(`/employees/${params.row.id}`)  } color="#8C80BF">
           <ArrowCircleLeftIcon/>
         </IconButton>
       </>
     ),
   },
 ];
-
-const fakeEmployees = [
-  {
-    id: 1,
-    firstname:"منى",
-    lastname: " دخيل",
-    department: "مهندس برمجيات",
-    type:"فئة أولى",
-    date:"1/1/2020",
-    phone: "09123tt45678",
-    mainsalary:"30000"
-  },
  
-];
-
-const DisplayEmployees=()=>{
     return <div>
-        Display emp
+        <DataGrid
+         className="grid"
+         rows={fakeEmployees}
+         columns={columns}
+         pageSize={5}
+         localeText={{
+           noRowsLabel: 'لا يوجد موظفين لعرضهم',
+           footerRowSelected: count => `${count.toLocaleString()} صف مختار`,
+           columnMenuLabel: 'القائمة',
+           columnMenuShowColumns: 'إظهار الأعمدة',
+           columnMenuFilter: 'فلترة',
+           columnMenuHideColumn: 'إخفاء',
+           columnMenuUnsort: 'إلغاء الفرز',
+           columnMenuSortAsc: 'فرز تصاعدي',
+           columnMenuSortDesc: 'فرز تنازلي',
+         }}
+       />
     </div>
 
 }

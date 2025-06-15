@@ -1,12 +1,13 @@
-image: node:16
+image: node:18
 
 pages:
+  stage: deploy
   script:
     - npm install
     - npm run build
-    - cp -r build public
+    - mv build public
   artifacts:
     paths:
       - public
   only:
-    - main
+    - mai

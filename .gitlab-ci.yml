@@ -5,9 +5,10 @@ pages:
   script:
     - npm install
     - npm run build
+    - cp public/404.html build/
     - mv build public
   artifacts:
     paths:
       - public
   only:
-    - mai
+    - main

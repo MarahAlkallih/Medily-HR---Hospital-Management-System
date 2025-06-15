@@ -18,6 +18,22 @@ const topbarConfig = {
             { label: "إضافة موظف", path: "/employees/add" },
         ],
     },
+    "/employees/:id": {
+    sectionTitle: "تفاصيل الموظف",
+    paths: ["الموظفين", "تفاصيل الموظف"],
+    tabs: [
+        { label: "تفاصيل الموظف", path: "/employees/:id" },
+        { label: "تعديل ", path: "/employees/:id/edit" },
+    ],
+},
+   "/employees/:id/edit": {
+    sectionTitle: "تعديل",
+    paths: ["الموظفين", "تعديل"],
+    tabs: [
+        { label: "تفاصيل الموظف", path: "/employees/:id" },
+        { label: "تعديل ", path: "/employees/:id/edit" },
+    ],
+},
 
     // ================== decision ==================
     "/decisions/list": {

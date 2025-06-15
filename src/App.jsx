@@ -20,6 +20,8 @@ import SalaryOverview from "./scenes/procedures/SalaryOverview.jsx";
 import EmployeeSalaryDetails from "./scenes/procedures/EmployeeSalaryDetails.jsx";
 import AddAdmins from "./scenes/Admins/AddAdmins.jsx";
 import ViewAdmins from "./scenes/Admins/ViewAdmins.jsx";
+import DisplayDetails from './scenes/employee-management/DisplayEmployeeDetails.jsx';
+import EditEmployee from './scenes/employee-management/EditEmployee.jsx';
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -59,6 +61,8 @@ function App() {
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<DisplayEmployees />} />
                     <Route path="add" element={<AddEmployee />} />
+                    <Route path=":id" element={<DisplayDetails/>} />
+                    <Route path=":id/edit" element={<EditEmployee/>}/>
                 </Route>
 
                 {/* decisions */}

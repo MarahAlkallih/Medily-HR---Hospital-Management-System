@@ -4,7 +4,7 @@ import "./Topbar.css";
 import profile from "../../assets/topbar/Male User.svg"
 import { useSelector } from "react-redux";
 import topbarConfig from "../../routes/topbarConfig.js";
-import Profile from "./Profile";
+import Profile from "../profile/Profile.jsx";
 import { useDispatch } from "react-redux";
 import { setEmployeePage } from "../../features/employees/EmployeesPageSlice.js";
 

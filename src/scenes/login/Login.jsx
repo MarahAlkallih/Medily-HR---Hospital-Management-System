@@ -1,19 +1,21 @@
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import "./login.css"
-import React, { useState } from "react";
+import React, {useEffect, useState} from "react";
 import logo from "../../assets/sidebar/medly.png";
 import company from "../../assets/sidebar/Company-pana 1.svg"
 import {useDispatch, useSelector} from "react-redux";
 import {loginUser} from "../../features/auth/AuthSlice.js";
+import {useNavigate} from "react-router-dom";
 
 const Login = () => {
     const [form, setForm] = useState({
         username: "",
         password: "",
     });
-    const {error , loading} = useSelector(state => state.auth);
+    const {error , loading,token} = useSelector(state => state.auth);
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const handleChange =(e)=>{
         setForm({...form, [e.target.name]: e.target.value});
@@ -22,6 +24,13 @@ const Login = () => {
     const handleSubmit =()=>{
         dispatch(loginUser(form));
     }
+
+    useEffect(() => {
+        if (token) {
+            navigate("/");
+        }
+    }, [token, navigate]);
+
 
     return(
         <div className={"login-container"}>

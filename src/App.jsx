@@ -20,6 +20,7 @@ import SalaryOverview from "./scenes/procedures/SalaryOverview.jsx";
 import EmployeeSalaryDetails from "./scenes/procedures/EmployeeSalaryDetails.jsx";
 import AddAdmins from "./scenes/Admins/AddAdmins.jsx";
 import ViewAdmins from "./scenes/Admins/ViewAdmins.jsx";
+import {ToastContainer} from "react-toastify";
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -50,7 +51,8 @@ function App() {
     }
 
     return (
-        <Routes>
+        <>
+            <Routes>
             <Route path="/login" element={<Login />} />
 
             <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
@@ -101,6 +103,8 @@ function App() {
 
             <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
+        <ToastContainer position="top-center" />
+    </>
     );
 }
 

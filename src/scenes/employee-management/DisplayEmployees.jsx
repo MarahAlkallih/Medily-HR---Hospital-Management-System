@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import { DataGrid } from "@mui/x-data-grid";
 import { IconButton } from "@mui/material";
@@ -6,6 +7,8 @@ import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
+import { fetchEmp } from "../../features/employees/EmpSlice";
+
 import './Employee.css';
 
 
@@ -35,6 +38,13 @@ const fakeEmployees = [
 
 const DisplayEmployees=()=>{
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { data: employees, loading, error } = useSelector((state) => state.employees);
+   useEffect(() => {
+    dispatch(fetchEmp());
+    console.log(employees);
+  }, [dispatch]);
+
   const columns = [
   { field: "firstname", headerName: "الاسم الأول ", flex: 1, align: "center", headerAlign: "center" },
   { field: "lastname", headerName: "الاسم الأخير ", flex: 1, align: "center", headerAlign: "center" },
@@ -68,7 +78,7 @@ const DisplayEmployees=()=>{
     return <div>
         <DataGrid
          className="grid"
-         rows={fakeEmployees}
+         rows={employees}
          columns={columns}
          pageSize={5}
          localeText={{

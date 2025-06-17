@@ -2,7 +2,7 @@ import api from "../../app/Api";
 export const FetchEmpService=async ()=>{
     
     try{
-        const response=await api.get(`/employees`);
+        const response=await api.get('/employees');
         return response.data;
 
     }catch(error){

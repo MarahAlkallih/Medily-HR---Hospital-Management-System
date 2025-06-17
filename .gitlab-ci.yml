@@ -1,3 +1,4 @@
+
 image: node:18
 
 cache:  # يُسرع العملية بتخبئة node_modules
@@ -12,7 +13,7 @@ pages:
 
     - mkdir -p public
     - cp -r build/* public/
-    - cp public/404.html public/ 
+    - cp public/404.html public/
 
   artifacts:
     paths:

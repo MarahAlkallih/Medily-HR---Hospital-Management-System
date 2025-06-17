@@ -1,8 +1,11 @@
+//src/components/global/ConfirmModal
 import React from 'react';
 import './ConfirmModal.css';
 
 const ConfirmModal = ({ isOpen, title, message, onConfirm, onCancel }) => {
     if (!isOpen) return null;
+
+
 
     return (
         <div className="modal-backdrop">

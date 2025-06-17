@@ -3,7 +3,6 @@ import api from '../../../app/Api';
 
 export const getAllRoles = async () => {
     const response = await api.get('/roles');
-    console.log(response);
     return response.data;
 };
 

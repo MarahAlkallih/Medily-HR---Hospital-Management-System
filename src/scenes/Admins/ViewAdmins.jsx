@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {Suspense, useEffect, useMemo, useState} from "react";
 import {
     Box,
     Typography,
@@ -28,13 +28,13 @@ import { useDispatch, useSelector } from "react-redux";
 import {
     getAllAdmins,
     removeAdmin,
-    updateAdmin,
+     updateAdminRole,
 } from "../../features/admins/adminSlice";
 import { getRoles } from "../../features/admins/roles/RoleSlice";
 import { toast } from "react-toastify";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { arEG } from "@mui/material/locale";
-import ConfirmModal from "../../components/global/ConfirmModal.jsx";
+const ConfirmModal = React.lazy(() => import( "../../components/global/ConfirmModal.jsx") );
 
 const rtlTheme = createTheme(
     {
@@ -52,7 +52,7 @@ const ViewAdmins = () => {
     const { roles } = useSelector((state) => state.roles);
 
     const [anchorEl, setAnchorEl] = useState(null);
-    const [selectedAdmin, setSelectedAdmin] = useState(null);
+    const [selectedAdmin, setSelectedAdmin] = useState({});
     const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
     const [openRoleDialog, setOpenRoleDialog] = useState(false);
     const [newRole, setNewRole] = useState("");
@@ -64,17 +64,21 @@ const ViewAdmins = () => {
 
     const handleOpenMenu = (event, admin) => {
         setAnchorEl(event.currentTarget);
+        console.log(admin);
         setSelectedAdmin(admin);
     };
 
     const handleCloseMenu = () => {
         setAnchorEl(null);
-        setSelectedAdmin(null);
     };
 
     const handleDelete = async () => {
-        if (!selectedAdmin) return;
+        if (!selectedAdmin) {
+            console.log(selectedAdmin)
+            return;
+        }
         try {
+            console.log(selectedAdmin.id);
             await dispatch(removeAdmin(selectedAdmin.id)).unwrap();
             toast.success("تم حذف المشرف بنجاح");
 
@@ -91,19 +95,9 @@ const ViewAdmins = () => {
     const handleUpdateRole = async () => {
         if (!selectedAdmin || !newRole) return;
 
-        const updatedAdmin = {
-            id: selectedAdmin.id,
-            name: selectedAdmin.name,
-            username: selectedAdmin.username,
-            role: roles.find(r => r.id === newRole),
-            password: selectedAdmin.password || "",
-        };
-
         try {
-            await dispatch(updateAdmin(updatedAdmin)).unwrap();
+            await dispatch(updateAdminRole({ id: selectedAdmin.id, data: {role_id: newRole} })).unwrap();
             toast.success("تم تعديل دور المشرف بنجاح");
-
-
             dispatch(getAllAdmins());
         } catch (error) {
             toast.error(error.message || "فشل في تعديل الدور");
@@ -113,46 +107,58 @@ const ViewAdmins = () => {
         }
     };
 
-    const columns = [
-        { field: "id", headerName: "#", width: 70 },
-        { field: "name", headerName: "الاسم الكامل", flex: 1 },
-        { field: "username", headerName: "اسم المستخدم", flex: 1 },
-        {
-            field: "role",
-            headerName: "الدور",
-            flex: 1,
-            valueGetter: (params) => params?.row?.role_name || "غير معروف",
-            renderCell: (params) => {
-                const roleName = params.value || "غير معروف";
-                const icon =
-                    roleName === "super" ? (
-                        <Security color="error" />
-                    ) : roleName === "admin" ? (
-                        <AdminPanelSettings color="primary" />
-                    ) : (
-                        <Person />
-                    );
 
-                return (
-                    <Box display="flex" alignItems="center" gap={1}>
-                        {icon}
-                        <Typography>{roleName}</Typography>
-                    </Box>
-                );
+    const columns = useMemo(() =>
+        [
+            {field: "id", headerName: "#", width: 70},
+            {field: "name", headerName: "الاسم الكامل", flex: 1},
+            {field: "username", headerName: "اسم المستخدم", flex: 1},
+            {
+                field: "role",
+                headerName: "الدور",
+                flex: 1,
+                valueGetter: ( params ) => params?.row?.role_name || "غير معروف",
+                renderCell: (params) => {
+                    const roleName = params.row?.role_name || "غير معروف";
+                    const icon =
+                        roleName === "super" ? (
+                            <Security color="error" />
+                        ) : roleName === "admin" ? (
+                            <AdminPanelSettings color="primary" />
+                        ) : (
+                            <Person color="info" />
+                        );
+
+                    return (
+                        <Box
+                            display="flex"
+                            alignItems="center"
+                            justifyContent="flex-start"
+                            height="100%"
+                            sx={{
+                                width: '100%',
+                                pl: 1,
+                            }}
+                        >
+                            {icon}
+                            <Typography sx={{ ml: 1 }}>{roleName}</Typography>
+                        </Box>
+                    );
+                }
             },
-        },
-        {
-            field: "actions",
-            headerName: "الإجراءات",
-            sortable: false,
-            width: 80,
-            renderCell: (params) => (
-                <IconButton onClick={(e) => handleOpenMenu(e, params.row)}>
-                    <MoreVert />
-                </IconButton>
-            ),
-        },
-    ];
+            {
+                field: "actions",
+                headerName: "الإجراءات",
+                sortable: false,
+                width: 80,
+                renderCell: ( params ) => (
+                    <IconButton onClick={( e ) => handleOpenMenu(e, params.row)}>
+                        <MoreVert/>
+                    </IconButton>
+                ),
+            },
+        ]
+    ,[]);
 
     return (
         <ThemeProvider theme={rtlTheme}>
@@ -212,7 +218,7 @@ const ViewAdmins = () => {
                 >
                     <MenuItem
                         onClick={() => {
-                            setNewRole(selectedAdmin?.role?.id || "");
+                            setNewRole(selectedAdmin?.role_id || "");
                             setOpenRoleDialog(true);
                             handleCloseMenu();
                         }}
@@ -229,13 +235,15 @@ const ViewAdmins = () => {
                     </MenuItem>
                 </Menu>
 
-                <ConfirmModal
-                    isOpen={openDeleteDialog}
-                    title="تأكيد الحذف"
-                    message="هل أنت متأكد من حذف هذا المشرف؟"
-                    onCancel={() => setOpenDeleteDialog(false)}
-                    onConfirm={handleDelete}
-                />
+                <Suspense fallback={<div>جار التحميل ...</div>}>
+                    <ConfirmModal
+                        isOpen={openDeleteDialog}
+                        title="تأكيد الحذف"
+                        message="هل أنت متأكد من حذف هذا المشرف؟"
+                        onCancel={() => setOpenDeleteDialog(false)}
+                        onConfirm={handleDelete}
+                    />
+                </Suspense>
 
                 <Dialog
                     open={openRoleDialog}

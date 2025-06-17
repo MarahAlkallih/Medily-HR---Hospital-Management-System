@@ -134,3 +134,25 @@
         text-align: center;
     }
 }
+
+.password-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-container input {
+    flex: 1;
+    padding-right: 70px; /* مساحة للزر */
+}
+
+.toggle-password {
+    justify-content: space-between;
+    position: absolute;
+    left: 10px;
+    background: none;
+    border: none;
+    color: rgba(209, 122, 239, 0.99);
+    cursor: pointer;
+    font-size: 0.9rem;
+}

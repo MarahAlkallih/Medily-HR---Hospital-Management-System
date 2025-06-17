@@ -1,0 +1,163 @@
+/* JobTitlesPage.css */
+
+.page-container {
+    padding: 24px;
+    direction: rtl;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: right;
+    color: #6b21a8;
+    margin-bottom: 16px;
+}
+
+.card {
+    background-color: white;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .form-container {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.input {
+    width: 100%;
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+.input:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 2px #ddd6fe;
+}
+
+.button {
+    padding: 10px 16px;
+    background: linear-gradient(to right, #a78bfa, #f472b6);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.button:hover {
+    opacity: 0.9;
+}
+
+.table-container {
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.table {
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    border-top: 1px solid #eee;
+}
+
+.table thead {
+    background-color: #f3e8ff;
+}
+
+.table tbody tr:hover {
+    background-color: #faf5ff;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+.icon-button:hover {
+    opacity: 0.8;
+}
+
+.search-container {
+    margin: 1rem 0;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.search-input {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 250px;
+}
+
+.form-search-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+    .form-search-wrapper {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (min-width: 768px) {
+    .form-section {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.search-section {
+    display: flex;
+    justify-content: flex-start;
+}
+
+
+
+.icon-purple {
+    color: #7e22ce;
+}
+.icon-green {
+    color: #15803d;
+}
+.icon-red {
+    color: #dc2626;
+}

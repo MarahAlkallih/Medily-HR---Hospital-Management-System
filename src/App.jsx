@@ -25,6 +25,8 @@ import EditEmployee from './scenes/employee-management/EditEmployee.jsx';
 import JobTitlesPage from './scenes/procedures/jobTitles-mangement/JobTitlesPage.jsx'
 import {ToastContainer} from "react-toastify";
 import QualificationsPage from "./scenes/procedures/qualifications/QualificationsPage.jsx";
+import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
+import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -95,8 +97,8 @@ function App() {
                 <Route path="procedures">
                     <Route index element={<Navigate to={"job-titles"} />} />
                     <Route path="job-titles" element={<JobTitlesPage />} />
-                    <Route path="roles" element={<EmployeeSalaryDetails />} />
-                    <Route path={"classes"} element={<DisplayDeductions />} />
+                    <Route path="roles" element={<RolesPage />} />
+                    <Route path={"classes"} element={<ClassesPage />} />
                     <Route path={"academic-qualification"} element={<QualificationsPage />} />
                 </Route>
 

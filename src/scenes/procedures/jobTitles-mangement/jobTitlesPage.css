@@ -146,6 +146,7 @@
 }
 
 .search-section {
+    padding: 1rem;
     display: flex;
     justify-content: flex-start;
 }

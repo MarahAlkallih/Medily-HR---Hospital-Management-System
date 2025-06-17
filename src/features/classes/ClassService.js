@@ -15,7 +15,7 @@ export const updateClass = async (id,data) => {
     return response.data;
 }
 
-export const deleteClass = async (id) => {
+export const removeClass = async (id) => {
     const response = await api.delete(`/classes/${id}`);
     return response.data;
 }

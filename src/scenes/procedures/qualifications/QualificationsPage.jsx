@@ -13,6 +13,7 @@ import {
 
 import ConfirmModal from '../../../components/global/ConfirmModal';
 import './qualificationPage.css';
+import EditModal from "../../../components/global/EditModel.jsx";
 
 export default function QualificationsPage() {
     const dispatch = useDispatch();
@@ -37,17 +38,17 @@ export default function QualificationsPage() {
     }, [dispatch]);
 
     useEffect(() => {
-        console.log(operationType,success,loading);
-        if (error|| !success) toast.error(error);
-        else if ( success && !loading) toast.success('تمت العملية بنجاح');
-
-        const timeout = setTimeout(() => {
+        if (operationType && success && !loading) {
+            toast.success('تمت العملية بنجاح');
             dispatch(resetStatus());
             setOperationType(null);
-        }, 100);
-
-        return () => clearTimeout(timeout);
+        } else if (operationType && error) {
+            toast.error(error);
+            dispatch(resetStatus());
+            setOperationType(null);
+        }
     }, [error, success, loading, operationType, dispatch]);
+
 
     const handleSubmit = async () => {
         if (!name.trim()) return toast.warning('الرجاء إدخال اسم المؤهل');
@@ -125,14 +126,15 @@ export default function QualificationsPage() {
 
 
             <div className="table-container">
-                <div className="table-search-wrapper">
+                <div className="search-wrapper">
                     <input
                         type="text"
-                        placeholder="بحث عن اسم مؤهل العلمي..."
+                        placeholder=" ابحث عن المؤهل العلمي..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         className="input search-input"
                     />
+
                 </div>
                 {loading ? (
                     <div className="loading">جاري التحميل...</div>
@@ -186,6 +188,20 @@ export default function QualificationsPage() {
                 onConfirm={confirmDelete}
                 onCancel={() => setConfirmOpen(false)}
             />
+            <EditModal
+                open={!!editing}
+                onClose={() => {
+                    setEditing(null);
+                    setName('');
+                    setType('general');
+                }}
+                onSubmit={handleSubmit}
+                name={name}
+                setName={setName}
+                type={type}
+                setType={setType}
+            />
+
         </div>
     );
 }

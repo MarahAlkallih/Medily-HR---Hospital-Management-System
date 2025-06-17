@@ -12,8 +12,9 @@ export const getAdmins = async () =>{
    return response.data;
 }
 
-export const editAdmin = async (id,data) =>{
-    const response = await api.post(`/admins/${id}`, data);
+export const editAdminRole = async (id,data) =>{
+    console.log(data)
+    const response = await api.patch(`/admins/${id}`, data);
     return response.data;
 }
 

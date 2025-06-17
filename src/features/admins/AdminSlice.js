@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { createAdmin, getAdmins, editAdmin, deleteAdmin } from './AdminService';
+import {createAdmin, getAdmins, deleteAdmin, editAdminRole} from './AdminService';
 
 export const addAdmin = createAsyncThunk('admins/add', async (data, thunkAPI) => {
     try {
@@ -17,11 +17,11 @@ export const getAllAdmins = createAsyncThunk('admins/get', async (_, thunkAPI) =
     }
 });
 
-export const updateAdmin = createAsyncThunk('admins/edit', async ({ id, data }, thunkAPI) => {
+export const updateAdminRole = createAsyncThunk('admins/edit', async ({ id, data }, thunkAPI) => {
     try {
-        return await editAdmin(id, data);
+        return await editAdminRole(id, data);
     } catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشلت عملية تعديل المشرف");
+        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشلت عملية تعديل دور المشرف");
     }
 });
 
@@ -42,7 +42,12 @@ const adminsSlice = createSlice({
         loading: false,
         success: false,
     },
-    reducers: {},
+    reducers: {
+        resetStatus: (state) => {
+            state.success = false;
+            state.error = null;
+        },
+    },
     extraReducers: (builder) => {
         builder
             // Add Admin
@@ -76,19 +81,19 @@ const adminsSlice = createSlice({
                 state.errors = action.payload;
             })
 
-            // Edit Admin
-            .addCase(updateAdmin.pending, (state) => {
+            // Edit Admin role
+            .addCase(updateAdminRole.pending, (state) => {
                 state.loading = true;
                 state.errors = null;
                 state.success = false;
             })
-            .addCase(updateAdmin.fulfilled, (state, action) => {
+            .addCase(updateAdminRole.fulfilled, (state, action) => {
                 state.loading = false;
                 state.success = true;
                 const index = state.admins.findIndex(a => a.id === action.payload.id);
                 if (index !== -1) state.admins[index] = action.payload;
             })
-            .addCase(updateAdmin.rejected, (state, action) => {
+            .addCase(updateAdminRole.rejected, (state, action) => {
                 state.loading = false;
                 state.errors = action.payload;
                 state.success = false;
@@ -113,4 +118,5 @@ const adminsSlice = createSlice({
     }
 });
 
+export const {resetStatus} = adminsSlice.actions;
 export default adminsSlice.reducer;

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
-import { addAdmin } from '../../features/admins/AdminSlice';
+import {addAdmin, resetStatus} from '../../features/admins/AdminSlice';
 import { getRoles } from '../../features/admins/roles/RoleSlice';
 import './AddAdmin.css';
 
@@ -21,6 +21,7 @@ const AddAdmin = () => {
         password: '',
         role_id: 1,
     });
+    const [showPassword,setShowPassword] = useState(false)
 
     useEffect(() => {
         if (!roles || roles.length === 0) {
@@ -42,7 +43,8 @@ const AddAdmin = () => {
                 { position: 'top-center', autoClose: 5000 }
             );
         }
-    }, [success, error]);
+        dispatch(resetStatus());
+    }, [success, error,dispatch]);
 
     const handleChange = (e) => {
         setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -83,17 +85,27 @@ const AddAdmin = () => {
                             />
                         </div>
 
-                        <div>
+                        <div className="password-wrapper">
                             <label>كلمة المرور</label>
-                            <input
-                                type="password"
-                                name="password"
-                                value={formData.password}
-                                onChange={handleChange}
-                                placeholder="********"
-                                required
-                            />
+                            <div className="password-input-container">
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    name="password"
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                    placeholder="********"
+                                    required
+                                />
+                                <button
+                                    type="button"
+                                    className="toggle-password"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                >
+                                    {showPassword ? 'إخفاء' : 'إظهار'}
+                                </button>
+                            </div>
                         </div>
+
 
                         <div>
                             <label>الدور</label>

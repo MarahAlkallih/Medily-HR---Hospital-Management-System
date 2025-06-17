@@ -4,6 +4,7 @@
     align-items: center;
     cursor: pointer;
     user-select: none;
+
 }
 
 .profile-container {
@@ -62,7 +63,7 @@
     border-radius: 12px;
     overflow: hidden;
     animation: fadeIn 0.25s ease-out;
-    z-index: 1000;
+    z-index: 10000;
     min-width: 180px;
 }
 

@@ -43,37 +43,49 @@ const rolesSlice = createSlice({
         roles: [],
         loading: false,
         error: null,
+        success:false
     },
-    reducers: {},
+    reducers: {
+        resetStatus: (state) => {
+            state.success = false;
+            state.error = null;
+        }
+    },
     extraReducers: (builder) => {
         // Get roles
         builder
             .addCase(getRoles.pending, (state) => {
                 state.loading = true;
                 state.error = null;
+                state.success = false;
             })
             .addCase(getRoles.fulfilled, (state, action) => {
                 state.loading = false;
                 state.roles = action.payload;
+                state.success = true;
             })
             .addCase(getRoles.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
+                state.success = false;
             });
 
         // Add role
         builder
             .addCase(addRole.pending, (state) => {
                 state.loading = true;
-                state.error = null;
+                state.error = null
+                state.success = false;
             })
             .addCase(addRole.fulfilled, (state, action) => {
                 state.loading = false;
                 state.roles.push(action.payload);
+                state.success = true;
             })
             .addCase(addRole.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
+                state.success = false;
             });
 
         // Edit role
@@ -81,15 +93,18 @@ const rolesSlice = createSlice({
             .addCase(editRole.pending, (state) => {
                 state.loading = true;
                 state.error = null;
+                state.success = false;
             })
             .addCase(editRole.fulfilled, (state, action) => {
                 state.loading = false;
                 const index = state.roles.findIndex((r) => r.id === action.payload.id);
                 if (index !== -1) state.roles[index] = action.payload;
+                state.success = true;
             })
             .addCase(editRole.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
+                state.success = false;
             });
 
         // Delete role
@@ -97,16 +112,20 @@ const rolesSlice = createSlice({
             .addCase(deleteRole.pending, (state) => {
                 state.loading = true;
                 state.error = null;
+                state.success = false;
             })
             .addCase(deleteRole.fulfilled, (state, action) => {
                 state.loading = false;
-                state.roles = state.roles.filter((r) => r.id !== action.meta.arg);
+                state.roles = state.roles.filter((r) => r.id !== action.payload);
+                state.success = true;
             })
             .addCase(deleteRole.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
+                state.success = false;
             });
     },
 });
 
+export const {resetStatus} = rolesSlice.actions;
 export default rolesSlice.reducer;

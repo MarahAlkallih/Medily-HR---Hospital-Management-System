@@ -22,7 +22,9 @@ import AddAdmins from "./scenes/Admins/AddAdmins.jsx";
 import ViewAdmins from "./scenes/Admins/ViewAdmins.jsx";
 import DisplayDetails from './scenes/employee-management/DisplayEmployeeDetails.jsx';
 import EditEmployee from './scenes/employee-management/EditEmployee.jsx';
+import JobTitlesPage from './scenes/procedures/jobTitles-mangement/JobTitlesPage.jsx'
 import {ToastContainer} from "react-toastify";
+import QualificationsPage from "./scenes/procedures/qualifications/QualificationsPage.jsx";
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -89,9 +91,13 @@ function App() {
                 </Route>
 
                 {/* procedures */}
+
                 <Route path="procedures">
-                    <Route path="salaries" element={<SalaryOverview />} />
-                    <Route path="employee/:id" element={<EmployeeSalaryDetails />} />
+                    <Route index element={<Navigate to={"job-titles"} />} />
+                    <Route path="job-titles" element={<JobTitlesPage />} />
+                    <Route path="roles" element={<EmployeeSalaryDetails />} />
+                    <Route path={"classes"} element={<DisplayDeductions />} />
+                    <Route path={"academic-qualification"} element={<QualificationsPage />} />
                 </Route>
 
                 {/* admins */}

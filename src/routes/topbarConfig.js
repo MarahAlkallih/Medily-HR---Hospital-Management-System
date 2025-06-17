@@ -90,17 +90,49 @@ const topbarConfig = {
     },
 
     // ================== procedure ==================
-    "/procedures/salaries": {
-        sectionTitle: "عرض الرواتب",
-        paths: ["الإجراءات", "عرض الرواتب"],
-        tabs: [],
-    },
-    "/procedures/employee/:id": {
-        sectionTitle: "تفاصيل راتب موظف",
-        paths: ["الإجراءات", "تفاصيل راتب موظف"],
+    "/procedures/roles": {
+        sectionTitle: "إدارة ادوار المشرفين",
+        paths: ["الإجراءات", "اداور المشرفين"],
         tabs: [
-
+            { label: "فئات الموظفين", path: "/procedures/classes" },
+            { label: "ادوار المشرفين", path: "/procedures/roles" },
+            { label: "وظائف العمل", path: "/procedures/job-titles" },
+            { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
         ],
+    },
+    "/procedures/classes": {
+        sectionTitle: "إدارة فئات الموظفين",
+        paths: ["الإجراءات", "فئات الموظفين"],
+        tabs: [
+            { label: "فئات الموظفين", path: "/procedures/classes" },
+            { label: "ادوار المشرفين", path: "/procedures/roles" },
+            { label: "وظائف العمل", path: "/procedures/job-titles" },
+            { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+        ],
+
+    },
+
+    "/procedures/job-titles": {
+        sectionTitle: "إدارة عناوين الوظائف",
+        paths: ["الإجراءات", "وظائف العمل"],
+        tabs: [
+            { label: "فئات الموظفين", path: "/procedures/classes" },
+            { label: "ادوار المشرفين", path: "/procedures/roles" },
+            { label: "وظائف العمل", path: "/procedures/job-titles" },
+            { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+        ],
+
+    },
+    "/procedures/academic-qualification": {
+        sectionTitle: "إدارة المؤهلات الوظيفية",
+        paths: ["الإجراءات", "المؤهلات الوظيفية"],
+        tabs: [
+            { label: "فئات الموظفين", path: "/procedures/classes" },
+            { label: "ادوار المشرفين", path: "/procedures/roles" },
+            { label: "وظائف العمل", path: "/procedures/job-titles" },
+            { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+        ],
+
     },
 
     // ================== login ==================

@@ -5,11 +5,13 @@ import authSlice from "../features/auth/AuthSlice.js";
 import employeesPageReducer from "../features/employees/EmployeesPageSlice.js"
 import roleSlice from "../features/admins/roles/RoleSlice.js";
 import adminsSlice from "../features/admins/AdminSlice.js";
+import employeeSlice from "../features/employees/EmpSlice.js";
  const store= configureStore({
  reducer:{
      topbar:topbarReducer,
      auth:authSlice,
      employeespage:employeesPageReducer,
+     employees:employeeSlice,
      sidebar:sidebarReducer,
      admins: adminsSlice,
      roles: roleSlice,

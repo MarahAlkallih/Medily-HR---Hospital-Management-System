@@ -21,7 +21,8 @@
 
 .first-colum,
 .second-colum,
-.third-colum {
+.third-colum,
+.fourth-column {
   display: flex;
   flex-direction: column;
   gap: 1rem;

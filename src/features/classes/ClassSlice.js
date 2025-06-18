@@ -1,5 +1,5 @@
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
-import {createClass, fetchClasses, updateClass} from "./ClassService.js";
+import {createClass, fetchClasses, removeClass, updateClass} from "./ClassService.js";
 
 export const getClasses = createAsyncThunk('classes/get', async (_, thunkAPI) => {
     try {
@@ -30,7 +30,7 @@ export const editClass = createAsyncThunk('classes/update', async ({id,data}, th
 
 export const deleteClass = createAsyncThunk('classes/delete', async (id, thunkAPI) => {
     try {
-        return await deleteClass(id);
+        return await removeClass(id);
     }
     catch (error) {
         return thunkAPI.rejectWithValue(error.response?.data?.message || "فشل حذف الفئات");
@@ -41,7 +41,7 @@ export const deleteClass = createAsyncThunk('classes/delete', async (id, thunkAP
 const classesSlice = createSlice({
     name: "classesSlice",
     initialState: {
-        jobTitlesSlice: [],
+        classes: [],
         loading: false,
         error: null,
         success:false
@@ -62,7 +62,7 @@ const classesSlice = createSlice({
             })
             .addCase(getClasses.fulfilled, (state, action) => {
                 state.loading = false;
-                state.roles = action.payload;
+                state.classes = action.payload;
                 state.success = true;
             })
             .addCase(getClasses.rejected, (state, action) => {
@@ -80,7 +80,7 @@ const classesSlice = createSlice({
             })
             .addCase(addClass.fulfilled, (state, action) => {
                 state.loading = false;
-                state.roles.push(action.payload);
+                state.classes.push(action.payload);
                 state.success = true;
             })
             .addCase(addClass.rejected, (state, action) => {
@@ -98,8 +98,8 @@ const classesSlice = createSlice({
             })
             .addCase(editClass.fulfilled, (state, action) => {
                 state.loading = false;
-                const index = state.roles.findIndex((r) => r.id === action.payload.id);
-                if (index !== -1) state.roles[index] = action.payload;
+                const index = state.classes.findIndex((c) => c.id === action.payload.id);
+                if (index !== -1) state.classes[index] = action.payload;
                 state.success = true;
             })
             .addCase(editClass.rejected, (state, action) => {
@@ -117,7 +117,7 @@ const classesSlice = createSlice({
             })
             .addCase(deleteClass.fulfilled, (state, action) => {
                 state.loading = false;
-                state.classes = state.admins.filter(classes => classes.id !== action.payload);
+                state.classes = state.classes.filter(classes => classes.id !== action.payload);
                 state.success = true;
             })
             .addCase(deleteClass.rejected, (state, action) => {

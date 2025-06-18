@@ -14,7 +14,11 @@ const ConfirmModal = ({ isOpen, title, message, onConfirm, onCancel }) => {
                 <p>{message}</p>
                 <div className="modal-actions">
                     <button className="btn cancel" onClick={onCancel}>إلغاء</button>
-                    <button className="btn confirm" onClick={onConfirm}>تأكيد</button>
+                    <button className="btn confirm" onClick={() => {
+                        onConfirm();
+                        onCancel();
+                    }
+                    }>تأكيد</button>
                 </div>
             </div>
         </div>

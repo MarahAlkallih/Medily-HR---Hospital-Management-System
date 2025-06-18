@@ -38,6 +38,12 @@
     padding: 1.5rem;
 }
 
+.search-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    padding: 1rem;
+}
+
 
 .form-section select{
     cursor: pointer;
@@ -54,6 +60,11 @@
 
 .search-input {
     min-width: 250px;
+}
+
+.search-input::placeholder {
+    color: #999;
+    font-style: italic;
 }
 
 .button {

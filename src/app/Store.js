@@ -8,7 +8,7 @@ import adminsSlice from "../features/admins/AdminSlice.js";
 import jobTitlesSlice from "../features/job title/jobTitlesSlice.js";
 import AQSlice from "../features/academic qualifications/aqSlice.js"
 import employeeSlice from "../features/employees/EmpSlice.js";
-const store= configureStore({
+ const store= configureStore({
  reducer:{
      topbar:topbarReducer,
      auth:authSlice,
@@ -19,6 +19,8 @@ const store= configureStore({
      roles: roleSlice,
      jobTitles:jobTitlesSlice,
      qualifications:AQSlice,
+     classes:ClassSlice,
+     permissions:permissionSlice,
  }
 });
 

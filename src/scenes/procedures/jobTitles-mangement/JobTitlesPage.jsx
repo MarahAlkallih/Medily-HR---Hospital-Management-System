@@ -99,21 +99,22 @@ export default function JobTitlesPage() {
                             {editing ? 'تعديل' : 'إضافة'}
                         </button>
                     </div>
-                    <div className="search-section">
-                        <input
-                            type="text"
-                            placeholder="بحث عن اسم وظيفة..."
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            className="input search-input"
-                        />
-                    </div>
+
                 </div>
 
 
             </div>
 
             <div className="table-container">
+                <div className="search-section">
+                    <input
+                        type="text"
+                        placeholder="بحث عن اسم وظيفة..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="input search-input"
+                    />
+                </div>
                 <table className="table">
                     <thead>
                     <tr>

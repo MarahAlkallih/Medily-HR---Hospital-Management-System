@@ -40,7 +40,7 @@ const topbarConfig = {
         sectionTitle: "عرض القرارات",
         paths: ["القرارات", "عرض القرارات"],
         tabs: [
-            { label: "عرض القرارات", path: "/decisions/list" },
+            { label: "عرض الرواتب", path: "/decisions/list" },
             { label: "إضافة قرار", path: "/decisions/add" },
         ],
     },

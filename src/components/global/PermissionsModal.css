@@ -1,63 +1,130 @@
 .modal-overlay {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background-color: rgba(0, 0, 0, 0.4);
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.3);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    padding: 1rem;
 }
 
 .modal-container {
-    background: white;
-    padding: 20px;
+    background: #fff;
     border-radius: 12px;
-    max-height: 80vh;
+    padding: 20px 24px;
+    max-height: 90vh;
     overflow-y: auto;
-    width: 400px;
+    width: 450px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 .modal-title {
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 16px;
     text-align: center;
+    color: #333;
+}
+
+.role-name {
+    font-weight: bold;
+    color: var(--purble);
 }
 
 .permissions-list {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
     max-height: 300px;
     overflow-y: auto;
+    background-color: #fafafa;
     margin-bottom: 1rem;
 }
 
 .permission-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 0;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 0.95rem;
+    color: #333;
+    transition: background-color 0.2s;
+    border-bottom: 1px solid #eee;
+}
+
+.permission-item:last-child {
+    border-bottom: none;
+}
+
+.permission-item:hover {
+    background-color: #f1f1f1;
+    border-radius: 6px;
+}
+
+.perm-name {
+    font-family: 'Segoe UI', sans-serif;
 }
 
 .modal-actions {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
+    margin-top: 1.5rem;
 }
 
 .button {
-    padding: 8px 16px;
-    border-radius: 6px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
     cursor: pointer;
+    transition: all 0.3s ease;
     border: none;
+    min-width: 100px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
+.button-c {
+    background-color: #ccc;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    min-width: 100px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
 .submit-button {
-    background-color: #4CAF50;
+    background-color: #1976d2;
     color: white;
 }
 
-.cancel-button {
-    background-color: #f44336;
-    color: white;
+.submit-button:hover {
+    background-color: #1565c0;
+}
+
+.cancel-button-per {
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.cancel-button-per:hover {
+    background-color: #e0e0e0;
+}
+
+.no-permissions {
+    text-align: center;
+    color: #999;
+    padding: 10px;
+    font-size: 0.95rem;
 }

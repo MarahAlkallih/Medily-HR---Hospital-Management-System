@@ -28,8 +28,8 @@ export const SideBarData = [
     link: "/rights",
   },
   {
-    title: "إدارة القرارات",
-    icon: <img src={decisionsIcon} height={30} width={30} alt="القرارات" />,
+    title: "ادارة الرواتب",
+    icon: <img src={decisionsIcon} height={30} width={30} alt="الرواتب" />,
     link: "/decisions",
   },
   {

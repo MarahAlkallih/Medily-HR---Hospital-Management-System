@@ -60,6 +60,7 @@ const employeeSlice=createSlice({
         .addCase(fetchEmp.fulfilled,(state,action)=>{
             state.loading=false;
             state.data=action.payload;
+            console.log(state.data)
         })
         .addCase(fetchEmp.rejected,(state,action)=>{
             state.loading=false;

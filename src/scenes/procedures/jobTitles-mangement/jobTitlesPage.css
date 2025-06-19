@@ -49,7 +49,7 @@
 
 .button {
     padding: 10px 16px;
-    background: linear-gradient(to right, #a78bfa, #f472b6);
+    background:var(--button-color);
     color: white;
     border: none;
     border-radius: 6px;

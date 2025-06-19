@@ -27,6 +27,7 @@ import {ToastContainer} from "react-toastify";
 import QualificationsPage from "./scenes/procedures/qualifications/QualificationsPage.jsx";
 import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
 import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
+import SalaryTable from "./scenes/procedures/SalaryOverview.jsx";
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -74,7 +75,7 @@ function App() {
                 {/* decisions */}
                 <Route path="decisions">
                     <Route index element={<Navigate to="list" />} />
-                    <Route path="list" element={<DisplayDecisions />} />
+                    <Route path="list" element={<SalaryTable />} />
                     <Route path="add" element={<AddDecision />} />
                 </Route>
 

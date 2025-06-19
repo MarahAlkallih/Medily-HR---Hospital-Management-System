@@ -72,14 +72,15 @@
     font-family: 'Segoe UI', sans-serif;
 }
 
-.modal-actions {
+.modal-actions-permission {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     margin-top: 1.5rem;
 }
 
-.button {
+.button-sa {
+    background-color: var(--button-color);
     padding: 10px 24px;
     border-radius: 8px;
     font-size: 0.95rem;

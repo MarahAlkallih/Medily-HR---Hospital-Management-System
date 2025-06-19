@@ -41,6 +41,7 @@ export default function RolesPage() {
         setSelectedRole(role);
         await dispatch(getPermissionsByRole(role.id));
         dispatch(getAllPermissions());
+        console.log(allPermissions)
         setOpenModal(true);
     };
 

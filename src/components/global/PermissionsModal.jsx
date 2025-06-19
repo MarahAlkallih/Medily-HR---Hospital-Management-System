@@ -17,16 +17,16 @@ export default function PermissionsModal({ open, onClose, permissions, selected,
                                     checked={selected.includes(perm.id)}
                                     onChange={(e) => onChange(perm.id, e.target.checked)}
                                 />
-                                {perm.name}
+                                {perm}
                             </label>
                         ))
                     ) : (
                         <p style={{ textAlign: 'center', color: '#888' }}>لا توجد تصاريح متاحة</p>
                     )}
                 </div>
-                <div className="modal-actions">
-                    <button onClick={onSubmit} className="button submit-button">حفظ</button>
-                    <button onClick={onClose} className="button cancel-button">إلغاء</button>
+                <div className="modal-actions-permission">
+                    <button onClick={onSubmit} className="button-sa ">حفظ</button>
+                    <button onClick={onClose} className="button-c ">إلغاء</button>
                 </div>
             </div>
         </div>

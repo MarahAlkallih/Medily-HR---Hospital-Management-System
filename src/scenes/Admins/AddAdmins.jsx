@@ -136,6 +136,7 @@ const AddAdmin = () => {
                             type="submit"
                             disabled={loading || rolesLoading}
                             className="add-button"
+                            onClick={handleSubmit}
                         >
                             {loading ? 'جارٍ الإضافة...' : 'إضافة المشرف'}
                         </button>

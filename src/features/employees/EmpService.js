@@ -3,7 +3,7 @@ export const FetchEmpService=async ()=>{
     
     try{
         const response=await api.get('/employees');
-        console.log(response.status);
+        console.log(response.data);
         return response.data;
 
     }catch(error){
@@ -11,15 +11,17 @@ export const FetchEmpService=async ()=>{
 
     }
 }
+
 export const AddEmpService=async (employee)=>{
-  try{
+    try{
     const req= await api.post("",employee);
     return req.data;
   }catch (error){
-    throw error.req?.data || {message: "خطأ غير متوقع  "} 
+    throw error?.response?.data || {message: "خطأ غير متوقع  "}
 
   }
 }
+
 export const EditEmpService=async (id,employee)=>{
   try{
     const req= await api.put(`${id}`,employee);

@@ -9,20 +9,24 @@ export default function PermissionsModal({ open, onClose, permissions, selected,
             <div className="modal-container">
                 <h2 className="modal-title">تحديد التصاريح لدور: {roleName}</h2>
                 <div className="permissions-list">
-                    {permissions.map((perm) => (
-                        <label key={perm.id} className="permission-item">
-                            <input
-                                type="checkbox"
-                                checked={selected.includes(perm.id)}
-                                onChange={(e) => onChange(perm.id, e.target.checked)}
-                            />
-                            {perm.name}
-                        </label>
-                    ))}
+                    {permissions && permissions.length > 0 ? (
+                        permissions.map((perm) => (
+                            <label key={perm.id} className="permission-item">
+                                <input
+                                    type="checkbox"
+                                    checked={selected.includes(perm.id)}
+                                    onChange={(e) => onChange(perm.id, e.target.checked)}
+                                />
+                                {perm}
+                            </label>
+                        ))
+                    ) : (
+                        <p style={{ textAlign: 'center', color: '#888' }}>لا توجد تصاريح متاحة</p>
+                    )}
                 </div>
-                <div className="modal-actions">
-                    <button onClick={onSubmit} className="button submit-button">حفظ</button>
-                    <button onClick={onClose} className="button cancel-button">إلغاء</button>
+                <div className="modal-actions-permission">
+                    <button onClick={onSubmit} className="button-sa ">حفظ</button>
+                    <button onClick={onClose} className="button-c ">إلغاء</button>
                 </div>
             </div>
         </div>

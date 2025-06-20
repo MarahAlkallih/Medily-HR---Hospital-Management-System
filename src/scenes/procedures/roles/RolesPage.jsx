@@ -37,12 +37,14 @@ export default function RolesPage() {
     const [selectedPermissions, setSelectedPermissions] = useState([]);
     const [openModal, setOpenModal] = useState(false);
 
-    const handleOpenPermissionsModal = (role) => {
+    const handleOpenPermissionsModal = async (role) => {
         setSelectedRole(role);
-        dispatch(getPermissionsByRole(role.id));
+        await dispatch(getPermissionsByRole(role.id));
         dispatch(getAllPermissions());
+        console.log(allPermissions)
         setOpenModal(true);
     };
+
 
     const handleCloseModal = () => {
         setOpenModal(false);
@@ -230,6 +232,7 @@ export default function RolesPage() {
                 onChange={handlePermissionsChange}
                 onSubmit={handleSubmitPermissions}
                 roleName={selectedRole?.name}
+                id={selectedRole}
             />
         </div>
     );

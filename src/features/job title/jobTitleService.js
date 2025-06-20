@@ -2,7 +2,6 @@ import api from "../../app/Api.js";
 
 export const fetchJobTitles =async () =>{
     const response = await  api.get('/job-titles');
-    console.log(response);
     return response.data;
 }
 

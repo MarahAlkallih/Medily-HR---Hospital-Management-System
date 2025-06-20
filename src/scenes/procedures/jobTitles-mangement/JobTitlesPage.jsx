@@ -6,15 +6,16 @@ import ConfirmModal from '../../../components/global/ConfirmModal';
 import { addJob, deleteJob, editJob, getJobs } from '../../../features/job title/jobTitlesSlice.js';
 import './jobTitlesPage.css'
 import {resetStatus} from "../../../features/admins/AdminSlice.js";
+import EditModal from "../../../components/global/EditModel.jsx";
 
 export default function JobTitlesPage() {
     const dispatch = useDispatch();
     const {  jobTitles, loading, error, success } = useSelector((state) => state.jobTitles);
 
     const [name, setName] = useState('');
-    const [editing, setEditing] = useState(null);
+    const [editing, setEditing] = useState('');
     const [confirmOpen, setConfirmOpen] = useState(false);
-    const [deleteTargetId, setDeleteTargetId] = useState(null);
+    const [targetId, setTargetId] = useState(null);
     const [operationType, setOperationType] = useState(null);
     const [search, setSearch] = useState('');
 
@@ -28,7 +29,7 @@ export default function JobTitlesPage() {
         if (!operationType || loading) return;
 
         if (error) {
-            toast.error(error);
+            toast.error(error|| 'حدث خطأ');
         } else if (success) {
             toast.success('تمت العملية بنجاح');
         }
@@ -39,10 +40,11 @@ export default function JobTitlesPage() {
 
 
     const handleSubmit = async () => {
-        if (!name.trim()) return toast.warning('الرجاء إدخال اسم الوظيفة');
+        if (!name.trim() && !editing) return toast.warning('الرجاء إدخال اسم الوظيفة');
         setOperationType(editing ? 'edit' : 'add');
         if (editing) {
-            await dispatch(editJob({ id: editing.id, data: { name } })).unwrap();
+            console.log(editing)
+            await dispatch(editJob({ id:targetId,data: { name:editing }  })).unwrap();
             await dispatch(getJobs());
             setEditing(null);
         } else {
@@ -51,27 +53,29 @@ export default function JobTitlesPage() {
         }
         setName('');
         dispatch(getJobs());
+        setTargetId(null);
     };
 
     const confirmDelete = async () => {
-        if (deleteTargetId) {
+        if (targetId) {
             setOperationType('delete');
-            await dispatch(deleteJob(deleteTargetId)).unwrap();
+            await dispatch(deleteJob(targetId)).unwrap();
             await dispatch(getJobs());
         }
-        setDeleteTargetId(null);
+        setTargetId(null);
         setConfirmOpen(false);
     };
 
 
 
+
     const handleEdit = (item) => {
-        setEditing(item);
-        setName(item.name);
+        setEditing(item.name)
+        setTargetId(item.id)
     };
 
     const handleDeleteClick = (id) => {
-        setDeleteTargetId(id);
+        setTargetId(id);
         setConfirmOpen(true);
     };
 
@@ -96,7 +100,7 @@ export default function JobTitlesPage() {
                             className="input"
                         />
                         <button onClick={handleSubmit} className="button">
-                            {editing ? 'تعديل' : 'إضافة'}
+                            {'إضافة'}
                         </button>
                     </div>
 
@@ -153,6 +157,18 @@ export default function JobTitlesPage() {
                     </tbody>
                 </table>
             </div>
+            <EditModal
+                open={!!editing}
+                onClose={() => {
+                    setEditing(null);
+                    setName('');
+
+                }}
+                onSubmit={handleSubmit}
+                name={editing}
+                setName={setEditing}
+
+            />
 
             <ConfirmModal
                 isOpen={confirmOpen}
@@ -162,6 +178,5 @@ export default function JobTitlesPage() {
                 onCancel={() => setConfirmOpen(false)}
             />
         </div>
-
     );
 }

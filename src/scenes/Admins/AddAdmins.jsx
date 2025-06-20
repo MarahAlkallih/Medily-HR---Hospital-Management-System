@@ -37,7 +37,7 @@ const AddAdmin = () => {
                 { position: 'top-center', autoClose: 3000 }
             );
             setFormData({ name: '', username: '', password: '', role_id: '' });
-        } else if (error) {
+        } else {
             toast.error(
                 <span><FaExclamationTriangle className="mr-2" /> {error || 'حدث خطأ أثناء الإضافة'}</span>,
                 { position: 'top-center', autoClose: 5000 }
@@ -52,6 +52,7 @@ const AddAdmin = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        console.log(formData)
         dispatch(addAdmin(formData));
     };
 

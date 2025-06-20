@@ -46,7 +46,7 @@ const DisplayEmployees=()=>{
   }, [dispatch]);
 
   const columns = [
-  { field: "firstname", headerName: "الاسم الأول ", flex: 1, align: "center", headerAlign: "center" },
+  { field: `${employees.firstname}`, headerName: "الاسم الأول ", flex: 1, align: "center", headerAlign: "center" },
   { field: "lastname", headerName: "الاسم الأخير ", flex: 1, align: "center", headerAlign: "center" },
   { field: "department", headerName: "الوظيفة", flex: 1, align: "center", headerAlign: "center" },
   { field: "type", headerName: "الفئة", flex: 1, align: "center", headerAlign: "center" },

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 
-const url = 'http://192.168.119.74:3000/';
+const url = 'https://6037-2a0d-3344-3107-5a08-00-586.ngrok-free.app/';
 
 const api = axios.create({
     baseURL: url,

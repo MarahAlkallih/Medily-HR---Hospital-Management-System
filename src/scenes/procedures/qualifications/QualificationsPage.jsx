@@ -20,7 +20,7 @@ export default function QualificationsPage() {
     const { aq, loading, error, success } = useSelector(state => state.qualifications);
 
     const [name, setName] = useState('');
-    const [type, setType] = useState('general');
+    const [type, setType] = useState('certificate');
     const [editing, setEditing] = useState(null);
     const [search, setSearch] = useState('');
     const [confirmOpen, setConfirmOpen] = useState(false);
@@ -60,11 +60,12 @@ export default function QualificationsPage() {
             await dispatch(editAQ({ id: editing.id, data })).unwrap();
 
         } else {
+            console.log(data)
             await dispatch(addAQ(data)).unwrap();
         }
 
         setName('');
-        setType('general');
+        setType('');
         dispatch(getAQ());
     };
 
@@ -193,7 +194,7 @@ export default function QualificationsPage() {
                 onClose={() => {
                     setEditing(null);
                     setName('');
-                    setType('general');
+                    setType('');
                 }}
                 onSubmit={handleSubmit}
                 name={name}

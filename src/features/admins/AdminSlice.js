@@ -45,7 +45,7 @@ const adminsSlice = createSlice({
     reducers: {
         resetStatus: (state) => {
             state.success = false;
-            state.error = null;
+            state.errors = null;
         },
     },
     extraReducers: (builder) => {

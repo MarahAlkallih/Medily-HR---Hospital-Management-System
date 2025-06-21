@@ -1,9 +1,7 @@
 
-image: node:18
+image: node:20
 
-cache:  # يُسرع العملية بتخبئة node_modules
-  paths:
-    - node_modules/
+
 
 pages:
   stage: deploy

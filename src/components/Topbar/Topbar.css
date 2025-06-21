@@ -58,21 +58,23 @@
 }
 
 .topbar-tabs {
+    font-family: "Cairo", sans-serif;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
 .tab-button {
-    padding: 8px 20px;
+    font-family: "Cairo", sans-serif;
+    padding: 5px 10px;
     border-radius: 25px;
     border: 1px solid #d0d0d0;
     background-color: #ffffff;
     color: #333;
-    font-size: 0.9rem;
+    font-size: 0.7rem;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-weight: 500;
+    font-weight: 100;
 }
 
 .tab-button:hover {

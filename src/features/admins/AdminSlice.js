@@ -3,6 +3,7 @@ import {createAdmin, getAdmins, deleteAdmin, editAdminRole} from './AdminService
 
 export const addAdmin = createAsyncThunk('admins/add', async (data, thunkAPI) => {
     try {
+
         return await createAdmin(data);
     } catch (error) {
         return thunkAPI.rejectWithValue(error.response?.data?.message || "فشلت عملية إضافة مشرف جديد");

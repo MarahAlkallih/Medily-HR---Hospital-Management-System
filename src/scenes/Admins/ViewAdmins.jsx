@@ -64,7 +64,6 @@ const ViewAdmins = () => {
 
     const handleOpenMenu = (event, admin) => {
         setAnchorEl(event.currentTarget);
-        console.log(admin);
         setSelectedAdmin(admin);
     };
 

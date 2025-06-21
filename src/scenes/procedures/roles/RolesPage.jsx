@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { Eye, Pencil, Trash2, ShieldCheck } from 'lucide-react';
@@ -12,20 +12,14 @@ import {
 } from '../../../features/admins/roles/RoleSlice.js';
 
 import ConfirmModal from '../../../components/global/ConfirmModal';
-import EditModal from "../../../components/global/EditModel.jsx";
-import PermissionsModal from "../../../components/global/PermissionsModal.jsx";
+import EditModal from '../../../components/global/EditModel.jsx';
+import PermissionsModal from '../../../components/global/PermissionsModal.jsx';
 
 import './rolesPage.css';
-import {
-    getAllPermissions,
-    getPermissionsByRole,
-    assignPermissionsToRole
-} from "../../../features/permissions/PermissionSlice.js";
 
 export default function RolesPage() {
     const dispatch = useDispatch();
     const { roles, loading, error, success } = useSelector(state => state.roles);
-    const { allPermissions, rolePermissions } = useSelector(state => state.permissions);
 
     const [name, setName] = useState('');
     const [editing, setEditing] = useState(null);
@@ -34,81 +28,50 @@ export default function RolesPage() {
     const [deleteTargetId, setDeleteTargetId] = useState(null);
     const [operationType, setOperationType] = useState(null);
     const [selectedRole, setSelectedRole] = useState(null);
-    const [selectedPermissions, setSelectedPermissions] = useState([]);
     const [openModal, setOpenModal] = useState(false);
-
-    const handleOpenPermissionsModal = async (role) => {
-        setSelectedRole(role);
-        await dispatch(getPermissionsByRole(role.id));
-        dispatch(getAllPermissions());
-        console.log(allPermissions)
-        setOpenModal(true);
-    };
-
-
-    const handleCloseModal = () => {
-        setOpenModal(false);
-        setSelectedRole(null);
-        setSelectedPermissions([]);
-    };
-
-    const handlePermissionsChange = (permId, checked) => {
-        setSelectedPermissions(prev =>
-            checked ? [...prev, permId] : prev.filter(id => id !== permId)
-        );
-    };
-
-    const handleSubmitPermissions = async () => {
-        if (!selectedRole) return;
-        await dispatch(assignPermissionsToRole({ roleId: selectedRole.id, permissions: selectedPermissions }));
-        handleCloseModal();
-    };
 
     useEffect(() => {
         dispatch(getRoles());
     }, [dispatch]);
 
     useEffect(() => {
-        if (rolePermissions?.length > 0) {
-            setSelectedPermissions(rolePermissions.map(p => p.id));
+        if (!operationType) return;
+        if (error) toast.error(error);
+        else if (success) toast.success('تمت العملية بنجاح');
+        dispatch(resetStatus());
+        setOperationType(null);
+    }, [error, success, operationType, dispatch]);
+
+    const handleOpenPermissionsModal = (role) => {
+        setSelectedRole(role);
+        setOperationType(null);
+        setOpenModal(true);
+    };
+
+    const handleCloseModal = () => {
+        setOpenModal(false);
+    };
+
+    const handleSubmitRole = async () => {
+        if (!name.trim()) {
+            return toast.warning('الرجاء إدخال اسم الدور');
         }
-    }, [rolePermissions]);
-
-    useEffect(() => {
-        if (operationType && success && !loading) {
-            toast.success('تمت العملية بنجاح');
-            dispatch(resetStatus());
-            setOperationType(null);
-        } else if (operationType && error) {
-            toast.error(error);
-            dispatch(resetStatus());
-            setOperationType(null);
-        }
-    }, [error, success, loading, operationType, dispatch]);
-
-    const handleSubmit = async () => {
-        if (!name.trim()) return toast.warning('الرجاء إدخال اسم الدور');
-
-        const data = { name };
         setOperationType(editing ? 'edit' : 'add');
-
+        const data = { name };
         if (editing) {
-            await dispatch(editRole({ id: editing.id, data })).unwrap();
+            await dispatch(editRole({ id: editing.id, data }));
         } else {
-            await dispatch(addRole(data)).unwrap();
+            await dispatch(addRole(data));
         }
-
         setName('');
         setEditing(null);
-        dispatch(getRoles());
     };
 
     const confirmDelete = async () => {
         if (deleteTargetId) {
             setOperationType('delete');
-            await dispatch(deleteRole(deleteTargetId)).unwrap();
+            await dispatch(deleteRole(deleteTargetId));
             setDeleteTargetId(null);
-            dispatch(getRoles());
         }
         setConfirmOpen(false);
     };
@@ -123,9 +86,9 @@ export default function RolesPage() {
         setConfirmOpen(true);
     };
 
-    const filteredRoles = roles?.filter(role =>
+    const filteredRoles = roles.filter(role =>
         role.name.toLowerCase().includes(search.toLowerCase())
-    ) || [];
+    );
 
     return (
         <div className="page-container">
@@ -140,7 +103,7 @@ export default function RolesPage() {
                         placeholder="اسم الدور"
                         className="input"
                     />
-                    <button onClick={handleSubmit} className="button">
+                    <button onClick={handleSubmitRole} className="button">
                         {editing ? 'تعديل' : 'إضافة'}
                     </button>
                 </div>
@@ -167,27 +130,18 @@ export default function RolesPage() {
                         </tr>
                         </thead>
                         <tbody>
-                        {filteredRoles.map((item) => (
+                        {filteredRoles.map(item => (
                             <tr key={item.id}>
                                 <td>{item.name}</td>
                                 <td>
                                     <div className="action-buttons">
-                                        <button
-                                            onClick={() => toast.info(`عرض: ${item.name}`)}
-                                            className="icon-button icon-purple"
-                                        >
+                                        <button onClick={() => toast.info(`عرض: ${item.name}`)} className="icon-button icon-purple">
                                             <Eye size={18} />
                                         </button>
-                                        <button
-                                            onClick={() => handleEdit(item)}
-                                            className="icon-button icon-green"
-                                        >
+                                        <button onClick={() => handleEdit(item)} className="icon-button icon-green">
                                             <Pencil size={18} />
                                         </button>
-                                        <button
-                                            onClick={() => handleDeleteClick(item.id)}
-                                            className="icon-button icon-red"
-                                        >
+                                        <button onClick={() => handleDeleteClick(item.id)} className="icon-button icon-red">
                                             <Trash2 size={18} />
                                         </button>
                                         <button
@@ -219,21 +173,19 @@ export default function RolesPage() {
                     setEditing(null);
                     setName('');
                 }}
-                onSubmit={handleSubmit}
+                onSubmit={handleSubmitRole}
                 name={name}
                 setName={setName}
             />
 
-            <PermissionsModal
-                open={openModal}
-                onClose={handleCloseModal}
-                permissions={allPermissions}
-                selected={selectedPermissions}
-                onChange={handlePermissionsChange}
-                onSubmit={handleSubmitPermissions}
-                roleName={selectedRole?.name}
-                id={selectedRole}
-            />
+            {selectedRole && (
+                <PermissionsModal
+                    open={openModal}
+                    onClose={handleCloseModal}
+                    roleName={selectedRole.name}
+                    id={selectedRole.id}
+                />
+            )}
         </div>
     );
 }

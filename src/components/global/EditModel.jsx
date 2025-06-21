@@ -34,7 +34,7 @@ export default function EditModal({ open, onClose, onSubmit, name, setName, type
                         onSubmit();
                         onClose();
                     }}>حفظ</button>
-                    <button className="button" style={{ backgroundColor: '#6c757d' }} onClick={onClose}>إلغاء</button>
+                    <button className="btn cancel" style={{ backgroundColor: '#d2d4d5' }} onClick={onClose}>إلغاء</button>
                 </div>
             </div>
         </div>

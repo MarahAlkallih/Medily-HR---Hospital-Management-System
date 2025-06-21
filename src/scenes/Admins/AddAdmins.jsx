@@ -27,7 +27,6 @@ const AddAdmin = () => {
         if (!roles || roles.length === 0) {
             dispatch(getRoles());
         }
-        console.log(roles);
     }, [dispatch]);
 
     useEffect(() => {
@@ -37,7 +36,7 @@ const AddAdmin = () => {
                 { position: 'top-center', autoClose: 3000 }
             );
             setFormData({ name: '', username: '', password: '', role_id: '' });
-        } else {
+        } else if(error){
             toast.error(
                 <span><FaExclamationTriangle className="mr-2" /> {error || 'حدث خطأ أثناء الإضافة'}</span>,
                 { position: 'top-center', autoClose: 5000 }
@@ -47,12 +46,11 @@ const AddAdmin = () => {
     }, [success, error,dispatch]);
 
     const handleChange = (e) => {
-        setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+        setFormData((prev) => ({ ...prev, [e.target.name]: e.target.name==='role_id'?parseInt(e.target.value) :e.target.value }));
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log(formData)
         dispatch(addAdmin(formData));
     };
 

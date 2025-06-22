@@ -3,7 +3,6 @@ export const FetchEmpService=async ()=>{
     
     try{
         const response=await api.get('/employees');
-        console.log(response.data);
         return response.data;
 
     }catch(error){

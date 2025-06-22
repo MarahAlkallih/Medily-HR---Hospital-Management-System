@@ -50,7 +50,6 @@
 
 
 .button {
-    padding: 10px 16px;
     background: var(--button-color);
     color: white;
     border: none;

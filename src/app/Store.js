@@ -11,6 +11,8 @@ import employeeSlice from "../features/employees/EmpSlice.js";
 import ClassSlice from "../features/classes/ClassSlice.js";
 import permissionSlice from "../features/permissions/PermissionSlice.js";
 import salarySlice from "../features/salary/SalarySlice.js";
+import salaryModSlice from "../features/salary-modifications/CRUD/SalaryModSlice.js";
+import salaryModRelationSlice from "../features/salary-modifications/relation/SalaryModRelationSlice.js";
  const store= configureStore({
  reducer:{
      topbar:topbarReducer,
@@ -24,7 +26,9 @@ import salarySlice from "../features/salary/SalarySlice.js";
      qualifications:AQSlice,
      classes:ClassSlice,
      permissions:permissionSlice,
-     salary:salarySlice
+     salary:salarySlice,
+     salaryMod:salaryModSlice,
+     salaryModRelations:salaryModRelationSlice
  }
 });
 

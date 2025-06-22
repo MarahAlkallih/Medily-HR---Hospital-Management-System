@@ -2,25 +2,28 @@
   border-radius: 40px;
   border: 1px solid gray; 
   width: 220px;
-  height: 40px;
+  height: 46px;
   padding: 10px;
   outline: none; 
+  font-family: 'Cairo', sans-serif;
 }
 
 .text {
   color: rgb(132, 131, 133);
   margin-right: 28px;
+  font-family: 'Cairo', sans-serif;
 }
 .select-form{
    border-radius: 40px;
   border: 1px solid gray;
   width: 220px;
-  height: 40px;
+  height: 46px;
   padding: 10px;
   font-size: 14px;
   background-color: white;
   appearance: none;
   background-position: right 10px center;
   background-size: 16px;
+  font-family: 'Cairo', sans-serif;
 
 }

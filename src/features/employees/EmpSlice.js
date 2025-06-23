@@ -5,7 +5,7 @@ export const fetchEmp=createAsyncThunk("employees/fetch",
         try{
             return await EmpService.FetchEmpService();
         }catch (error){
-            return thunkAPI.rejectWithValue("فشل التحميل");
+           return thunkAPI.rejectWithValue(error.message || "حدث خطأ أثناء التحميل ");
         }
     }
 );
@@ -15,7 +15,7 @@ export const addEmp=createAsyncThunk("employee/add",
             return await EmpService.AddEmpService(data);
 
         }catch (error){
-            return thunkAPI.rejectWithValue(" حدث خطأ");
+         return thunkAPI.rejectWithValue(error.message || "حدث خطأ أثناء إضافة الموظف");
         }
 
     }

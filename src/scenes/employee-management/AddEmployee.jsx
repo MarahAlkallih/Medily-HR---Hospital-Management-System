@@ -12,6 +12,7 @@ const AddEmployee = () => {
     const { classes } = useSelector(state => state.classes);
     const { jobTitles } = useSelector((state) => state.jobTitles);
     const { aq, loading, error, success } = useSelector(state => state.qualifications);
+    const { error: empError } = useSelector(state => state.employees);
 
     const [formEmp, setFormEmp] = useState({
         "first_name": "",
@@ -20,7 +21,7 @@ const AddEmployee = () => {
         "participation_date": "",
         "birth_date": "",
         "phone_number": "",
-        "address": "damas",
+        "address": "",
         "initial_gross_salary": "",
         "ntional_number": "",
         "birthplace": "",
@@ -56,12 +57,15 @@ const AddEmployee = () => {
 
     }))
     useEffect(() => {
+         if (empError) {
+        window.alert(empError); 
+    }
         dispatch(getClasses());
         dispatch(getJobs());
         dispatch(getAQ());
 
 
-    }, [dispatch]);
+    }, [dispatch,empError]);
     const handleSubmit = () => {
         console.log(formEmp);
         dispatch(addEmp(formEmp));

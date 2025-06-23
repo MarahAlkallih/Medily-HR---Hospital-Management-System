@@ -5,10 +5,12 @@ import { FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
 import {addAdmin, resetStatus} from '../../features/admins/AdminSlice';
 import { getRoles } from '../../features/admins/roles/RoleSlice';
 import './AddAdmin.css';
+import useToast from '../../components/hooks/useToast.jsx'
 
 const AddAdmin = () => {
     const dispatch = useDispatch();
     const { loading, success, error } = useSelector((state) => state.admins);
+    const { notifySuccess, notifyError, notifyInfo } = useToast()
     const {
         roles,
         loading: rolesLoading,
@@ -31,10 +33,7 @@ const AddAdmin = () => {
 
     useEffect(() => {
         if (success) {
-            toast.success(
-                <span><FaCheckCircle className="mr-2" /> تمت إضافة المشرف بنجاح</span>,
-                { position: 'top-center', autoClose: 3000 }
-            );
+            notifySuccess(' تمت إضافة المشرف بنجاح')
             setFormData({ name: '', username: '', password: '', role_id: '' });
         } else if(error){
             toast.error(

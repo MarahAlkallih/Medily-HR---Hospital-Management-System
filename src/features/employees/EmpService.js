@@ -1,10 +1,9 @@
-import { data } from "react-router-dom";
 import api from "../../app/Api";
 export const FetchEmpService=async ()=>{
     
     try{
         const response=await api.get('/employees');
-        console.log(response.data.message);
+        console.log(response.data);
         return response.data;
 
     }catch(error){

@@ -1,11 +1,6 @@
 import React from 'react';
+import SalaryModList from '../salaryMod/SalaryModList';
 
-const DisplayRights = () => {
-    return (
-        <div>
-            display rights
-        </div>
-    );
-};
-
-export default DisplayRights;
+export default function DisplayRights() {
+    return <SalaryModList modType="allowance" />;
+}

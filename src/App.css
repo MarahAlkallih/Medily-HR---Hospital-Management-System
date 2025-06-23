@@ -10,10 +10,12 @@ html, body, #root {
   --frame-background:#EDEDED;
   --sidebar-width:280px;
   --topbar-height:120px;
-
+  overflow: visible;
   font-family: 'Cairo', sans-serif;
   background-color: var(--frame-background);
   height: 100vh;
   margin: 0;
   padding: 0;
 }
+
+

@@ -6,6 +6,7 @@ import decisionsIcon from '../../assets/sidebar/Project-Management.svg';
 import proceduresIcon from '../../assets/sidebar/Services.svg';
 import { AdminPanelSettingsOutlined } from '@mui/icons-material';
 
+
 export const SideBarData = [
   {
     title: "المشرفين",
@@ -20,12 +21,12 @@ export const SideBarData = [
   {
     title: "إدارة الخصومات",
     icon: <img src={deductionsIcon} height={30} width={30} alt="الخصومات" />,
-    link: "/deductions",
+    link: "/deductions/list",
   },
   {
     title: "إدارة المستحقات",
     icon: <img src={rightsIcon} height={30} width={30} alt="المستحقات" />,
-    link: "/rights",
+    link: "/rights/list",
   },
   {
     title: "ادارة الرواتب",

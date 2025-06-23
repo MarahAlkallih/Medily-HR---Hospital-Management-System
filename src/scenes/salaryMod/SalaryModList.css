@@ -1,0 +1,78 @@
+/* SalaryModList.css */
+.salary-mod-list-container {
+    overflow:visible;
+    padding: 15px;
+    max-width: 1400px;
+    margin:auto;
+    direction: rtl;
+}
+
+.page-title {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    color: #5a4a9c;
+    font-size: 1.75rem;
+}
+
+.MuiDataGrid-root {
+    overflow: visible !important;
+}
+.MuiDataGrid-main {
+    overflow: visible !important;
+}
+
+
+
+
+.table-container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: visible;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    height: 70vh;
+}
+
+.data-grid-header {
+    background-color: #f5f3ff;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #5a4a9c;
+}
+
+.data-grid-cell {
+    border-bottom: 1px solid #f0f0f0;
+    font-family: 'Cairo', sans-serif;
+}
+
+.data-grid-footer {
+    border-top: 1px solid #f0f0f0;
+    font-family: 'Cairo', sans-serif;
+}
+
+.error-alert {
+    margin-top: 16px;
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 16px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    text-align: center;
+}
+
+.action-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    margin: 0 5px;
+    color: #8C80BF;
+    transition: color 0.3s ease;
+}
+
+.action-button:hover {
+    color: #7a6fb3;
+}

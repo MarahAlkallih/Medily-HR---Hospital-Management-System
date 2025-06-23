@@ -11,13 +11,8 @@ import ProtectedRoute from "./components/ProtectedRouter.jsx";
 import AddEmployee from "./scenes/employee-management/AddEmployee.jsx";
 import DisplayEmployees from "./scenes/employee-management/DisplayEmployees.jsx";
 import AddDecision from "./scenes/decision/AddDecision.jsx";
-import DisplayDecisions from "./scenes/decision/DisplayDecisions.jsx";
-import AddDeduction from "./scenes/deduction/AddDeduction.jsx";
 import DisplayDeductions from "./scenes/deduction/DisplayDeductions.jsx";
-import AddRight from "./scenes/rights/AddRight.jsx";
 import DisplayRights from "./scenes/rights/DisplayRights.jsx";
-import SalaryOverview from "./scenes/procedures/SalaryOverview.jsx";
-import EmployeeSalaryDetails from "./scenes/procedures/EmployeeSalaryDetails.jsx";
 import AddAdmins from "./scenes/Admins/AddAdmins.jsx";
 import ViewAdmins from "./scenes/Admins/ViewAdmins.jsx";
 import DisplayDetails from './scenes/employee-management/DisplayEmployeeDetails.jsx';
@@ -28,6 +23,9 @@ import QualificationsPage from "./scenes/procedures/qualifications/Qualification
 import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
 import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
 import SalaryTable from "./scenes/procedures/SalaryOverview.jsx";
+import SalaryModForm from "./scenes/salaryMod/SalaryModForm.jsx";
+import SalaryModView from "./scenes/salaryMod/SalaryModView.jsx";
+
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -79,19 +77,24 @@ function App() {
                     <Route path="add" element={<AddDecision />} />
                 </Route>
 
-                {/* deductions */}
+
                 <Route path="deductions">
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<DisplayDeductions />} />
-                    <Route path="add" element={<AddDeduction />} />
+                    <Route path="add" element={<SalaryModForm modType="deduction" />} />
+                    <Route path="edit/:id" element={<SalaryModForm modType="deduction" />} />
+                    <Route path=":id" element={<SalaryModView modType="deduction" />} />
                 </Route>
 
-                {/* rights */}
                 <Route path="rights">
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<DisplayRights />} />
-                    <Route path="add" element={<AddRight />} />
+                    <Route path="add" element={<SalaryModForm modType="allowance" />} />
+                    <Route path="edit/:id" element={<SalaryModForm modType="allowance" />} />
+                    <Route path=":id" element={<SalaryModView modType="allowance" />} />
                 </Route>
+
+
 
                 {/* procedures */}
 

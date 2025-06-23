@@ -56,7 +56,7 @@ const ViewAdmins = () => {
     const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
     const [openRoleDialog, setOpenRoleDialog] = useState(false);
     const [newRole, setNewRole] = useState("");
-
+    const validAdmins = useMemo(() => admins.filter((a) => a && a.id !== undefined), [admins]);
     useEffect(() => {
         dispatch(getAllAdmins());
         dispatch(getRoles());
@@ -184,7 +184,7 @@ const ViewAdmins = () => {
                         }}
                     >
                         <DataGrid
-                            rows={admins}
+                            rows={validAdmins}
                             columns={columns}
                             pageSize={8}
                             rowsPerPageOptions={[8]}

@@ -1,13 +1,14 @@
 //src/components/global/ConfirmModal
 import React from 'react';
 import './ConfirmModal.css';
+import {createPortal} from "react-dom";
 
 const ConfirmModal = ({ isOpen, title, message, onConfirm, onCancel }) => {
     if (!isOpen) return null;
 
 
 
-    return (
+    return createPortal(
         <div className="modal-backdrop">
             <div className="modal-box">
                 <h3>{title}</h3>
@@ -22,6 +23,7 @@ const ConfirmModal = ({ isOpen, title, message, onConfirm, onCancel }) => {
                 </div>
             </div>
         </div>
+        ,document.body
     );
 };
 

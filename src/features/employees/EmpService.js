@@ -11,7 +11,17 @@ export const FetchEmpService=async ()=>{
 
     }
 }
+export const GetByIDSevice=async (id)=>{
+  try{
+    const response =await api.get(`/employees/${id}`);
+    console.log(response.data);
+    return response.data;
 
+  }
+  catch(error){
+  throw error?.response?.data || {message: "خطأ غير متوقع  "}
+  }
+}
 export const AddEmpService=async (employee)=>{
     try{
     const req= await api.post('/employees',employee);
@@ -22,19 +32,20 @@ export const AddEmpService=async (employee)=>{
 
   }
 }
-
-export const EditEmpService=async (id,employee)=>{
-  try{
-    const req= await api.put(`${id}`,employee);
+export const EditEmpService=async (id,data)=>{
+   try{
+    const req= await api.patch(`/employees/${id}`,data);
+    console.log(req.data);
     return req.data;
   }catch (error){
-    throw error.req?.data || {message: "خطأ غير متوقع"} 
+    throw error?.response?.data || {message: "خطأ غير متوقع  "}
 
   }
 }
+
 export const DeleteEmpService=async (id)=>{
   try{
-    const req= await api.delete(`${id}`);
+    const req= await api.delete(`/employees/${id}`);
     return req.data;
   }catch (error){
     throw error.req?.data || {message: "خطأ غير متوقع"} 

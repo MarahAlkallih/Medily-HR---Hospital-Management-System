@@ -1,0 +1,43 @@
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  font-family: "Cairo", sans-serif;
+  width: 300px;
+}
+
+.modal-content h3 {
+  margin-bottom: 20px;
+   font-family: "Cairo", sans-serif;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 20px;
+  text-align: right;
+   font-family: "Cairo", sans-serif;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+   font-family: "Cairo", sans-serif;
+}
+.modal-buttons .text{
+  font-family: "Cairo", sans-serif;
+}

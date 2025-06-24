@@ -69,3 +69,10 @@
 .grid .MuiDataGrid-row {
   direction: rtl;
 }
+.icon :hover{
+color: var(--lelac-color); 
+
+}
+.icon{
+  margin: 24px; 
+}

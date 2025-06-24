@@ -7,6 +7,8 @@ import { getJobs } from "../../features/job title/jobTitlesSlice.js";
 import { getAQ } from "../../features/academic qualifications/aqSlice.js";
 import { addEmp } from "../../features/employees/EmpSlice.js";
 import { useDispatch, useSelector } from "react-redux";
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 const AddEmployee = () => {
     const dispatch = useDispatch();
     const { classes } = useSelector(state => state.classes);
@@ -58,7 +60,7 @@ const AddEmployee = () => {
     }))
     useEffect(() => {
          if (empError) {
-        window.alert(empError); 
+        toast.error(empError);
     }
         dispatch(getClasses());
         dispatch(getJobs());

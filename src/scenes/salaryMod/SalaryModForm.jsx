@@ -1,18 +1,26 @@
 // SalaryModForm.jsx - نسخة بدون MUI بالكامل
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { addSalaryMod, editSalaryMod, getOneSalaryMod, resetStatus } from '../../features/salary-modifications/CRUD/SalaryModSlice';
+import React, {useEffect, useState} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
 import {
-    saveClassesForMod,
-    saveJobTitlesForMod,
-    saveAcademicModsForMod,
+    addSalaryMod,
+    editSalaryMod,
+    getOneSalaryMod,
+    resetStatus
+} from '../../features/salary-modifications/CRUD/SalaryModSlice';
+import {
+    getAcademicModsByMod,
     getClassesByMod,
     getJobTitlesByMod,
-    getAcademicModsByMod,
-    resetSalaryModRelationStatus
+    resetSalaryModRelationStatus,
+    saveAcademicModsForMod,
+    saveClassesForMod,
+    saveJobTitlesForMod
 } from '../../features/salary-modifications/relation/SalaryModRelationSlice';
-import { useNavigate, useParams } from 'react-router-dom';
+import {useNavigate, useParams} from 'react-router-dom';
 import './SalaryModForm.css';
+import {getClasses} from "../../features/classes/ClassSlice.js";
+import {getJobs} from "../../features/job title/jobTitlesSlice.js";
+import {getAQ} from "../../features/academic qualifications/aqSlice.js";
 
 export default function SalaryModForm({ modType }) {
     const dispatch = useDispatch();
@@ -21,8 +29,10 @@ export default function SalaryModForm({ modType }) {
     const isEdit = Boolean(id);
 
     const { oneSalaryMod, loading, error } = useSelector(state => state.salaryMod);
-    const { classes, jobTitles, academicMods } = useSelector(state => state.salaryModRelations);
-
+    const { RelationClasses, RelationJobTitles, RelationAcademicMods } = useSelector(state => state.salaryModRelations);
+    const {classes} = useSelector(state => state.classes);
+    const {jobTitles} = useSelector(state => state.jobTitles);
+    const {aq} = useSelector(state => state.qualifications);
     const [errors, setErrors] = useState({ name: false, cal_type: false, value: false });
     const [form, setForm] = useState({ name: '', description: '', cal_type: '', value: '' });
     const [submitError, setSubmitError] = useState('');
@@ -37,14 +47,21 @@ export default function SalaryModForm({ modType }) {
             dispatch(getJobTitlesByMod(id));
             dispatch(getAcademicModsByMod(id));
         }
+        dispatch(getClasses())
+        dispatch(getJobs())
+        dispatch(getAQ())
+        console.log(classes,aq,jobTitles)
         return () => {
             dispatch(resetStatus());
             dispatch(resetSalaryModRelationStatus());
+            setSelectedJobs([]);
+            setSelectedAcademics([]);
+            setSelectedClasses([]);
         };
     }, [dispatch, id]);
 
     useEffect(() => {
-        if (oneSalaryMod) {
+        if (isEdit && oneSalaryMod) {
             setForm({
                 name: oneSalaryMod.name || '',
                 description: oneSalaryMod.description || '',
@@ -52,11 +69,34 @@ export default function SalaryModForm({ modType }) {
                 value: oneSalaryMod.value || ''
             });
         }
-    }, [oneSalaryMod]);
+    }, [oneSalaryMod, isEdit]);
 
-    useEffect(() => setSelectedClasses(classes), [classes]);
-    useEffect(() => setSelectedJobs(jobTitles), [jobTitles]);
-    useEffect(() => setSelectedAcademics(academicMods), [academicMods]);
+    useEffect(() => {
+        if (!isEdit) {
+            setForm({ name: '', description: '', cal_type: '', value: '' });
+            setSelectedJobs([]);
+            setSelectedClasses([]);
+            setSelectedAcademics([]);
+            dispatch(resetSalaryModRelationStatus());
+        }
+    }, [id, isEdit]);
+
+    useEffect(() => {
+        if (RelationClasses.length > 0 && classes.length > 0) {
+            const classIds = RelationClasses.map(c => c.id);
+            setSelectedClasses(classIds);
+        }
+
+        if (RelationJobTitles.length > 0 && jobTitles.length > 0) {
+            const jobIds = RelationJobTitles.map(j => j.id);
+            setSelectedJobs(jobIds);
+        }
+
+        if (RelationAcademicMods.length > 0 && aq.length > 0) {
+            const academicIds = RelationAcademicMods.map(a => a.id);
+            setSelectedAcademics(academicIds);
+        }
+    }, [RelationClasses, RelationJobTitles, RelationAcademicMods, classes, jobTitles, aq]);
 
     const validateForm = () => {
         const newErrors = {
@@ -83,13 +123,12 @@ export default function SalaryModForm({ modType }) {
                 payload = { id, ...data };
                 await dispatch(editSalaryMod(payload)).unwrap();
             } else {
-                const res = await dispatch(addSalaryMod(data)).unwrap();
-                payload = res;
+                payload = await dispatch(addSalaryMod(data)).unwrap();
             }
 
-            await dispatch(saveClassesForMod({ classId: payload.id, ids: selectedClasses }));
-            await dispatch(saveJobTitlesForMod({ jobTitleId: payload.id, ids: selectedJobs }));
-            await dispatch(saveAcademicModsForMod({ academicId: payload.id, ids: selectedAcademics }));
+            await dispatch(saveClassesForMod({ salaryModId: payload.id, ids: selectedClasses }));
+            await dispatch(saveJobTitlesForMod({ salaryModId: payload.id, ids: selectedJobs }));
+            await dispatch(saveAcademicModsForMod({ salaryModId: payload.id, ids: selectedAcademics }));
 
             navigate(`/${modType}s`);
         } catch (error) {
@@ -97,9 +136,23 @@ export default function SalaryModForm({ modType }) {
         }
     };
 
-    const toggleSelect = (id, list, setter) => {
-        setter(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+    const toggleSelect = (id, setter) => {
+        setter(prev => prev.includes(id)
+            ? prev.filter(x => x !== id)
+            : [...prev, id]
+        );
     };
+
+    const toggleSelectAll = (allItems, selectedItems, setSelected) => {
+        if (selectedItems.length === allItems.length) {
+            setSelected([]);
+        } else {
+            const allIds = allItems.map(item => item.id);
+            setSelected(allIds);
+        }
+    };
+
+
 
     const getModTypeName = () => modType === 'allowance' ? 'مستحق' : 'خصم';
 
@@ -155,14 +208,23 @@ export default function SalaryModForm({ modType }) {
             </div>
 
             <div className="form-container">
-                <h3 className="section-title">الفئات</h3>
+                <h3 className="section-title">
+                    الفئات
+                    <button
+                        type="button"
+                        className="select-all-button"
+                        onClick={() => toggleSelectAll(classes, selectedClasses, setSelectedClasses)}
+                    >
+                        {selectedClasses.length === classes.length ? "إلغاء التحديد" : "تحديد الكل"}
+                    </button>
+                </h3>
                 <div className="checkbox-section">
                     {classes.map(c => (
                         <label key={c.id} className="checkbox-label">
                             <input
                                 type="checkbox"
                                 checked={selectedClasses.includes(c.id)}
-                                onChange={() => toggleSelect(c.id, selectedClasses, setSelectedClasses)}
+                                onChange={() => toggleSelect(c.id, setSelectedClasses)}
                             />
                             {c.name}
                         </label>
@@ -170,15 +232,25 @@ export default function SalaryModForm({ modType }) {
                 </div>
             </div>
 
+
             <div className="form-container">
-                <h3 className="section-title">المسميات الوظيفية</h3>
+                <h3 className="section-title">
+                    المسميات الوظيفية
+                    <button
+                        type="button"
+                        className="select-all-button"
+                        onClick={() => toggleSelectAll(jobTitles, selectedJobs, setSelectedJobs)}
+                    >
+                        {selectedJobs.length === jobTitles.length ? "إلغاء التحديد" : "تحديد الكل"}
+                    </button>
+                </h3>
                 <div className="checkbox-section">
                     {jobTitles.map(j => (
                         <label key={j.id} className="checkbox-label">
                             <input
                                 type="checkbox"
                                 checked={selectedJobs.includes(j.id)}
-                                onChange={() => toggleSelect(j.id, selectedJobs, setSelectedJobs)}
+                                onChange={() => toggleSelect(j.id, setSelectedJobs)}
                             />
                             {j.name}
                         </label>
@@ -186,21 +258,32 @@ export default function SalaryModForm({ modType }) {
                 </div>
             </div>
 
+
             <div className="form-container">
-                <h3 className="section-title">المؤهلات الأكاديمية</h3>
+                <h3 className="section-title">
+                    المؤهلات الأكاديمية
+                    <button
+                        type="button"
+                        className="select-all-button"
+                        onClick={() => toggleSelectAll(aq, selectedAcademics, setSelectedAcademics)}
+                    >
+                        {selectedAcademics.length === aq.length ? "إلغاء التحديد" : "تحديد الكل"}
+                    </button>
+                </h3>
                 <div className="checkbox-section">
-                    {academicMods.map(a => (
+                    {aq?.map(a => (
                         <label key={a.id} className="checkbox-label">
                             <input
                                 type="checkbox"
                                 checked={selectedAcademics.includes(a.id)}
-                                onChange={() => toggleSelect(a.id, selectedAcademics, setSelectedAcademics)}
+                                onChange={() => toggleSelect(a.id, setSelectedAcademics)}
                             />
                             {a.name}
                         </label>
                     ))}
                 </div>
             </div>
+
 
             <div className="salary-form-actions">
                 <button className="cancel-form" onClick={() => navigate(`/${modType}s`)}>إلغاء</button>

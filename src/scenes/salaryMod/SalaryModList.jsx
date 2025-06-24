@@ -49,7 +49,7 @@ export default function SalaryModList({ modType }) {
 
     const validatedMods = validateData(salaryMods);
 
-    const handleView = id => navigate(`/${modType}s/${id}`);
+    const handleView = id => navigate(`/${modType}s/view/${id}`);
     const handleEdit = id => navigate(`/${modType}s/edit/${id}`);
     const handleDelete = id => dispatch(deleteSalaryMod(id));
     const handleMenuOpen = (event, id) => {

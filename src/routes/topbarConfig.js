@@ -53,7 +53,7 @@ const topbarConfig = {
         ],
     },
 
-    // ================== deduction ==================
+// ================== deductions ==================
     "/deductions/list": {
         sectionTitle: "عرض الخصومات",
         paths: ["الخصومات", "عرض الخصومات"],
@@ -70,8 +70,28 @@ const topbarConfig = {
             { label: "إضافة خصم", path: "/deductions/add" },
         ],
     },
+    "/deductions/edit/:id": {
+        sectionTitle: "تعديل خصم",
+        paths: ["الخصومات", "عرض الخصومات", "تعديل خصم"],
+        tabs: [
+            { label: "عرض الخصومات", path: "/deductions/list" },
+            { label: "عرض الخصم", path: "/deductions/view/:id" },
+            { label: "تعديل الخصم", path: "/deductions/edit/:id" },
+            { label: "إضافة خصم", path: "/deductions/add" },
+        ],
+    },
+    "/deductions/view/:id": {
+        sectionTitle: "عرض الخصم",
+        paths: ["الخصومات", "عرض الخصومات", "عرض الخصم"],
+        tabs: [
+            { label: "عرض الخصومات", path: "/deductions/list" },
+            { label: "عرض الخصم", path: "/deductions/view/:id" },
+            { label: "تعديل الخصم", path: "/deductions/edit/:id" },
+            { label: "إضافة خصم", path: "/deductions/add" },
+        ],
+    },
 
-    // ================== right ==================
+// ================== rights ==================
     "/rights/list": {
         sectionTitle: "عرض المستحقات",
         paths: ["المستحقات", "عرض المستحقات"],
@@ -85,6 +105,26 @@ const topbarConfig = {
         paths: ["المستحقات", "إضافة مستحق"],
         tabs: [
             { label: "عرض المستحقات", path: "/rights/list" },
+            { label: "إضافة مستحق", path: "/rights/add" },
+        ],
+    },
+    "/rights/edit/:id": {
+        sectionTitle: "تعديل مستحق",
+        paths: ["المستحقات", "عرض المستحقات", "تعديل مستحق"],
+        tabs: [
+            { label: "عرض المستحقات", path: "/rights/list" },
+            { label: "عرض المستحق", path: "/rights/view/:id" },
+            { label: "تعديل المستحق", path: "/rights/edit/:id" },
+            { label: "إضافة مستحق", path: "/rights/add" },
+        ],
+    },
+    "/rights/view/:id": {
+        sectionTitle: "عرض المستحق",
+        paths: ["المستحقات", "عرض المستحقات", "عرض المستحق"],
+        tabs: [
+            { label: "عرض المستحقات", path: "/rights/list" },
+            { label: "عرض المستحق", path: "/rights/view/:id" },
+            { label: "تعديل المستحق", path: "/rights/edit/:id" },
             { label: "إضافة مستحق", path: "/rights/add" },
         ],
     },

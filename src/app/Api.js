@@ -1,7 +1,7 @@
 import axios from "axios";
 
 
-const url = 'https://sharing-correctly-elk.ngrok-free.app/';
+const url = 'https://sharing-correctly-elk.ngrok-free.app';
 
 const api = axios.create({
     baseURL: url,

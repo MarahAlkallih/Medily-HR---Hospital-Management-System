@@ -83,7 +83,7 @@ function App() {
                     <Route path="list" element={<DisplayDeductions />} />
                     <Route path="add" element={<SalaryModForm modType="deduction" />} />
                     <Route path="edit/:id" element={<SalaryModForm modType="deduction" />} />
-                    <Route path=":id" element={<SalaryModView modType="deduction" />} />
+                    <Route path="view/:id" element={<SalaryModView modType="deduction" />} />
                 </Route>
 
                 <Route path="rights">
@@ -91,7 +91,7 @@ function App() {
                     <Route path="list" element={<DisplayRights />} />
                     <Route path="add" element={<SalaryModForm modType="allowance" />} />
                     <Route path="edit/:id" element={<SalaryModForm modType="allowance" />} />
-                    <Route path=":id" element={<SalaryModView modType="allowance" />} />
+                    <Route path="view/:id" element={<SalaryModView modType="allowance" />} />
                 </Route>
 
 

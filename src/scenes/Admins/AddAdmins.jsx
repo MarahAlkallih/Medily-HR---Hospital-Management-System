@@ -36,10 +36,7 @@ const AddAdmin = () => {
             notifySuccess(' تمت إضافة المشرف بنجاح')
             setFormData({ name: '', username: '', password: '', role_id: '' });
         } else if(error){
-            toast.error(
-                <span><FaExclamationTriangle className="mr-2" /> {error || 'حدث خطأ أثناء الإضافة'}</span>,
-                { position: 'top-center', autoClose: 5000 }
-            );
+            notifyError('حدث خطأ أثناء الإضافة')
         }
         dispatch(resetStatus());
     }, [success, error,dispatch]);
@@ -50,6 +47,8 @@ const AddAdmin = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (!formData.name.trim() || !formData.password.trim() || !formData.username.trim() || !formData.role_id)
+            return notifyInfo('يرجى تعبئة البيانات')
         dispatch(addAdmin(formData));
     };
 

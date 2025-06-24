@@ -2,6 +2,7 @@ import api from "../../app/Api.js";
 
 export const fetchClasses =async () =>{
     const response = await  api.get('/classes');
+    console.log(response.data);
     return response.data;
 }
 

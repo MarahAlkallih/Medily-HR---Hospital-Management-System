@@ -19,3 +19,15 @@ html, body, #root {
 }
 
 
+.error-alert {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background-color: #ffebee;
+  color: #c62828;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+}
+
+
+

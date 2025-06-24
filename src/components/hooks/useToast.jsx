@@ -22,7 +22,7 @@ const useToast = () => {
 
     const notifyInfo = (message) => {
         toast.info(message, {
-            position: "top-right",
+            position: "top-center",
             autoClose: 3000,
             closeOnClick: true,
             pauseOnHover: true,

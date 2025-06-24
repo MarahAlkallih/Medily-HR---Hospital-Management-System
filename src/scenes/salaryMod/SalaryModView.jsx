@@ -21,7 +21,10 @@ export default function SalaryModView({ modType }) {
     const { id } = useParams();
 
     const { oneSalaryMod, loading, error } = useSelector(state => state.salaryMod);
-    const { classes, jobTitles, academicMods } = useSelector(state => state.salaryModRelations);
+    const { RelationClasses, RelationJobTitles, RelationAcademicMods } = useSelector(state => state.salaryModRelations);
+    const safeRelationClasses = Array.isArray(RelationClasses) ? RelationClasses : [];
+    const safeRelationJobTitles = Array.isArray(RelationJobTitles) ? RelationJobTitles : [];
+    const safeRelationAcademicMods = Array.isArray(RelationAcademicMods) ? RelationAcademicMods : [];
 
     useEffect(() => {
         dispatch(getOneSalaryMod(id));
@@ -73,24 +76,25 @@ export default function SalaryModView({ modType }) {
                     <div className="form-container">
                         <h3 className="section-title">الفئات</h3>
                         <div className="readonly-list">
-                            {classes.map(c => <span key={c.id}>{c.name}</span>)}
-                            {classes.length === 0 && <span>لا توجد فئات</span>}
+                            {safeRelationClasses.map(c => <span key={c.id}>{c.name}</span>)}
+                            {safeRelationClasses.length === 0 && <span>لا توجد فئات</span>}
                         </div>
                     </div>
 
                     <div className="form-container">
                         <h3 className="section-title">المسميات الوظيفية</h3>
                         <div className="readonly-list">
-                            {jobTitles.map(j => <span key={j.id}>{j.name}</span>)}
-                            {jobTitles.length === 0 && <span>لا توجد مسميات</span>}
+                            {safeRelationJobTitles.map(j => <span key={j.id}>{j.name}</span>)}
+                            {safeRelationJobTitles.length === 0 && <span>لا توجد مسميات</span>}
                         </div>
                     </div>
 
                     <div className="form-container">
                         <h3 className="section-title">المؤهلات الأكاديمية</h3>
                         <div className="readonly-list">
-                            {academicMods.map(a => <span key={a.id}>{a.name}</span>)}
-                            {academicMods.length === 0 && <span>لا توجد مؤهلات</span>}
+                            {safeRelationAcademicMods.map(a => <span key={a.id}>{a.name}</span>)}
+                            {safeRelationAcademicMods.length === 0 && <span>لا توجد مسميات</span>}
+
                         </div>
                     </div>
 

@@ -76,9 +76,9 @@ export const saveAcademicModsForMod = createAsyncThunk(
 );
 
 const initialState = {
-    classes: [],
-    jobTitles: [],
-    academicMods: [],
+    RelationClasses: [],
+    RelationJobTitles: [],
+    RelationAcademicMods: [],
     loading: false,
     error: null,
     success: false,
@@ -103,7 +103,7 @@ const salaryModRelationSlice = createSlice({
             })
             .addCase(getClassesByMod.fulfilled, (state, action) => {
                 state.loading = false;
-                state.classes = action.payload.classes;
+                state.RelationClasses = action.payload;
                 state.success = true;
             })
             .addCase(getClassesByMod.rejected, (state, action) => {
@@ -131,7 +131,7 @@ const salaryModRelationSlice = createSlice({
             })
             .addCase(getJobTitlesByMod.fulfilled, (state, action) => {
                 state.loading = false;
-                state.jobTitles = action.payload.jobTitles;
+                state.RelationJobTitles = action.payload;
                 state.success = true;
             })
             .addCase(getJobTitlesByMod.rejected, (state, action) => {
@@ -159,7 +159,7 @@ const salaryModRelationSlice = createSlice({
             })
             .addCase(getAcademicModsByMod.fulfilled, (state, action) => {
                 state.loading = false;
-                state.academicMods = action.payload.academicModifications;
+                state.RelationAcademicMods = action.payload;
                 state.success = true;
             })
             .addCase(getAcademicModsByMod.rejected, (state, action) => {

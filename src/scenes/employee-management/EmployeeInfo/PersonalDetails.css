@@ -1,0 +1,40 @@
+.details-container {
+  margin: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  direction: rtl;
+  font-family: "Cairo", sans-serif;
+  width: 100% ;
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.details-table th,
+.details-table td {
+  padding: 12px 16px;
+  text-align: right;
+  border-bottom: 1px solid #eee;
+}
+
+.details-table th {
+  background-color: #f7f7f7;
+  color: #333;
+  font-weight: bold;
+}
+
+.value-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.edit-icon {
+  cursor: pointer;
+  color: var(--lelac-color);
+  margin-right: 8px;
+}

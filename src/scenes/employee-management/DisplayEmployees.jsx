@@ -7,17 +7,36 @@ import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
-import { fetchEmp } from "../../features/employees/EmpSlice";
+import { fetchEmp, deleteEmp } from "../../features/employees/EmpSlice";
+import ConfirmModal from "../../components/global/ConfirmModal";
 import './Employee.css';
+import { toast } from "react-toastify";
 
 const DisplayEmployees = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const { data, loading, error } = useSelector((state) => state.employees);
+    const { data, loading, error,success } = useSelector((state) => state.employees);
+    const [showConfirm, setShowConfirm] = useState(false);
+    const [selectedId, setSelectedId] = useState(null);
+    const handleDeleteClick = (id) => {
+  setSelectedId(id);
+  setShowConfirm(true);
+};
+const handleConfirmDelete = () => {
+  console.log(selectedId); 
+  dispatch(deleteEmp(selectedId));
+};
+useEffect(() => {
+  dispatch(fetchEmp());
+  
 
-    useEffect(() => {
-        dispatch(fetchEmp());
-    }, [dispatch]);
+}, [dispatch]);
+
+useEffect(() => {
+  if(success){
+    toast.success("تم حذف الموظف");
+  }
+}, [success]);
 
     const formatDate = (dateString) => {
         if (!dateString) return "";
@@ -49,6 +68,7 @@ const DisplayEmployees = () => {
         sp_id: employee.sp_id,
         subs_id: employee.subs_id
     })) || [];
+   
 
     const columns = [
         {
@@ -106,19 +126,21 @@ const DisplayEmployees = () => {
             flex: 1,
             align: "center",
             headerAlign: "center",
-            renderCell: (params) => (
-                <>
-                    <IconButton onClick={() => alert("تعديل الموظف")} color="grey">
-                        <EditIcon />
-                    </IconButton>
-                    <IconButton onClick={() => alert("حذف الموظف")} color="grey">
-                        <DeleteIcon />
-                    </IconButton>
-                    <IconButton onClick={() => navigate(`/employees/${params.row.id}`)} color="#8C80BF">
-                        <ArrowCircleLeftIcon/>
-                    </IconButton>
-                </>
-            ),
+          renderCell: (params) => {
+   
+  return (
+    
+    <>
+      <IconButton onClick={() => handleDeleteClick(params.row.id)} className="icon">
+        <DeleteIcon />
+      </IconButton>
+      <IconButton onClick={() => navigate(`/employees/${params.row.id}`)} className="icon">
+        <ArrowCircleLeftIcon />
+      </IconButton>
+    </>
+  );
+},
+
         },
     ];
 
@@ -131,6 +153,7 @@ const DisplayEmployees = () => {
     }
 
     return (
+        
         <div style={{ height: 600, width: '100%' }}>
             <DataGrid
                 autoHeight={true}
@@ -156,6 +179,14 @@ const DisplayEmployees = () => {
                     toolbarDensityComfortable: 'مريح',
                 }}
             />
+            <ConfirmModal
+  isOpen={showConfirm}
+  title="تأكيد الحذف"
+  message="هل أنت متأكد أنك تريد حذف هذا الموظف؟"
+  onConfirm={handleConfirmDelete}
+  onCancel={() => setShowConfirm(false)}
+/>
+
         </div>
     );
 };

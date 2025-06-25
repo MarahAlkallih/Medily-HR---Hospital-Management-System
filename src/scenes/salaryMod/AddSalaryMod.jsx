@@ -230,7 +230,7 @@ export default function AddSalaryMod({ modType }) {
                                 onClick={() => toggleSelectAll(classes, selectedClasses, setSelectedClasses)}
                                 disabled={isSavingRelations}
                             >
-                                {selectedClasses?.length === classes?.length ? "إلغاء التحديد" : "تحديد الكل"}
+                                {Array.isArray(selectedClasses) && selectedClasses?.length === classes?.length ? "إلغاء التحديد" : "تحديد الكل"}
                             </button>
                         </h4>
                         <div className="checkbox-section">
@@ -260,7 +260,7 @@ export default function AddSalaryMod({ modType }) {
                                 onClick={() => toggleSelectAll(jobTitles, selectedJobs, setSelectedJobs)}
                                 disabled={isSavingRelations}
                             >
-                                {selectedJobs?.length === jobTitles.length ? "إلغاء التحديد" : "تحديد الكل"}
+                                {Array.isArray(selectedJobs) &&( selectedJobs?.length === jobTitles.length ? "إلغاء التحديد" : "تحديد الكل")}
                             </button>
                         </h4>
                         <div className="checkbox-section">
@@ -290,7 +290,7 @@ export default function AddSalaryMod({ modType }) {
                                 onClick={() => toggleSelectAll(aq, selectedAcademics, setSelectedAcademics)}
                                 disabled={isSavingRelations}
                             >
-                                {selectedAcademics?.length === aq.length ? "إلغاء التحديد" : "تحديد الكل"}
+                                {Array.isArray(selectedAcademics) && selectedAcademics?.length === aq.length ? "إلغاء التحديد" : "تحديد الكل"}
                             </button>
                         </h4>
                         <div className="checkbox-section">

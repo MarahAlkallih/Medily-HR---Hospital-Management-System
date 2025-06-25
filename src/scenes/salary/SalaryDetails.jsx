@@ -22,7 +22,7 @@ export default function SalaryDetails() {
         }
 
         setStatus('loading');
-        console.log(numericId)
+        console.log(salary)
         dispatch(getSalaryDetails(numericId))
             .unwrap()
             .then(() => setStatus('succeeded'))
@@ -72,6 +72,7 @@ export default function SalaryDetails() {
             <div className="salary-breakdown">
                 <h3>الزيادات (العلاوات)</h3>
                 {(() => {
+                    console.log(allowances)
                     const parsed = typeof allowances === 'string' ? JSON.parse(allowances) : allowances;
                     return parsed && Object.entries(parsed).map(([label, value]) => (
                         <div key={label} className="breakdown-item">

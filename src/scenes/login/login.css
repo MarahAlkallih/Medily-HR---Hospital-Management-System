@@ -1,5 +1,6 @@
 .login-container {
     height: 100vh;
+    overflow: hidden;
     display: flex;
     color: var(--text-main-color);
     background: #ffffff;
@@ -121,8 +122,38 @@
     margin-bottom: 30px;
 }
 
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-password:hover {
+    color: #333;
+}
+
+
 .view img {
     max-width: 100%;
     height: auto;
     border-radius: 20px;
 }
+
+.error-alert-login {
+    text-align: center;
+    border-radius: 12px;
+    background-color: #ffebee;
+    color: #c62828;
+    font-family: 'Cairo', sans-serif;
+}
+

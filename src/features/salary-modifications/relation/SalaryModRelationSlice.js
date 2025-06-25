@@ -46,6 +46,7 @@ export const saveJobTitlesForMod = createAsyncThunk(
     "salaryModRelations/saveJobTitles",
     async (payload, thunkAPI) => {
         try {
+            console.log(payload)
             return await updateJobTitlesForSalaryMod(payload);
         } catch (err) {
             return thunkAPI.rejectWithValue(err.response?.data?.message || "فشل تحديث المسميات الوظيفية");
@@ -80,7 +81,15 @@ const initialState = {
     RelationJobTitles: [],
     RelationAcademicMods: [],
     loading: false,
-    error: null,
+    relationSaving: false,
+    savingClasses: false,
+    savingJobs: false,
+    savingAcademics: false,
+    errors: {
+        classes: null,
+        jobs: null,
+        academics: null
+    },
     success: false,
 };
 
@@ -90,95 +99,110 @@ const salaryModRelationSlice = createSlice({
     reducers: {
         resetSalaryModRelationStatus: (state) => {
             state.loading = false;
-            state.error = null;
+            state.relationSaving = false;
+            state.savingClasses = false;
+            state.savingJobs = false;
+            state.savingAcademics = false;
+            state.errors = {
+                classes: null,
+                jobs: null,
+                academics: null
+            };
             state.success = false;
         },
     },
     extraReducers: (builder) => {
-        // Classes
+        // ====== Fetch Classes ======
         builder
             .addCase(getClassesByMod.pending, (state) => {
                 state.loading = true;
-                state.error = null;
+                state.errors.classes = null;
             })
             .addCase(getClassesByMod.fulfilled, (state, action) => {
                 state.loading = false;
-                state.RelationClasses = action.payload;
-                state.success = true;
+                state.RelationClasses = action.payload || [];
             })
             .addCase(getClassesByMod.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.payload;
-            })
-            .addCase(saveClassesForMod.pending, (state) => {
-                state.loading = true;
-                state.error = null;
-            })
-            .addCase(saveClassesForMod.fulfilled, (state) => {
-                state.loading = false;
-                state.success = true;
-            })
-            .addCase(saveClassesForMod.rejected, (state, action) => {
-                state.loading = false;
-                state.error = action.payload;
+                state.errors.classes = action.payload || "فشل جلب الفئات";
             });
 
-        // Job Titles
+        // ====== Save Classes ======
+        builder
+            .addCase(saveClassesForMod.pending, (state) => {
+                state.savingClasses = true;
+                state.errors.classes = null;
+            })
+            .addCase(saveClassesForMod.fulfilled, (state, action) => {
+                state.savingClasses = false;
+                state.RelationClasses = action.payload.classes || [];
+            })
+            .addCase(saveClassesForMod.rejected, (state, action) => {
+                state.savingClasses = false;
+                state.errors.classes = action.payload || "فشل تحديث الفئات";
+            });
+
+        // ====== Fetch Job Titles ======
         builder
             .addCase(getJobTitlesByMod.pending, (state) => {
                 state.loading = true;
-                state.error = null;
+                state.errors.jobs = null;
             })
             .addCase(getJobTitlesByMod.fulfilled, (state, action) => {
                 state.loading = false;
-                state.RelationJobTitles = action.payload;
-                state.success = true;
+                state.RelationJobTitles = action.payload || [];
             })
             .addCase(getJobTitlesByMod.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.payload;
-            })
-            .addCase(saveJobTitlesForMod.pending, (state) => {
-                state.loading = true;
-                state.error = null;
-            })
-            .addCase(saveJobTitlesForMod.fulfilled, (state) => {
-                state.loading = false;
-                state.success = true;
-            })
-            .addCase(saveJobTitlesForMod.rejected, (state, action) => {
-                state.loading = false;
-                state.error = action.payload;
+                state.errors.jobs = action.payload || "فشل جلب المسميات الوظيفية";
             });
 
-        // Academic Qualifications
+        // ====== Save Job Titles ======
+        builder
+            .addCase(saveJobTitlesForMod.pending, (state) => {
+                state.savingJobs = true;
+                state.errors.jobs = null;
+            })
+            .addCase(saveJobTitlesForMod.fulfilled, (state, action) => {
+                state.savingJobs = false;
+                state.RelationJobTitles = action.payload.jobTitles || [];
+            })
+            .addCase(saveJobTitlesForMod.rejected, (state, action) => {
+                state.savingJobs = false;
+                state.errors.jobs = action.payload || "فشل تحديث المسميات الوظيفية";
+            });
+
+        // ====== Fetch Academic Qualifications ======
         builder
             .addCase(getAcademicModsByMod.pending, (state) => {
                 state.loading = true;
-                state.error = null;
+                state.errors.academics = null;
             })
             .addCase(getAcademicModsByMod.fulfilled, (state, action) => {
                 state.loading = false;
-                state.RelationAcademicMods = action.payload;
-                state.success = true;
+                state.RelationAcademicMods = action.payload.academicModifications || [];
             })
             .addCase(getAcademicModsByMod.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.payload;
-            })
+                state.errors.academics = action.payload || "فشل جلب المؤهلات الأكاديمية";
+            });
+
+        // ====== Save Academic Qualifications ======
+        builder
             .addCase(saveAcademicModsForMod.pending, (state) => {
-                state.loading = true;
-                state.error = null;
+                state.savingAcademics = true;
+                state.errors.academics = null;
             })
-            .addCase(saveAcademicModsForMod.fulfilled, (state) => {
-                state.loading = false;
-                state.success = true;
+            .addCase(saveAcademicModsForMod.fulfilled, (state, action) => {
+                state.savingAcademics = false;
+                state.RelationAcademicMods = action.payload || [];
             })
             .addCase(saveAcademicModsForMod.rejected, (state, action) => {
-                state.loading = false;
-                state.error = action.payload;
+                state.savingAcademics = false;
+                state.errors.academics = action.payload || "فشل تحديث المؤهلات الأكاديمية";
             });
-    },
+    }
+
 });
 
 export const { resetSalaryModRelationStatus } = salaryModRelationSlice.actions;

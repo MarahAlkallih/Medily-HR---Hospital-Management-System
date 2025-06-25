@@ -1,0 +1,284 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+    DataGrid,
+    GridToolbarContainer,
+    GridToolbarFilterButton,
+    GridToolbarExport
+} from '@mui/x-data-grid';
+import { getSalaries } from '../../features/salary/salarySlice';
+import './SalaryList.css';
+import {useNavigate} from "react-router-dom";
+
+const CustomToolbar = () => (
+    <GridToolbarContainer className="custom-toolbar">
+        <GridToolbarFilterButton className="toolbar-button" />
+        <GridToolbarExport className="toolbar-button" />
+    </GridToolbarContainer>
+);
+
+export default function SalaryList() {
+    const dispatch = useDispatch();
+    const { list, status, filters, error } = useSelector(state => state.salary);
+    const navigate = useNavigate();
+    const [filterValues, setFilterValues] = useState({
+        name: '',
+        class_id: '',
+        job_title_id: ''
+    });
+
+    const [filteredList, setFilteredList] = useState([]);
+    const [validatedRows, setValidatedRows] = useState([]);
+
+
+    useEffect(() => {
+        dispatch(getSalaries(filters));
+    }, [dispatch, filters]);
+
+
+    useEffect(() => {
+        if (Array.isArray(list)) {
+            const filtered = list.filter(item => {
+                const employee = item.employee || {};
+                const matchesName =
+                    filterValues.name === '' ||
+                    (employee.full_name &&
+                        employee.full_name.toLowerCase().includes(filterValues.name.toLowerCase()));
+
+                const matchesClass =
+                    filterValues.class_id === '' ||
+                    String(employee.class_id) === filterValues.class_id;
+
+                const matchesJob =
+                    filterValues.job_title_id === '' ||
+                    String(employee.job_title_id) === filterValues.job_title_id;
+
+                return matchesName && matchesClass && matchesJob;
+            });
+
+            setFilteredList(filtered);
+        }
+    }, [list, filterValues]);
+
+    useEffect(() => {
+        if (Array.isArray(filteredList)) {
+            const validated = filteredList.map(item => ({
+                id: item.id,
+                final_value: Number(item.final_value ?? 0),
+                full_name: item.employee?.full_name || 'غير معروف',
+                class_id: item.employee?.class_id || 'غير معروف',
+                job_title_id: item.employee?.job_title_id || 'غير معروف',
+            }));
+            setValidatedRows(validated);
+        }
+    }, [filteredList]);
+
+    const handleFilterChange = (e) => {
+        const { name, value } = e.target;
+        setFilterValues(prev => ({
+            ...prev,
+            [name]: value
+        }));
+    };
+
+    const handleDetailsClick = (id) => {
+        navigate(`/salaries/view/${id}`);
+    };
+
+    const uniqueClasses = Array.isArray(list)
+        ? [...new Set(list.map(item => item.employee?.class_id).filter(Boolean))]
+        : [];
+
+    const uniqueJobTitles = Array.isArray(list)
+        ? [...new Set(list.map(item => item.employee?.job_title_id).filter(Boolean))]
+        : [];
+
+    const columns = useMemo(() => [
+        {
+            field: 'id',
+            headerName: 'المعرف',
+            width: 100,
+            headerClassName: 'header-cell',
+            cellClassName: 'data-cell',
+        },
+        {
+            field: 'full_name',
+            headerName: 'اسم الموظف',
+            width: 220,
+            headerClassName: 'header-cell',
+            cellClassName: 'data-cell',
+        },
+        {
+            field: 'class_id',
+            headerName: 'الفئة',
+            width: 150,
+            headerClassName: 'header-cell',
+            cellClassName: 'data-cell',
+        },
+        {
+            field: 'job_title_id',
+            headerName: 'المسمى الوظيفي',
+            width: 200,
+            headerClassName: 'header-cell',
+            cellClassName: 'data-cell',
+        },
+        {
+            field: 'final_value',
+            headerName: 'الراتب النهائي',
+            width: 200,
+            headerClassName: 'header-cell',
+            cellClassName: 'data-cell salary-cell',
+            type: 'number',
+            renderCell: (params) =>
+                <strong>{params.value.toLocaleString()} SYP</strong>
+        },
+        {
+            field: 'actions',
+            headerName: 'التفاصيل',
+            width: 150,
+            headerClassName: 'header-cell',
+            cellClassName: 'data-cell',
+            renderCell: (params) => (
+                <button
+                    onClick={() => handleDetailsClick(params.row.id)}
+                    className="details-button"
+                >
+                    عرض التفاصيل
+                </button>
+            )
+        }
+    ], []);
+
+    if (status === 'loading') {
+        return (
+            <div className="loading-container">
+                <div className="loading-spinner"></div>
+                <p>جاري تحميل بيانات الرواتب...</p>
+            </div>
+        );
+    }
+
+    if (status === 'failed') {
+        return (
+            <div className="error-container">
+                <h3>حدث خطأ في تحميل البيانات</h3>
+                <p>{error || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
+                <button
+                    onClick={() => dispatch(getSalaries(filters))}
+                    className="retry-button"
+                >
+                    إعادة المحاولة
+                </button>
+            </div>
+        );
+    }
+
+    return (
+        <div className="salary-list-container">
+            <div className="header-section">
+                <h2 className="list-title">قائمة الرواتب</h2>
+
+                <div className="filters-container">
+                    <div className="filter-item">
+                        <label htmlFor="name-filter">فلترة بالاسم:</label>
+                        <input
+                            type="text"
+                            id="name-filter"
+                            name="name"
+                            value={filterValues.name}
+                            onChange={handleFilterChange}
+                            placeholder="ابحث باسم الموظف"
+                        />
+                    </div>
+
+                    <div className="filter-item">
+                        <label htmlFor="class-filter">فلترة بالفئة:</label>
+                        <select
+                            id="class-filter"
+                            name="class_id"
+                            value={filterValues.class_id}
+                            onChange={handleFilterChange}
+                        >
+                            <option value="">جميع الفئات</option>
+                            {uniqueClasses.map(cls => (
+                                <option key={cls} value={cls}>الفئة {cls}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="filter-item">
+                        <label htmlFor="job-filter">فلترة بالمسمى:</label>
+                        <select
+                            id="job-filter"
+                            name="job_title_id"
+                            value={filterValues.job_title_id}
+                            onChange={handleFilterChange}
+                        >
+                            <option value="">جميع المسميات</option>
+                            {uniqueJobTitles.map(job => (
+                                <option key={job} value={job}>المسمى {job}</option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div className="summary-info">
+                <div className="summary-item">
+                    <span className="summary-label">عدد الموظفين:</span>
+                    <span className="summary-value">{validatedRows.length}</span>
+                </div>
+                <div className="summary-item">
+                    <span className="summary-label">إجمالي الرواتب:</span>
+                    <span className="summary-value">
+                        {validatedRows.reduce((sum, item) => sum + item.final_value, 0).toLocaleString()} SYP
+                    </span>
+                </div>
+            </div>
+
+            <div className="data-grid-container">
+                <DataGrid
+                    autoHeight
+                    rows={validatedRows}
+                    columns={columns}
+                    pageSize={10}
+                    rowsPerPageOptions={[10, 25, 50]}
+                    loading={status === 'loading'}
+                    rowHeight={100}
+                    components={{ Toolbar: CustomToolbar }}
+                    localeText={{
+                        toolbarExport: 'تصدير',
+                        toolbarFilters: 'فلترة',
+                        noRowsLabel: 'لا توجد بيانات',
+                        footerRowSelected: (count) => `${count.toLocaleString()} صفوف مختارة`,
+                        columnMenuLabel: 'القائمة',
+                        columnMenuShowColumns: 'إظهار الأعمدة',
+                        columnMenuManageColumns: 'إدارة الأعمدة',
+                        columnsPanelTextFieldLabel: 'البحث عن عمود',
+                        columnsPanelTextFieldPlaceholder: 'عنوان العمود',
+                        columnsPanelHideAllButton: 'إخفاء الكل',
+                        columnsPanelShowAllButton: 'إظهار الكل',
+                        filterPanelAddFilter: 'إضافة فلتر',
+                        filterPanelDeleteIconLabel: 'حذف',
+                        filterPanelOperators: 'المشغلات',
+                        filterPanelOperatorAnd: 'و',
+                        filterPanelOperatorOr: 'أو',
+                        filterPanelColumns: 'الأعمدة',
+                        filterPanelInputLabel: 'القيمة',
+                        filterPanelInputPlaceholder: 'قيمة الفلتر',
+                    }}
+                    sx={{
+                        direction: "rtl",
+                        '& .MuiDataGrid-cell': {
+                            textAlign: 'right',
+                            direction: 'rtl',
+                        },
+                        '& .MuiDataGrid-columnHeaderTitle': {
+                            fontWeight: 'bold',
+                        }
+                    }}
+                />
+            </div>
+        </div>
+    );
+}

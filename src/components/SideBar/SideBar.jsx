@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import { Link, useLocation } from "react-router-dom";
 import './SideBar.css';
 import { SideBarData } from "./SideBarData";
-import medly from '/medly.svg';
+import medly from '../../assets/sidebar/medly.svg';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {toggleSidebar} from "../../features/layout/sidebar/SidebarSlice.js";
 import {useDispatch, useSelector} from "react-redux";

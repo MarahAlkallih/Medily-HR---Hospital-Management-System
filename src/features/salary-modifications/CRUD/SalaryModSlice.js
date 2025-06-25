@@ -34,9 +34,9 @@ export const getOneSalaryMod = createAsyncThunk('salaryMod/getOne' , async (id, 
     }
 })
 
-export const editSalaryMod = createAsyncThunk('salaryMod/edit' ,async (data,thunkAPI) => {
+export const editSalaryMod = createAsyncThunk('salaryMod/edit' ,async ( {id,data},thunkAPI) => {
     try {
-        return await updateSalaryMod(data);
+        return await updateSalaryMod(id,data);
     }
     catch (error) {
         return thunkAPI.rejectWithValue(error.response?.data?.message || 'فشل التعديل');

@@ -19,20 +19,19 @@ const DisplayEmployees = () => {
         dispatch(fetchEmp());
     }, [dispatch]);
 
-    // دالة لتنسيق التاريخ
     const formatDate = (dateString) => {
         if (!dateString) return "";
         const date = new Date(dateString);
         return date.toLocaleDateString('ar-EG');
     };
 
-    // دالة لتنسيق الراتب
+
     const formatSalary = (salary) => {
         if (!salary) return "0";
         return salary.toLocaleString('ar-EG');
     };
 
-    // إنشاء مصفوفة الصفوف من البيانات
+
     const rows = data?.data?.map(employee => ({
         id: employee.id,
         firstname: employee.first_name,
@@ -134,6 +133,7 @@ const DisplayEmployees = () => {
     return (
         <div style={{ height: 600, width: '100%' }}>
             <DataGrid
+                autoHeight={true}
                 className="grid"
                 rows={rows}
                 columns={columns}

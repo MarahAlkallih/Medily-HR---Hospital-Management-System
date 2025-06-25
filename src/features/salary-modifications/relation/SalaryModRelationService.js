@@ -9,20 +9,23 @@ export const fetchClassesBySalaryMod = async (classId) => {
     return response.data.classes;
 };
 
-export const updateClassesForSalaryMod = async ({ classId, ids }) => {
-    const response = await api.post(`${API_BASE}/classes/${classId}`, { ids });
+export const updateClassesForSalaryMod = async ({ salaryModId, ids }) => {
+    console.log(salaryModId,ids);
+    const response = await api.post(`${API_BASE}/classes/${salaryModId}`, { ids });
     return response.data;
 };
 
 // Job Titles
-export const fetchJobTitlesBySalaryMod = async (jobTitleId) => {
-    const response = await api.get(`${API_BASE}/jobTitles/${jobTitleId}`);
+export const fetchJobTitlesBySalaryMod = async (salaryModId) => {
+
+    const response = await api.get(`${API_BASE}/jobTitles/${salaryModId}`);
     console.log(response.data);
     return response.data.jobTitles;
 };
 
-export const updateJobTitlesForSalaryMod = async ({ jobTitleId, ids }) => {
-    const response = await api.post(`${API_BASE}/jobTitles/${jobTitleId}`, { ids });
+export const updateJobTitlesForSalaryMod = async ({ salaryModId, ids }) => {
+    console.log(salaryModId,ids);
+    const response = await api.post(`${API_BASE}/jobTitles/${salaryModId}`, { ids });
     return response.data;
 };
 
@@ -33,8 +36,9 @@ export const fetchAcademicModsBySalaryMod = async (academicId) => {
     return response.data;
 };
 
-export const updateAcademicModsForSalaryMod = async ({ academicId, ids }) => {
-    const response = await api.post(`${API_BASE}/academicQualifications/${academicId}`, { ids });
+export const updateAcademicModsForSalaryMod = async ({ salaryModId, ids }) => {
+    console.log(salaryModId,ids);
+    const response = await api.post(`${API_BASE}/academicQualifications/${salaryModId}`, { ids });
     return response.data;
 };
 

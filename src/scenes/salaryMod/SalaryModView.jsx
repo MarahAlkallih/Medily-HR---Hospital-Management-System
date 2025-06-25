@@ -27,10 +27,11 @@ export default function SalaryModView({ modType }) {
     const safeRelationAcademicMods = Array.isArray(RelationAcademicMods) ? RelationAcademicMods : [];
 
     useEffect(() => {
-        dispatch(getOneSalaryMod(id));
-        dispatch(getClassesByMod(id));
-        dispatch(getJobTitlesByMod(id));
-        dispatch(getAcademicModsByMod(id));
+        const Id= Number.parseInt(id);
+        dispatch(getOneSalaryMod(Id));
+        dispatch(getClassesByMod(Id));
+        dispatch(getJobTitlesByMod(Id));
+        dispatch(getAcademicModsByMod(Id));
 
         return () => {
             dispatch(resetStatus());

@@ -1,0 +1,76 @@
+.salary-details-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    direction: rtl;
+}
+
+.salary-details-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+}
+
+.salary-info-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    color: #444;
+}
+
+.salary-breakdown {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.salary-breakdown h3 {
+    margin-top: 10px;
+    color: #444;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+    color: #222;
+}
+
+.breakdown-item.deduction {
+    color: #c0392b;
+}
+
+.salary-details-loading,
+.salary-details-error,
+.salary-details-empty {
+    text-align: center;
+    padding: 60px;
+    color: #555;
+}
+
+.back-button {
+    margin-top: 30px;
+    background: #0077cc;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.back-button:hover {
+    background: #005fa3;
+}

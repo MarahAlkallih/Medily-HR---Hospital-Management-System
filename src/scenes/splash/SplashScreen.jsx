@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./splash.css";
-import logo from "../../assets/sidebar/medly.png";
+import logo from "../../assets/sidebar/medly.svg";
 
 const SplashScreen = ({ onFinish }) => {
     const [showNetworkMessage, setShowNetworkMessage] = useState(false);

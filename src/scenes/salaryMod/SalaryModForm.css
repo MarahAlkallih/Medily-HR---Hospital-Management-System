@@ -199,11 +199,15 @@
 }
 
 .checkbox-section {
+    flex-direction:row;
     width: 100%;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 25px;
     margin-top: 15px;
+}
+select option {
+    text-align: center;
 }
 
 .checkbox-item {
@@ -219,14 +223,8 @@
     background: #f0f0f0;
     transform: translateY(-2px);
 }
+.form-container-classes{
 
-.checkbox-label {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    width: 100%;
-    font-family: 'Cairo', sans-serif;
-    color: #555;
 }
 
 .checkbox-label input[type="checkbox"] {
@@ -235,6 +233,9 @@
     width: 18px;
     height: 18px;
     cursor: pointer;
+}
+.checkbox-label{
+    width: 100%;
 }
 
 .select-all-button {
@@ -292,4 +293,50 @@
     background-color: #eee;
     padding: 6px 10px;
     border-radius: 6px;
+}
+
+
+.relation-errors {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.error-message {
+    color: #856404;
+    margin: 5px 0;
+}
+
+.saving-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(52, 152, 219, 0.3);
+    border-top-color: #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 5px;
+}
+
+.saving-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.saving-text::after {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 100%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }

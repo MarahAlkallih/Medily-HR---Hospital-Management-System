@@ -22,9 +22,13 @@ import {ToastContainer} from "react-toastify";
 import QualificationsPage from "./scenes/procedures/qualifications/QualificationsPage.jsx";
 import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
 import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
-import SalaryTable from "./scenes/procedures/SalaryOverview.jsx";
 import SalaryModForm from "./scenes/salaryMod/SalaryModForm.jsx";
 import SalaryModView from "./scenes/salaryMod/SalaryModView.jsx";
+import AddSalaryMod from "./scenes/salaryMod/AddSalaryMod.jsx";
+import EditSalaryMod from "./scenes/salaryMod/EditSalaryMod.jsx";
+import SalaryList from "./scenes/salary/SalaryList.jsx";
+import SalaryDetails from "./scenes/salary/SalaryDetails.jsx"
+import SalaryCalculation from "./scenes/salary/SalaryCalculation.jsx";
 
 
 function App() {
@@ -70,29 +74,31 @@ function App() {
                     <Route path=":id/edit" element={<EditEmployee/>}/>
                 </Route>
 
-                {/* decisions */}
-                <Route path="decisions">
+                {/* salary */}
+                <Route path="salaries">
                     <Route index element={<Navigate to="list" />} />
-                    <Route path="list" element={<SalaryTable />} />
-                    <Route path="add" element={<AddDecision />} />
+                    <Route path="list" element={<SalaryList />} />
+                    <Route path="add" element={<SalaryCalculation />} />
+                    <Route path={"view/:id"} element={<SalaryDetails />} />
                 </Route>
-
 
                 <Route path="deductions">
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<DisplayDeductions />} />
-                    <Route path="add" element={<SalaryModForm modType="deduction" />} />
-                    <Route path="edit/:id" element={<SalaryModForm modType="deduction" />} />
+                    <Route path="add" element={<AddSalaryMod modType="deduction" />} />
+                    <Route path="edit/:id" element={<EditSalaryMod modType="deduction" />} />
                     <Route path="view/:id" element={<SalaryModView modType="deduction" />} />
                 </Route>
 
-                <Route path="rights">
+                <Route path="allowances">
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<DisplayRights />} />
-                    <Route path="add" element={<SalaryModForm modType="allowance" />} />
-                    <Route path="edit/:id" element={<SalaryModForm modType="allowance" />} />
+                    <Route path="add" element={<AddSalaryMod modType="allowance" />} />
+                    <Route path="edit/:id" element={<EditSalaryMod modType="allowance" />} />
                     <Route path="view/:id" element={<SalaryModView modType="allowance" />} />
                 </Route>
+
+
 
 
 

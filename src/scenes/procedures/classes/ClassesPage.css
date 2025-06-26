@@ -63,6 +63,7 @@
 }
 
 .table-container {
+    height: 100%;
     overflow-x: auto;
     background-color: white;
     border-radius: 8px;

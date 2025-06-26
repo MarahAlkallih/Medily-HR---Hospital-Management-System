@@ -35,22 +35,31 @@ const topbarConfig = {
     ],
 },
 
-    // ================== decision ==================
-    "/decisions/list": {
-        sectionTitle: "عرض القرارات",
-        paths: ["القرارات", "عرض القرارات"],
+    // ================== salary ==================
+    "/salaries/list": {
+        sectionTitle: "عرض الرواتب",
+        paths: ["الرواتب", "عرض الرواتب"],
         tabs: [
-            { label: "عرض الرواتب", path: "/decisions/list" },
-            { label: "إضافة قرار", path: "/decisions/add" },
+            { label: "عرض الرواتب", path: "/salaries/list" },
+            { label: "إحتساب راتب", path: "/salaries/add" },
         ],
     },
-    "/decisions/add": {
-        sectionTitle: "إضافة قرار",
-        paths: ["القرارات", "إضافة قرار"],
+    "/salaries/add": {
+        sectionTitle: "إحتساب راتب",
+        paths: ["القرارات", "إحتساب راتب"],
         tabs: [
-            { label: "عرض القرارات", path: "/decisions/list" },
-            { label: "إضافة قرار", path: "/decisions/add" },
+            { label: "عرض الرواتب", path: "/salaries/list" },
+            { label: "إضافة راتب", path: "/salaries/add" },
         ],
+    },
+
+    "/salaries/view/:id": {
+        sectionTitle: "عرض الراتب",
+        paths: ["الرواتب", "عرض الرواتب","عرض تفاصيل الراتب"],
+        tabs: [
+            { label: "عرض الرواتب", path: "/salaries/list" },
+            { label: "إضافة راتب", path: "/salaries/add" },
+        ]
     },
 
 // ================== deductions ==================
@@ -91,41 +100,41 @@ const topbarConfig = {
         ],
     },
 
-// ================== rights ==================
-    "/rights/list": {
+// ================== allowances ==================
+    "/allowances/list": {
         sectionTitle: "عرض المستحقات",
         paths: ["المستحقات", "عرض المستحقات"],
         tabs: [
-            { label: "عرض المستحقات", path: "/rights/list" },
-            { label: "إضافة مستحق", path: "/rights/add" },
+            { label: "عرض المستحقات", path: "/allowances/list" },
+            { label: "إضافة مستحق", path: "/allowances/add" },
         ],
     },
-    "/rights/add": {
+    "/allowances/add": {
         sectionTitle: "إضافة مستحق",
         paths: ["المستحقات", "إضافة مستحق"],
         tabs: [
-            { label: "عرض المستحقات", path: "/rights/list" },
-            { label: "إضافة مستحق", path: "/rights/add" },
+            { label: "عرض المستحقات", path: "/allowances/list" },
+            { label: "إضافة مستحق", path: "/allowances/add" },
         ],
     },
-    "/rights/edit/:id": {
+    "/allowances/edit/:id": {
         sectionTitle: "تعديل مستحق",
         paths: ["المستحقات", "عرض المستحقات", "تعديل مستحق"],
         tabs: [
-            { label: "عرض المستحقات", path: "/rights/list" },
-            { label: "عرض المستحق", path: "/rights/view/:id" },
-            { label: "تعديل المستحق", path: "/rights/edit/:id" },
-            { label: "إضافة مستحق", path: "/rights/add" },
+            { label: "عرض المستحقات", path: "/allowances/list" },
+            { label: "عرض المستحق", path: "/allowances/view/:id" },
+            { label: "تعديل المستحق", path: "/allowances/edit/:id" },
+            { label: "إضافة مستحق", path: "/allowances/add" },
         ],
     },
-    "/rights/view/:id": {
+    "/allowances/view/:id": {
         sectionTitle: "عرض المستحق",
         paths: ["المستحقات", "عرض المستحقات", "عرض المستحق"],
         tabs: [
-            { label: "عرض المستحقات", path: "/rights/list" },
-            { label: "عرض المستحق", path: "/rights/view/:id" },
-            { label: "تعديل المستحق", path: "/rights/edit/:id" },
-            { label: "إضافة مستحق", path: "/rights/add" },
+            { label: "عرض المستحقات", path: "/allowances/list" },
+            { label: "عرض المستحق", path: "/allowances/view/:id" },
+            { label: "تعديل المستحق", path: "/allowances/edit/:id" },
+            { label: "إضافة مستحق", path: "/allowances/add" },
         ],
     },
 

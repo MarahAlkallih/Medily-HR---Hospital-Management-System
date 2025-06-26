@@ -2,7 +2,6 @@ import api from "../../app/Api.js";
 
 export const fetchAQ =async () =>{
     const response = await  api.get('/academicQualifications');
-    console.log(response.data);
     return response.data;
 }
 

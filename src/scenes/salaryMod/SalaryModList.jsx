@@ -12,6 +12,7 @@ import { Paper, Menu, MenuItem } from '@mui/material';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditIcon from '@mui/icons-material/Edit';
 import './SalaryModList.css';
+import ReplayIcon from '@mui/icons-material/Replay';
 import DeleteIcon from "@mui/icons-material/Delete";
 
 function CustomToolbar() {
@@ -24,7 +25,6 @@ function CustomToolbar() {
 }
 
 function validateData(mods) {
-    console.table(mods);
     return mods.map(mod => ({
         id: mod?.id ?? 0,
         name: mod?.name ?? 'غير معروف',
@@ -109,7 +109,7 @@ export default function SalaryModList({ modType }) {
                     <button className="action-button" onClick={() => handleEdit(params.row.id)}>
                         <EditIcon />
                     </button>
-                    <button className="action-button" onClick={() => handleDelete(params.row.id)}>
+                    <button className="action-button-delete" onClick={() => handleDelete(params.row.id)}>
                         <DeleteIcon />
                     </button>
                 </div>
@@ -119,15 +119,28 @@ export default function SalaryModList({ modType }) {
 
     return (
         <div className="salary-mod-list-container">
-            {error && <div className="error-alert">{error}</div>}
+            {error && (
+                <div className="error-container">
+                    <div className="error-alert">{error}</div>
+                    <button className="retry-button" onClick={() => dispatch(getAllSalaryMod(modType))}>
+                        <ReplayIcon />
+                    </button>
+                </div>
+            )}
             <Paper className="table-container">
                 <DataGrid
+                    autoHeight={true}
                     rows={validatedMods}
                     columns={columns}
                     loading={loading}
                     getRowId={row => row.id}
                     disableSelectionOnClick
                     components={{ Toolbar: CustomToolbar }}
+                    rowHeight={40}
+                    pageSizeOptions={[10, 15]}
+                    initialState={{
+                        pagination: { paginationModel: { pageSize: 10, page: 0 } }
+                    }}
                     localeText={{
                         toolbarFilters: 'تصفية',
                         toolbarExport: 'تصدير',

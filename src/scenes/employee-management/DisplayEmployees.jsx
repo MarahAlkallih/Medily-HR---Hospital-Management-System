@@ -44,13 +44,13 @@ useEffect(() => {
         return date.toLocaleDateString('ar-EG');
     };
 
-    // دالة لتنسيق الراتب
+
     const formatSalary = (salary) => {
         if (!salary) return "0";
         return salary.toLocaleString('ar-EG');
     };
 
-    // إنشاء مصفوفة الصفوف من البيانات
+
     const rows = data?.data?.map(employee => ({
         id: employee.id,
         firstname: employee.first_name,
@@ -156,6 +156,7 @@ useEffect(() => {
         
         <div style={{ height: 600, width: '100%' }}>
             <DataGrid
+                autoHeight={true}
                 className="grid"
                 rows={rows}
                 columns={columns}

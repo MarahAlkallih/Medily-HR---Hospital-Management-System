@@ -2,11 +2,14 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import "./login.css"
 import React, {useEffect, useState} from "react";
-import logo from "../../assets/sidebar/medly.png";
+import logo from "../../assets/sidebar/medly.svg";
 import company from "../../assets/sidebar/Company-pana 1.svg"
 import {useDispatch, useSelector} from "react-redux";
 import {loginUser} from "../../features/auth/AuthSlice.js";
 import {useNavigate} from "react-router-dom";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+
 
 const Login = () => {
     const [form, setForm] = useState({
@@ -16,6 +19,8 @@ const Login = () => {
     const {error , loading,token} = useSelector(state => state.auth);
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const [showPassword, setShowPassword] = useState(false);
+
 
     const handleChange =(e)=>{
         setForm({...form, [e.target.name]: e.target.value});
@@ -36,7 +41,7 @@ const Login = () => {
         <div className={"login-container"}>
             <div className={"form"}>
                 <div className={"logo"}>
-                    <img src={logo} height={"175px"} width={"275"} alt="logo"/>
+                    <img src={logo} height={"125px"} width={"225px"} alt="logo"/>
                 </div>
                 <div className={"box"}>
                     <div className={"box-title"}>
@@ -54,10 +59,19 @@ const Login = () => {
                         <LockOutlinedIcon/>
                         <p>كلمة السر</p>
                     </div>
-                    <div className={"box-field"}>
-                        <input onChange={handleChange} value={form.password} name="password" autoComplete="password"/>
+                    <div className="box-field password-wrapper">
+                        <input
+                            type={showPassword ? "text" : "password"}
+                            onChange={handleChange}
+                            value={form.password}
+                            name="password"
+                            autoComplete="current-password"
+                        />
+                        <span className="toggle-password" onClick={() => setShowPassword(prev => !prev)}>
+                            {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                        </span>
                     </div>
-                    <p className={"error-alert"} color={"red"}>{error}</p>
+                    {error && <p className={"error-alert-login"} color={"red"}>{error}</p>}
                 </div>
 
 

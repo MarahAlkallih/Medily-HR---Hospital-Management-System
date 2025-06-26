@@ -1,7 +1,7 @@
 import * as React from 'react';
- const AddDecision = () => {
+ const AddSalary = () => {
     return (
-        <>add decision</>
+        <>add salary</>
     )
 }
-export default AddDecision;
+export default AddSalary;

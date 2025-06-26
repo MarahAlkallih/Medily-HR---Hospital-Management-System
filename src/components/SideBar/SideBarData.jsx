@@ -26,12 +26,12 @@ export const SideBarData = [
   {
     title: "إدارة المستحقات",
     icon: <img src={rightsIcon} height={30} width={30} alt="المستحقات" />,
-    link: "/rights/list",
+    link: "/allowances/list",
   },
   {
     title: "ادارة الرواتب",
     icon: <img src={decisionsIcon} height={30} width={30} alt="الرواتب" />,
-    link: "/decisions",
+    link: "/salaries",
   },
   {
     title: "الإجراءات",

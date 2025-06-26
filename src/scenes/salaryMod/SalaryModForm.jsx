@@ -1,4 +1,3 @@
-// SalaryModForm.jsx - نسخة بدون MUI بالكامل
 import React, {useEffect, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {

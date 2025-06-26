@@ -100,6 +100,7 @@ const employeeSlice = createSlice({
         })
             .addCase(addEmp.fulfilled, (state, action) => {
                 state.loading = false;
+                state.success=true;
                 state.data.push(action.payload);
             })
             .addCase(addEmp.rejected, (state, action) => {

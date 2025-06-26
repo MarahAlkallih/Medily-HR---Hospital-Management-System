@@ -23,7 +23,7 @@ const AddEmployee = () => {
         "participation_date": "",
         "birth_date": "",
         "phone_number": "",
-        "address": "",
+        "address": "damas",
         "initial_gross_salary": "",
         "ntional_number": "",
         "birthplace": "",
@@ -52,22 +52,16 @@ const AddEmployee = () => {
 
     };
 
-
-
-    const qualificationTypes = aq.map((item) => ({
-        name: item.name,
-
-    }))
     useEffect(() => {
-         if (empError) {
-        toast.error(empError);
-    }
+        if (empError) {
+            toast.error(empError);
+        }
         dispatch(getClasses());
         dispatch(getJobs());
         dispatch(getAQ());
 
 
-    }, [dispatch,empError]);
+    }, [dispatch, empError]);
     const handleSubmit = () => {
         console.log(formEmp);
         dispatch(addEmp(formEmp));
@@ -82,9 +76,9 @@ const AddEmployee = () => {
     const specializationOptions = specializations.map(s => ({ label: s.name, value: s.id }));
     const subspecialtyOptions = subspecialties.map(s => ({ label: s.name, value: s.id }));
     const genderOptions = [
-  { label: "ذكر", value: "male" },
-  { label: "أنثى", value: "female" }
-];
+        { label: "ذكر", value: "male" },
+        { label: "أنثى", value: "female" }
+    ];
 
 
 
@@ -103,7 +97,7 @@ const AddEmployee = () => {
                     <InputField label="الاسم الأخير" name="last_name" type="text" value={formEmp.last_name} onChange={handleChange} />
                     <InputField label="الاسم الكامل" name="full_name" type="text" value={formEmp.full_name} onChange={handleChange} />
                     <InputField label="الرقم الوطني" name="ntional_number" type="text" value={formEmp.ntional_number} onChange={handleChange} />
-                    <SelectorField label="الجنس"name="gender" type="text" value={formEmp.gender}onChange={handleChange} options={genderOptions} />
+                    <SelectorField label="الجنس" name="gender" type="text" value={formEmp.gender} onChange={handleChange} options={genderOptions} />
                     <InputField label="الجنسية" name="nationality" type="text" value={formEmp.nationality} onChange={handleChange} />
                 </div>
 
@@ -117,7 +111,7 @@ const AddEmployee = () => {
                 </div>
 
                 <div className="third-colum">
-              
+
                     <InputField label="الوضع الحالي" name="current_situation" type="text" value={formEmp.current_situation} onChange={handleChange} />
                     <SelectorField label="المسمى الوظيفي" name="job_title_id" value={formEmp.job_title_id} onChange={handleChange} options={jobsOptions} />
                     <InputField label="تاريخ التعيين" name="participation_date" type="date" value={formEmp.participation_date} onChange={handleChange} />
@@ -125,7 +119,7 @@ const AddEmployee = () => {
                     <InputField label="الراتب الأساسي" name="initial_gross_salary" type="text" value={formEmp.initial_gross_salary} onChange={handleChange} />
                 </div>
                 <div className="fourth-column">
-                           <SelectorField
+                    <SelectorField
                         label="التصنيف"
                         name="class_id"
                         value={formEmp.class_id}

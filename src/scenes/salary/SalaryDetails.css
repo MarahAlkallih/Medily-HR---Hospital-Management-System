@@ -6,13 +6,18 @@
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
     direction: rtl;
+    font-family: 'Cairo', sans-serif;
+    color: #333;
 }
 
 .salary-details-title {
-    font-size: 24px;
-    margin-bottom: 20px;
-    color: #333;
+    font-size: 28px;
+    margin-bottom: 24px;
     text-align: center;
+    font-weight: bold;
+    color: #2c3e50;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
 }
 
 .salary-info-card {
@@ -24,29 +29,72 @@
     color: #444;
 }
 
+.salary-info-card div {
+    background: #f7f7f7;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
 .salary-breakdown {
     background: #f9f9f9;
     border-radius: 10px;
     padding: 20px;
+    margin-bottom: 20px;
 }
 
 .salary-breakdown h3 {
     margin-top: 10px;
-    color: #444;
+    color: #5a4a9c;
     font-weight: bold;
     margin-bottom: 10px;
+    font-size: 18px;
 }
 
 .breakdown-item {
     display: flex;
     justify-content: space-between;
     padding: 6px 0;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px dashed #ccc;
+    font-size: 15px;
     color: #222;
 }
 
 .breakdown-item.deduction {
     color: #c0392b;
+}
+
+.salary-total {
+    text-align: center;
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #eaf3ff;
+    border: 2px dashed #5a4a9c;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.salary-details-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.salary-details-actions button {
+    background: #0077cc;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.salary-details-actions button:hover {
+    background: #005fa3;
 }
 
 .salary-details-loading,
@@ -57,20 +105,33 @@
     color: #555;
 }
 
-.back-button {
-    margin-top: 30px;
-    background: #0077cc;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    display: block;
-    margin-right: auto;
-    margin-left: auto;
-}
+@media print {
+    body * {
+        visibility: hidden;
+    }
 
-.back-button:hover {
-    background: #005fa3;
+    .salary-details-container, .salary-details-container * {
+        visibility: visible;
+    }
+
+    .salary-details-container {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        margin: 0 auto;
+        box-shadow: none;
+        border: none;
+    }
+
+    .salary-details-actions {
+        display: none;
+    }
+
+    .print-signature {
+        margin-top: 60px;
+        text-align: left;
+        padding-left: 40px;
+        font-size: 14px;
+    }
 }

@@ -1,149 +1,351 @@
 import React, { useState, useEffect } from "react";
 import InputField from "../../components/FormField/InputField";
 import SelectorField from "../../components/FormField/SelectField.jsx";
-import "./Employee.css";
 import { getClasses } from '../../features/classes/ClassSlice.js';
 import { getJobs } from "../../features/job title/jobTitlesSlice.js";
 import { getAQ } from "../../features/academic qualifications/aqSlice.js";
-import { addEmp } from "../../features/employees/EmpSlice.js";
+import { addEmp, resetSuccess } from "../../features/employees/EmpSlice.js";
 import { useDispatch, useSelector } from "react-redux";
-import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import useToast from "../../components/hooks/useToast.jsx";
+import "./Employee.css";
+
+const initialFormState = {
+    first_name: "",
+    last_name: "",
+    full_name: "",
+    participation_date: "",
+    birth_date: "",
+    phone_number: "",
+    address: "",
+    initial_gross_salary: "",
+    national_number: "",
+    birthplace: "",
+    gender: "",
+    nationality: "",
+    family_situation: "",
+    current_situation: "",
+    branch: "",
+    contract_type: "",
+    class_id: null,
+    job_title_id: null,
+    ce_id: null,
+    sp_id: null,
+    subs_id: null
+};
+
+const formGroups = [
+    {
+        id: 'personal',
+        title: 'المعلومات الشخصية',
+        fields: ['first_name', 'last_name', 'full_name', 'national_number', 'gender', 'nationality'],
+        required: true
+    },
+    {
+        id: 'additional',
+        title: 'معلومات إضافية',
+        fields: ['birthplace', 'birth_date', 'address', 'family_situation', 'phone_number'],
+        required: true
+    },
+    {
+        id: 'employment',
+        title: 'المعلومات الوظيفية',
+        fields: ['current_situation', 'job_title_id', 'participation_date', 'contract_type', 'initial_gross_salary'],
+        required: true
+    },
+    {
+        id: 'qualifications',
+        title: 'المؤهلات والتصنيف',
+        fields: ['class_id', 'branch'],
+        required: true
+    },
+    {
+        id: 'qualifications_no_req',
+        title: 'المؤهلات الأكاديمية',
+        fields: ['ce_id', 'sp_id', 'subs_id'],
+        required: false
+    }
+];
+
 const AddEmployee = () => {
     const dispatch = useDispatch();
     const { classes } = useSelector(state => state.classes);
-    const { jobTitles } = useSelector((state) => state.jobTitles);
-    const { aq, loading, error, success } = useSelector(state => state.qualifications);
-    const { error: empError } = useSelector(state => state.employees);
+    const { jobTitles } = useSelector(state => state.jobTitles);
+    const { aq } = useSelector(state => state.qualifications);
+    const { loading, error, success } = useSelector(state => state.employees);
+    const { notifyInfo, notifySuccess, notifyError } = useToast();
 
-    const [formEmp, setFormEmp] = useState({
-        "first_name": "",
-        "last_name": "",
-        "full_name": "",
-        "participation_date": "",
-        "birth_date": "",
-        "phone_number": "",
-        "address": "",
-        "initial_gross_salary": "",
-        "ntional_number": "",
-        "birthplace": "",
-        "gender": "",
-        "nationality": "",
-        "family_situation": "",
-        "current_situation": "",
-        "branch": "",
-        "contract_type": "",
-        "class_id": "",
-        "job_title_id": "",
-        "ce_id": "",
-        "sp_id": "",
-        "subs_id": ""
-    });
+    const [formEmp, setFormEmp] = useState(initialFormState);
+    const [formErrors, setFormErrors] = useState({});
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [currentGroup, setCurrentGroup] = useState(0);
+
+    const numberFields = [
+        "class_id", "job_title_id", "ce_id", "sp_id", "subs_id",
+        "initial_gross_salary"
+    ];
 
     const handleChange = (e) => {
         const { name, value } = e.target;
 
-        const numberFields = ["class_id", "job_title_id", "ce_id", "sp_id", "subs_id", "initial_gross_salary", "current_gross_salary", "ntional_number"];
-
-        setFormEmp((prev) => ({
+        setFormEmp(prev => ({
             ...prev,
-            [name]: numberFields.includes(name) ? Number(value) : value
+            [name]: numberFields.includes(name)
+                ? value === "" ? "" : Number(value)
+                : value
         }));
 
+        if (formErrors[name]) {
+            setFormErrors(prev => ({ ...prev, [name]: undefined }));
+        }
     };
 
+    const validateCurrentGroup = () => {
+        const errors = {};
+        const currentGroupFields = formGroups[currentGroup].fields;
+        const requiredFields = formGroups[currentGroup].required ? currentGroupFields : [];
 
+        requiredFields.forEach(field => {
+            if (!formEmp[field]) {
+                errors[field] = "هذا الحقل مطلوب";
+            }
+        });
 
-    const qualificationTypes = aq.map((item) => ({
-        name: item.name,
+        if (currentGroupFields.includes('phone_number') && formEmp.phone_number && !/^\d{10}$/.test(formEmp.phone_number)) {
+            errors.phone_number = "يجب أن يتكون رقم الهاتف من 10 أرقام";
+        }
 
-    }))
+        if (currentGroupFields.includes('national_number') && formEmp.national_number && !/^\d{9,15}$/.test(formEmp.national_number)) {
+            errors.national_number = "يجب أن يتكون الرقم الوطني من 9-15 رقم";
+        }
+
+        if (currentGroupFields.includes('initial_gross_salary') && formEmp.initial_gross_salary && formEmp.initial_gross_salary <= 0) {
+            errors.initial_gross_salary = "يجب أن يكون الراتب أكبر من الصفر";
+        }
+
+        setFormErrors(errors);
+        return Object.keys(errors).length === 0;
+    };
+
+    const handleNextGroup = () => {
+        if (validateCurrentGroup()) {
+            setCurrentGroup(prev => Math.min(prev + 1, formGroups.length - 1));
+        } else {
+            notifyInfo("الرجاء إكمال جميع الحقول المطلوبة بشكل صحيح");
+        }
+    };
+
+    const handlePrevGroup = () => {
+        setCurrentGroup(prev => Math.max(prev - 1, 0));
+    };
+
+    const handleSubmit = async () => {
+        if (validateCurrentGroup()) {
+            setIsSubmitting(true);
+            try {
+                await dispatch(addEmp(formEmp));
+            } catch (err) {
+                notifyError("حدث خطأ أثناء إرسال البيانات");
+                setIsSubmitting(false);
+            }
+        } else {
+            notifyInfo("الرجاء إكمال جميع الحقول المطلوبة بشكل صحيح");
+        }
+    };
+
     useEffect(() => {
-         if (empError) {
-        toast.error(empError);
-    }
         dispatch(getClasses());
         dispatch(getJobs());
         dispatch(getAQ());
+        dispatch(resetSuccess());
+    }, [dispatch]);
+
+    useEffect(() => {
+        if (success) {
+            notifySuccess("تم إضافة الموظف بنجاح!");
+            setFormEmp(initialFormState);
+            setIsSubmitting(false);
+            setCurrentGroup(0);
+            dispatch(resetSuccess());
+        }
+
+        if (error) {
+            notifyError(error || "حدث خطأ أثناء الإضافة");
+            dispatch(resetSuccess());
+            setIsSubmitting(false);
+        }
+    }, [success, error, notifySuccess, notifyError, dispatch]);
 
 
-    }, [dispatch,empError]);
-    const handleSubmit = () => {
-        console.log(formEmp);
-        dispatch(addEmp(formEmp));
-    }
-    const classOptions = classes ? classes.map(c => ({ label: c.name, value: c.id })) : [];
-    const jobsOptions = jobTitles ? jobTitles.map(j => ({ label: j.name, value: j.id })) : [];
-    const certificates = aq.filter(item => item.type === "certificate");
-    const specializations = aq.filter(item => item.type === "specialization");
-    const subspecialties = aq.filter(item => item.type === "subspecialty");
+    const classOptions = classes?.map(c => ({ label: c.name, value: c.id })) || [];
+    const jobsOptions = jobTitles?.map(j => ({ label: j.name, value: j.id })) || [];
+
+    const certificates = aq?.filter(item => item.type === "certificate") || [];
+    const specializations = aq?.filter(item => item.type === "specialization") || [];
+    const subspecialties = aq?.filter(item => item.type === "subspecialty") || [];
 
     const certificateOptions = certificates.map(c => ({ label: c.name, value: c.id }));
     const specializationOptions = specializations.map(s => ({ label: s.name, value: s.id }));
     const subspecialtyOptions = subspecialties.map(s => ({ label: s.name, value: s.id }));
+
     const genderOptions = [
-  { label: "ذكر", value: "male" },
-  { label: "أنثى", value: "female" }
-];
+        { label: "ذكر", value: "male" },
+        { label: "أنثى", value: "female" }
+    ];
 
+    const getFieldComponent = (name) => {
+        const value = formEmp[name];
+        const error = formErrors[name];
+        const required = formGroups[currentGroup].fields.includes(name) && formGroups[currentGroup].required;
 
+        const commonProps = {
+            name,
+            value,
+            onChange: handleChange,
+            error,
+            required
+        };
 
+        switch(name) {
+            case 'gender':
+                return <SelectorField label="الجنس" options={genderOptions} {...commonProps} />;
 
+            case 'job_title_id':
+                return <SelectorField label="المسمى الوظيفي" options={jobsOptions} {...commonProps} />;
 
+            case 'class_id':
+                return <SelectorField label="التصنيف" options={classOptions} {...commonProps} />;
 
+            case 'ce_id':
+                return <SelectorField label="الشهادة الأكاديمية" options={certificateOptions} {...commonProps} />;
 
+            case 'sp_id':
+                return <SelectorField label="التخصص" options={specializationOptions} {...commonProps} />;
 
+            case 'subs_id':
+                return <SelectorField label="التخصص الفرعي" options={subspecialtyOptions} {...commonProps} />;
 
+            case 'birth_date':
+            case 'participation_date':
+                return <InputField
+                    label={name === 'birth_date' ? "تاريخ الولادة" : "تاريخ التعيين"}
+                    type="date"
+                    {...commonProps}
+                />;
+
+            case 'initial_gross_salary':
+                return <InputField
+                    label="الراتب الأساسي"
+                    type="number"
+                    min="0"
+                    {...commonProps}
+                />;
+
+            case 'phone_number':
+                return <InputField
+                    label="رقم الهاتف"
+                    type="tel"
+                    placeholder="مثال: 09663322830"
+                    {...commonProps}
+                />;
+
+            case 'national_number':
+                return <InputField
+                    label="الرقم الوطني"
+                    type="text"
+                    placeholder="أدخل 9-15 رقم"
+                    {...commonProps}
+                />;
+
+            default:
+                const labels = {
+                    first_name: "الاسم الأول",
+                    last_name: "الاسم الأخير",
+                    full_name: "الاسم الكامل",
+                    nationality: "الجنسية",
+                    birthplace: "مكان الولادة",
+                    address: "الإقامة",
+                    family_situation: "الوضع العائلي",
+                    current_situation: "الوضع الحالي",
+                    contract_type: "نوع العقد",
+                    branch: "الفرع"
+                };
+
+                return <InputField label={labels[name] || name} type="text" {...commonProps} />;
+        }
+    };
 
     return (
-        <div className="content">
-            <div className="form-columns">
-                <div className="first-colum">
-                    <InputField label="الاسم الأول" name="first_name" type="text" value={formEmp.first_name} onChange={handleChange} />
-                    <InputField label="الاسم الأخير" name="last_name" type="text" value={formEmp.last_name} onChange={handleChange} />
-                    <InputField label="الاسم الكامل" name="full_name" type="text" value={formEmp.full_name} onChange={handleChange} />
-                    <InputField label="الرقم الوطني" name="ntional_number" type="text" value={formEmp.ntional_number} onChange={handleChange} />
-                    <SelectorField label="الجنس"name="gender" type="text" value={formEmp.gender}onChange={handleChange} options={genderOptions} />
-                    <InputField label="الجنسية" name="nationality" type="text" value={formEmp.nationality} onChange={handleChange} />
+        <div className="add-emp-container">
+            <div className="add-emp-form">
+                <div className="form-header">
+                    <h2>إضافة موظف جديد</h2>
+                    <p>املأ جميع الحقول المطلوبة لإضافة موظف جديد إلى النظام</p>
                 </div>
 
-                <div className="second-colum">
-                    <InputField label="مكان الولادة" name="birthplace" type="text" value={formEmp.birthplace} onChange={handleChange} />
-                    <InputField label="تاريخ الولادة" name="birth_date" type="date" value={formEmp.birth_date} onChange={handleChange} />
-                    <InputField label="الإقامة" name="address" type="text" value={formEmp.address} onChange={handleChange} />
-                    <InputField label="الوضع العائلي" name="family_situation" type="text" value={formEmp.family_situation} onChange={handleChange} />
-                    <InputField label="رقم الهاتف" name="phone_number" type="text" value={formEmp.phone_number} onChange={handleChange} />
-
+                <div className="sticky-progress">
+                    <div className="progress-bar">
+                        {formGroups.map((group, index) => (
+                            <div
+                                key={group.id}
+                                className={`progress-step ${index <= currentGroup ? 'active' : ''}`}
+                                onClick={() => index < currentGroup && setCurrentGroup(index)}
+                            >
+                                <div className="step-number">{index + 1}</div>
+                                <div className="step-title">{group.title}</div>
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
-                <div className="third-colum">
-              
-                    <InputField label="الوضع الحالي" name="current_situation" type="text" value={formEmp.current_situation} onChange={handleChange} />
-                    <SelectorField label="المسمى الوظيفي" name="job_title_id" value={formEmp.job_title_id} onChange={handleChange} options={jobsOptions} />
-                    <InputField label="تاريخ التعيين" name="participation_date" type="date" value={formEmp.participation_date} onChange={handleChange} />
-                    <InputField label="نوع العقد" name="contract_type" type="text" value={formEmp.contract_type} onChange={handleChange} />
-                    <InputField label="الراتب الأساسي" name="initial_gross_salary" type="text" value={formEmp.initial_gross_salary} onChange={handleChange} />
+                <div className="form-group active">
+                    <h3 className="group-title">{formGroups[currentGroup].title}</h3>
+
+                    <div className="fields-grid">
+                        {formGroups[currentGroup].fields.map(field => (
+                            <div key={field} className="form-field">
+                                {getFieldComponent(field)}
+                            </div>
+                        ))}
+                    </div>
                 </div>
-                <div className="fourth-column">
-                           <SelectorField
-                        label="التصنيف"
-                        name="class_id"
-                        value={formEmp.class_id}
-                        onChange={handleChange}
-                        options={classOptions}
-                    />
-                    <SelectorField label="الشهادة الأكاديمية" name="ce_id" value={formEmp.ce_id} onChange={handleChange} options={certificateOptions} />
-                    <SelectorField label="التخصص" name="sp_id" value={formEmp.sp_id} onChange={handleChange} options={specializationOptions} />
-                    <SelectorField label="التخصص الفرعي" name="subs_id" value={formEmp.subs_id} onChange={handleChange} options={subspecialtyOptions} />
-                    <InputField label="الفرع" name="branch" type="text" value={formEmp.branch} onChange={handleChange} />
 
+                <div className="form-actions">
+                    {currentGroup > 0 && (
+                        <button
+                            className="nav-button prev-button"
+                            onClick={handlePrevGroup}
+                            disabled={loading || isSubmitting}
+                        >
+                            السابق
+                        </button>
+                    )}
 
-
+                    {currentGroup < formGroups.length - 1 ? (
+                        <button
+                            className="nav-button next-button"
+                            onClick={handleNextGroup}
+                            disabled={loading || isSubmitting}
+                        >
+                            التالي
+                        </button>
+                    ) : (
+                        <button
+                            className="submit-button"
+                            onClick={handleSubmit}
+                            disabled={loading || isSubmitting}
+                        >
+                            {loading || isSubmitting ? (
+                                <>
+                                    <span className="spinner"></span>
+                                    جاري الإضافة...
+                                </>
+                            ) : (
+                                "إضافة الموظف"
+                            )}
+                        </button>
+                    )}
                 </div>
             </div>
-
-            <button className="submit-button" onClick={handleSubmit}>إضافة الموظف</button>
-
         </div>
     );
 };

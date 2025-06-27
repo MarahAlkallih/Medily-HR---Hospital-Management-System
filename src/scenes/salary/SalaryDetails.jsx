@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSalaryDetails } from '../../features/salary/salarySlice';
@@ -8,10 +8,10 @@ export default function SalaryDetails() {
     const { id } = useParams();
     const dispatch = useDispatch();
     const navigate = useNavigate();
-
     const salary = useSelector(state => state.salary.details);
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
+    const printRef = useRef();
 
     useEffect(() => {
         const numericId = Number(id);
@@ -22,7 +22,6 @@ export default function SalaryDetails() {
         }
 
         setStatus('loading');
-        console.log(salary)
         dispatch(getSalaryDetails(numericId))
             .unwrap()
             .then(() => setStatus('succeeded'))
@@ -33,10 +32,16 @@ export default function SalaryDetails() {
             });
     }, [dispatch, id]);
 
-    if (status === 'loading') {
-        return <div className="salary-details-loading">جاري التحميل...</div>;
-    }
+    const handlePrint = () => {
+        const printContents = printRef.current.innerHTML;
+        const originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+        window.location.reload();
+    };
 
+    if (status === 'loading') return <div className="salary-details-loading">جاري التحميل...</div>;
     if (status === 'failed') {
         return (
             <div className="salary-details-error">
@@ -55,46 +60,53 @@ export default function SalaryDetails() {
         );
     }
 
-    const { employee, final_value, allowances, deductions, month } = salary;
+    const { employee_full_name, final_value, allowances, deductions, month, current_gross_salary } = salary;
+    const parsedAllowances = typeof allowances === 'string' ? JSON.parse(allowances) : allowances;
+    const parsedDeductions = typeof deductions === 'string' ? JSON.parse(deductions) : deductions;
 
     return (
-        <div className="salary-details-container">
-            <h2 className="salary-details-title">تفاصيل راتب الموظف</h2>
-
-            <div className="salary-info-card">
-                <div><strong>الاسم:</strong> {employee?.full_name || 'غير معروف'}</div>
-                <div><strong>الفئة:</strong> {employee?.class_id}</div>
-                <div><strong>المسمى الوظيفي:</strong> {employee?.job_title_id}</div>
-                <div><strong>الشهر:</strong> {new Date(month).toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' })}</div>
-                <div><strong>الراتب النهائي:</strong> {final_value.toLocaleString()} SYP</div>
+        <div className="salary-details-page">
+            <div className="salary-details-actions">
+                <button onClick={() => navigate(-1)}>رجوع</button>
+                <button onClick={handlePrint}>🖨️ طباعة البيان</button>
             </div>
 
-            <div className="salary-breakdown">
-                <h3>الزيادات (العلاوات)</h3>
-                {(() => {
-                    console.log(allowances)
-                    const parsed = typeof allowances === 'string' ? JSON.parse(allowances) : allowances;
-                    return parsed && Object.entries(parsed).map(([label, value]) => (
-                        <div key={label} className="breakdown-item">
-                            <span>{label}</span>
-                            <span>{value.toLocaleString()} SYP</span>
-                        </div>
-                    ));
-                })()}
+            <div className="salary-details-container" ref={printRef}>
+                <h2 className="salary-details-title">بيان راتب</h2>
 
-                <h3>الخصومات</h3>
-                {(() => {
-                    const parsed = typeof deductions === 'string' ? JSON.parse(deductions) : deductions;
-                    return parsed && Object.entries(parsed).map(([label, value]) => (
-                        <div key={label} className="breakdown-item deduction">
+                <div className="salary-info">
+                    <p><strong>اسم الموظف:</strong> {employee_full_name}</p>
+                    <p><strong>الشهر:</strong> {new Date(month).toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' })}</p>
+                    <p><strong>الراتب الأساسي:</strong> {current_gross_salary?.toLocaleString()} ل.س</p>
+                </div>
+
+                <div className="salary-section">
+                    <h3>الزيادات</h3>
+                    {Object.entries(parsedAllowances).map(([label, value]) => (
+                        <div className="salary-row" key={label}>
                             <span>{label}</span>
-                            <span>-{value.toLocaleString()} SYP</span>
+                            <span>{value.toLocaleString()} ل.س</span>
                         </div>
-                    ));
-                })()}
+                    ))}
+                </div>
+
+                <div className="salary-section">
+                    <h3>الخصومات</h3>
+                    {Object.entries(parsedDeductions).map(([label, value]) => (
+                        <div className="salary-row" key={label}>
+                            <span>{label}</span>
+                            <span>-{value.toLocaleString()} ل.س</span>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="salary-total">
+                    <strong>الراتب النهائي:</strong> {final_value.toLocaleString()} ل.س
+                </div>
+                <div className="print-signature">
+                    التوقيع: ..................................................
+                </div>
             </div>
-
-            <button className="back-button" onClick={() => navigate(-1)}>رجوع</button>
         </div>
     );
 }

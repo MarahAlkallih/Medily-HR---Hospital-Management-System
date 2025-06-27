@@ -10,6 +10,7 @@ import { getSalaries } from '../../features/salary/salarySlice';
 import './SalaryList.css';
 import {useNavigate} from "react-router-dom";
 
+
 const CustomToolbar = () => (
     <GridToolbarContainer className="custom-toolbar">
         <GridToolbarFilterButton className="toolbar-button" />
@@ -20,6 +21,8 @@ const CustomToolbar = () => (
 export default function SalaryList() {
     const dispatch = useDispatch();
     const { list, status, filters, error } = useSelector(state => state.salary);
+    const { classes } = useSelector(state => state.classes);
+    const { jobTitles } = useSelector(state => state.jobTitles);
     const navigate = useNavigate();
     const [filterValues, setFilterValues] = useState({
         name: '',
@@ -30,16 +33,16 @@ export default function SalaryList() {
     const [filteredList, setFilteredList] = useState([]);
     const [validatedRows, setValidatedRows] = useState([]);
 
-
     useEffect(() => {
         dispatch(getSalaries(filters));
     }, [dispatch, filters]);
-
 
     useEffect(() => {
         if (Array.isArray(list)) {
             const filtered = list.filter(item => {
                 const employee = item.employee || {};
+
+
                 const matchesName =
                     filterValues.name === '' ||
                     (employee.full_name &&
@@ -47,11 +50,13 @@ export default function SalaryList() {
 
                 const matchesClass =
                     filterValues.class_id === '' ||
-                    String(employee.class_id) === filterValues.class_id;
+                    (employee.class_id &&
+                        String(employee.class_id) === filterValues.class_id);
 
                 const matchesJob =
                     filterValues.job_title_id === '' ||
-                    String(employee.job_title_id) === filterValues.job_title_id;
+                    (employee.job_title_id &&
+                        String(employee.job_title_id) === filterValues.job_title_id);
 
                 return matchesName && matchesClass && matchesJob;
             });
@@ -66,8 +71,8 @@ export default function SalaryList() {
                 id: item.id,
                 final_value: Number(item.final_value ?? 0),
                 full_name: item.employee?.full_name || 'غير معروف',
-                class_id: item.employee?.class_id || 'غير معروف',
-                job_title_id: item.employee?.job_title_id || 'غير معروف',
+                class_id: item.employee?.class?.name || 'غير معروف',
+                job_title_id: item.employee?.jobTitle?.name || 'غير معروف',
             }));
             setValidatedRows(validated);
         }
@@ -85,13 +90,14 @@ export default function SalaryList() {
         navigate(`/salaries/view/${id}`);
     };
 
-    const uniqueClasses = Array.isArray(list)
-        ? [...new Set(list.map(item => item.employee?.class_id).filter(Boolean))]
+    const classOptions = Array.isArray(classes)
+        ? classes.map(cls => ({ id: cls.id, name: cls.name }))
         : [];
 
-    const uniqueJobTitles = Array.isArray(list)
-        ? [...new Set(list.map(item => item.employee?.job_title_id).filter(Boolean))]
+    const jobTitleOptions = Array.isArray(jobTitles)
+        ? jobTitles.map(job => ({ id: job.id, name: job.name }))
         : [];
+
 
     const columns = useMemo(() => [
         {
@@ -149,18 +155,9 @@ export default function SalaryList() {
         }
     ], []);
 
-    if (status === 'loading') {
-        return (
-            <div className="loading-container">
-                <div className="loading-spinner"></div>
-                <p>جاري تحميل بيانات الرواتب...</p>
-            </div>
-        );
-    }
-
-    if (status === 'failed') {
-        return (
-            <div className="error-container">
+if (status === 'failed') {
+    return (
+            <div className="salary-error-container">
                 <h3>حدث خطأ في تحميل البيانات</h3>
                 <p>{error || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
                 <button
@@ -200,7 +197,7 @@ export default function SalaryList() {
                             onChange={handleFilterChange}
                         >
                             <option value="">جميع الفئات</option>
-                            {uniqueClasses.map(cls => (
+                            {classOptions.map(cls => (
                                 <option key={cls} value={cls}>الفئة {cls}</option>
                             ))}
                         </select>
@@ -215,7 +212,7 @@ export default function SalaryList() {
                             onChange={handleFilterChange}
                         >
                             <option value="">جميع المسميات</option>
-                            {uniqueJobTitles.map(job => (
+                            {jobTitleOptions.map(job => (
                                 <option key={job} value={job}>المسمى {job}</option>
                             ))}
                         </select>

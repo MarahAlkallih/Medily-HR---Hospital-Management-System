@@ -145,7 +145,7 @@ const SalaryModSlice = createSlice({
             })
             .addCase(deleteSalaryMod.fulfilled, (state, action) => {
                 state.loading = false;
-                state.salaryMods = state.classes.filter(classes => classes.id !== action.payload);
+                state.salaryMods = state.salaryMods.filter(mod => mod.id !== action.meta.arg);
                 state.success = true;
             })
             .addCase(deleteSalaryMod.rejected, (state, action) => {

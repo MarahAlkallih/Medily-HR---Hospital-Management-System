@@ -31,7 +31,7 @@ function SideBar() {
                     const isActive = location.pathname.includes(val.link);
                     return (
                         <li
-                            className={`sidebar-item ${isActive ? "selected" : ""}`}
+                            className={`sidebar-item ${isActive ? "selected" : "not"}`}
                             key={key}
                         >
                             <Link to={val.link} className="sidebar-link">

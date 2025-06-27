@@ -1,6 +1,6 @@
 import "./InputField.css";
 import React from "react";
-const InputField = ({ label,type, value, onChange,name }) => {
+const InputField = ({ label,type, value, onChange,name,error }) => {
   return (
     <div className="input">
       <p className="text">{label}</p>
@@ -11,6 +11,7 @@ const InputField = ({ label,type, value, onChange,name }) => {
         name={name}
         onChange={onChange}
       />
+        <p className={"error"}>{error}</p>
     </div>
   );
 };

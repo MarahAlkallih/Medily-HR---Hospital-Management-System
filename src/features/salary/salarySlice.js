@@ -19,7 +19,6 @@ const initialState = {
     }
 };
 
-// جلب الرواتب حسب الفلاتر (للشهر والفئة والوظيفة)
 export const getSalaries = createAsyncThunk(
     'salary/getSalaries',
     async (filters, { rejectWithValue }) => {
@@ -31,7 +30,6 @@ export const getSalaries = createAsyncThunk(
     }
 );
 
-// جلب تفاصيل راتب موظف محدد
 export const getSalaryDetails = createAsyncThunk(
     'salary/getDetails',
     async (id, { rejectWithValue }) => {

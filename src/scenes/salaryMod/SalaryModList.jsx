@@ -14,6 +14,8 @@ import EditIcon from '@mui/icons-material/Edit';
 import './SalaryModList.css';
 import ReplayIcon from '@mui/icons-material/Replay';
 import DeleteIcon from "@mui/icons-material/Delete";
+import {getSalaries} from "../../features/salary/salarySlice.js";
+import ConfirmModal from "../../components/global/ConfirmModal.jsx";
 
 function CustomToolbar() {
     return (
@@ -41,6 +43,7 @@ export default function SalaryModList({ modType }) {
 
     const [anchorEl, setAnchorEl] = useState(null);
     const [selectedId, setSelectedId] = useState(null);
+    const [isOpenModal , setIsOpenModal ] = useState(false);
 
     useEffect(() => {
         dispatch(getAllSalaryMod(modType));
@@ -51,7 +54,10 @@ export default function SalaryModList({ modType }) {
 
     const handleView = id => navigate(`/${modType}s/view/${id}`);
     const handleEdit = id => navigate(`/${modType}s/edit/${id}`);
-    const handleDelete = id => dispatch(deleteSalaryMod(id));
+    const handleDelete = id => {
+
+        dispatch(deleteSalaryMod(id))
+    };
     const handleMenuOpen = (event, id) => {
         setAnchorEl(event.currentTarget);
         setSelectedId(id);
@@ -109,7 +115,10 @@ export default function SalaryModList({ modType }) {
                     <button className="action-button" onClick={() => handleEdit(params.row.id)}>
                         <EditIcon />
                     </button>
-                    <button className="action-button-delete" onClick={() => handleDelete(params.row.id)}>
+                    <button className="action-button-delete" onClick={() => {
+                        setSelectedId(params.row.id);
+                        setIsOpenModal(true)
+                    }}>
                         <DeleteIcon />
                     </button>
                 </div>
@@ -117,16 +126,24 @@ export default function SalaryModList({ modType }) {
         }
     ];
 
+    if (error) {
+        return (
+            <div className="error-container">
+                <h3>حدث خطأ في تحميل البيانات</h3>
+                <p>{error || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
+                <button
+                    onClick={() => dispatch(getAllSalaryMod(modType))}
+                    className="retry-button"
+                >
+                    إعادة المحاولة
+                </button>
+            </div>
+        );
+    }
+
+
     return (
         <div className="salary-mod-list-container">
-            {error && (
-                <div className="error-container">
-                    <div className="error-alert">{error}</div>
-                    <button className="retry-button" onClick={() => dispatch(getAllSalaryMod(modType))}>
-                        <ReplayIcon />
-                    </button>
-                </div>
-            )}
             <Paper className="table-container">
                 <DataGrid
                     autoHeight={true}
@@ -191,6 +208,14 @@ export default function SalaryModList({ modType }) {
                     تعديل
                 </MenuItem>
             </Menu>
+
+            <ConfirmModal
+                isOpen={isOpenModal}
+                title="حذف  "
+                message={" هل انت متأكد من الحذف"}
+                onConfirm={() => handleDelete(selectedId)}
+                onCancel={() => setIsOpenModal(false)}
+            />
         </div>
     );
 }

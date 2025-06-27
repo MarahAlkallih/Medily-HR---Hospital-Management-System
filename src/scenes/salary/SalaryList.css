@@ -224,23 +224,24 @@
     100% { transform: rotate(360deg); }
 }
 
-.error-container {
+.salary-error-container {
+    width: 50%;
     background-color: #fff0f0;
     padding: 30px;
     border-radius: 10px;
     text-align: center;
-    margin: 30px;
-    border: 1px solid #ffd6d6;
+    margin: auto;
+    /*border: 1px solid #ffd6d6;*/
 }
 
-.error-container h3 {
+.salary-error-container h3 {
     color: #d32f2f;
     margin-bottom: 20px;
     font-size: 20px;
     font-weight: 800;
 }
 
-.error-container p {
+.salary-error-container p {
     color: #666;
     margin-bottom: 25px;
     font-size: 16px;

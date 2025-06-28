@@ -164,7 +164,7 @@ export default function SalaryList() {
 
     if (status === 'failed') {
         return (
-            <div className="salary-error-container">
+            <div className="error-container">
                 <h3>حدث خطأ في تحميل البيانات</h3>
                 <p>{error || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
                 <button

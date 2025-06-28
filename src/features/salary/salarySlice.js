@@ -24,8 +24,10 @@ export const getSalaries = createAsyncThunk(
     async (filters, { rejectWithValue }) => {
         try {
             return await fetchSalaries(filters);
-        } catch (err) {
-            return rejectWithValue(err.response?.data || 'فشل في تحميل البيانات');
+        } catch (error) {
+            return rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  'فشل في تحميل البيانات');
         }
     }
 );
@@ -35,44 +37,52 @@ export const getSalaryDetails = createAsyncThunk(
     async (id, { rejectWithValue }) => {
         try {
             return await fetchSalaryDetails(id);
-        } catch (err) {
-            return rejectWithValue(err.response?.data || 'فشل في تحميل التفاصيل');
+        } catch (error) {
+            return rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message || 'فشل في تحميل التفاصيل');
         }
     }
 );
 
-// احتساب حسب الفئات
+
 export const calculateSalariesByClass = createAsyncThunk(
     'salary/calculateByClass',
     async (classIds, { rejectWithValue }) => {
         try {
             return await calculateByClasses(classIds);
-        } catch (err) {
-            return rejectWithValue(err.response?.data || 'فشل في احتساب الرواتب حسب الفئات');
+        } catch (error) {
+            return rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  'فشل في احتساب الرواتب حسب الفئات');
         }
     }
 );
 
-// احتساب حسب الوظائف
+
 export const calculateSalariesByJobTitle = createAsyncThunk(
     'salary/calculateByJobTitle',
     async (jobTitleIds, { rejectWithValue }) => {
         try {
             return await calculateByJobTitles(jobTitleIds);
-        } catch (err) {
-            return rejectWithValue(err.response?.data || 'فشل في احتساب الرواتب حسب الوظائف');
+        } catch (error) {
+            return rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  'فشل في احتساب الرواتب حسب الوظائف');
         }
     }
 );
 
-// احتساب حسب الموظفين (مخصص لاحقًا)
+
 export const calculateSalariesByEmployees = createAsyncThunk(
     'salary/calculateByEmployees',
     async (employeeIds, { rejectWithValue }) => {
         try {
             return await calculateByEmployees(employeeIds);
-        } catch (err) {
-            return rejectWithValue(err.response?.data || 'فشل في احتساب الرواتب حسب الموظفين');
+        } catch (error) {
+            return rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  'فشل في احتساب الرواتب حسب الموظفين');
         }
     }
 );

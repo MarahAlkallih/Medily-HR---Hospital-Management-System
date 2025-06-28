@@ -6,7 +6,9 @@ export const fetchEmp = createAsyncThunk("employees/fetch",
         try {
             return await EmpService.FetchEmpService(page, limit);
         } catch (error) {
-            return thunkAPI.rejectWithValue(error.message || "حدث خطأ أثناء التحميل ");
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  "حدث خطأ أثناء التحميل ");
         }
     }
 );
@@ -16,7 +18,9 @@ export const fetchByID = createAsyncThunk("employees/fetchbyid",
         try {
             return await EmpService.GetByIDSevice(id);
         } catch (error) {
-            return thunkAPI.rejectWithValue(error.message || "حدث خطأ أثناء التحميل ");
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  "حدث خطأ أثناء التحميل ");
         }
     }
 );
@@ -26,7 +30,9 @@ export const addEmp = createAsyncThunk("employee/add",
             return await EmpService.AddEmpService(data);
 
         } catch (error) {
-            return thunkAPI.rejectWithValue(error.message || "حدث خطأ أثناء إضافة الموظف");
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  "حدث خطأ أثناء إضافة الموظف");
         }
 
     }
@@ -37,7 +43,9 @@ export const editEmp = createAsyncThunk("employee/edit",
             return await EmpService.EditEmpService(id, data);
 
         } catch (error) {
-            return thunkAPI.rejectWithValue(" حدث خطأ");
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message || " حدث خطأ");
         }
 
     }
@@ -48,7 +56,9 @@ export const deleteEmp = createAsyncThunk("employee/delete",
             return await EmpService.DeleteEmpService(id);
 
         } catch (error) {
-            return thunkAPI.rejectWithValue(" حدث خطأ");
+            return thunkAPI.rejectWithValue( error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message || " حدث خطأ" );
         }
 
     }
@@ -129,11 +139,13 @@ const employeeSlice = createSlice({
             .addCase(addEmp.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
+                state.success = false;
             });
-        builder.addCase(editEmp.pending, (state) => {
+        builder
+            .addCase(editEmp.pending, (state) => {
             state.loading = true;
             state.error = null;
-        })
+            })
             .addCase(editEmp.fulfilled, (state, action) => {
                 state.loading = false;
                 state.success=true;

@@ -14,8 +14,10 @@ export const getClassesByMod = createAsyncThunk(
     async (classId, thunkAPI) => {
         try {
             return await fetchClassesBySalaryMod(classId);
-        } catch (err) {
-            return thunkAPI.rejectWithValue(err.response?.data?.message || "فشل جلب الفئات");
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  "فشل جلب الفئات");
         }
     }
 );
@@ -25,8 +27,10 @@ export const saveClassesForMod = createAsyncThunk(
     async (payload, thunkAPI) => {
         try {
             return await updateClassesForSalaryMod(payload);
-        } catch (err) {
-            return thunkAPI.rejectWithValue(err.response?.data?.message || "فشل تحديث الفئات");
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  "فشل تحديث الفئات");
         }
     }
 );
@@ -36,8 +40,10 @@ export const getJobTitlesByMod = createAsyncThunk(
     async (jobTitleId, thunkAPI) => {
         try {
             return await fetchJobTitlesBySalaryMod(jobTitleId);
-        } catch (err) {
-            return thunkAPI.rejectWithValue(err.response?.data?.message || "فشل جلب المسميات الوظيفية");
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  "فشل جلب المسميات الوظيفية");
         }
     }
 );
@@ -48,8 +54,10 @@ export const saveJobTitlesForMod = createAsyncThunk(
         try {
             console.log(payload)
             return await updateJobTitlesForSalaryMod(payload);
-        } catch (err) {
-            return thunkAPI.rejectWithValue(err.response?.data?.message || "فشل تحديث المسميات الوظيفية");
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  "فشل تحديث المسميات الوظيفية");
         }
     }
 );
@@ -59,8 +67,10 @@ export const getAcademicModsByMod = createAsyncThunk(
     async (academicId, thunkAPI) => {
         try {
             return await fetchAcademicModsBySalaryMod(academicId);
-        } catch (err) {
-            return thunkAPI.rejectWithValue(err.response?.data?.message || "فشل جلب المؤهلات الأكاديمية");
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  "فشل جلب المؤهلات الأكاديمية");
         }
     }
 );
@@ -70,8 +80,10 @@ export const saveAcademicModsForMod = createAsyncThunk(
     async (payload, thunkAPI) => {
         try {
             return await updateAcademicModsForSalaryMod(payload);
-        } catch (err) {
-            return thunkAPI.rejectWithValue(err.response?.data?.message || "فشل تحديث المؤهلات الأكاديمية");
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  "فشل تحديث المؤهلات الأكاديمية");
         }
     }
 );

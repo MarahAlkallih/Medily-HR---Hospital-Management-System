@@ -10,7 +10,9 @@ export const getAllPermissions = createAsyncThunk('permissions/getAll', async (_
     try {
         return await fetchPermissions();
     } catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || 'فشل في جلب التصاريح');
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  'فشل في جلب التصاريح');
     }
 });
 
@@ -19,7 +21,9 @@ export const getPermissionsByRole = createAsyncThunk('permissions/getByRole', as
     try {
         return await fetchRolePermissions(roleId);
     } catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || 'فشل في جلب تصاريح الدور');
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  'فشل في جلب تصاريح الدور');
     }
 });
 
@@ -28,7 +32,9 @@ export const assignPermissionsToRole = createAsyncThunk('permissions/assignToRol
     try {
         return await selectRolesPermissions(roleId, permissions);
     } catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || 'فشل في تحديد التصاريح للدور');
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  'فشل في تحديد التصاريح للدور');
     }
 });
 

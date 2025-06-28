@@ -11,7 +11,7 @@ const InputField = ({ label,type, value, onChange,name,error }) => {
         name={name}
         onChange={onChange}
       />
-        <p className={"error"}>{error}</p>
+        <p className={"field-error"}>{error}</p>
     </div>
   );
 };

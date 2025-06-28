@@ -12,7 +12,9 @@ export const loginUser = createAsyncThunk(
             setToken(token);
             return { token, name, username, role };
         } catch (error) {
-            return rejectWithValue(error.message || "فشل تسجيل الدخول");
+            return rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message || "فشل تسجيل الدخول");
         }
     }
 );

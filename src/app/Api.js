@@ -32,7 +32,6 @@ api.interceptors.response.use(
             localStorage.removeItem("token");
             delete api.defaults.headers.common['Authorization'];
 
-
             window.location.replace("/login");
 
             return Promise.reject("انتهت صلاحية الجلسة، الرجاء تسجيل الدخول مجددًا");

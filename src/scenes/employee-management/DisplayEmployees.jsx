@@ -23,9 +23,16 @@ const DisplayEmployees = () => {
         success
     } = useSelector((state) => state.employees);
 
+
+
     const [showConfirm, setShowConfirm] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
     const { notifySuccess, notifyError, notifyInfo } = useToast();
+
+
+    const defaultOptions = [5,10,20,50];
+    const pageSizeOptions = defaultOptions.includes(pagination.itemsPerPage) ?
+        defaultOptions : [...defaultOptions,pagination.itemsPerPage];
 
     const handleDeleteClick = (id) => {
         setSelectedId(id);
@@ -224,7 +231,7 @@ const DisplayEmployees = () => {
                     rows={rows}
                     columns={columns}
                     pageSize={pagination.itemsPerPage}
-                    rowsPerPageOptions={[5,  20, 50]}
+                    PageSizeOptions={pageSizeOptions}
                     paginationMode="server"
                     rowCount={pagination.totalItems}
                     paginationModel={{

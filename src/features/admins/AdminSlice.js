@@ -6,7 +6,9 @@ export const addAdmin = createAsyncThunk('admins/add', async (data, thunkAPI) =>
 
         return await createAdmin(data);
     } catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشلت عملية إضافة مشرف جديد");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشلت عملية إضافة مشرف جديد");
     }
 });
 
@@ -14,7 +16,9 @@ export const getAllAdmins = createAsyncThunk('admins/get', async (_, thunkAPI) =
     try {
         return await getAdmins();
     } catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشلت عملية عرض المشرفين");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشلت عملية عرض المشرفين");
     }
 });
 
@@ -22,7 +26,9 @@ export const updateAdminRole = createAsyncThunk('admins/edit', async ({ id, data
     try {
         return await editAdminRole(id, data);
     } catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشلت عملية تعديل دور المشرف");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشلت عملية تعديل دور المشرف");
     }
 });
 
@@ -31,7 +37,9 @@ export const removeAdmin = createAsyncThunk('admins/delete', async (id, thunkAPI
         await deleteAdmin(id);
         return id;
     } catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشلت عملية حذف المشرف");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشلت عملية حذف المشرف");
     }
 });
 

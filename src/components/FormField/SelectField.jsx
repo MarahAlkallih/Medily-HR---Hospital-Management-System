@@ -2,7 +2,7 @@
 import "./InputField.css";
 import React from "react";
 
-const SelectorField = ({ label, value, onChange, options = [], name }) => {
+const SelectorField = ({ label, value, onChange, options = [], name, error }) => {
   return (
     <div className="input">
       <p className="text">{label}</p>
@@ -19,6 +19,7 @@ const SelectorField = ({ label, value, onChange, options = [], name }) => {
           </option>
         ))}
       </select>
+        <p className={"field-error"}>{error}</p>
     </div>
   );
 };

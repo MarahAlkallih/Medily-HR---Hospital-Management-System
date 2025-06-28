@@ -12,7 +12,9 @@ export const addSalaryMod = createAsyncThunk('salaryMod/add',async (data,thunkAP
         return await createSalaryMod(data);
     }
     catch (error) {
-        return  thunkAPI.rejectWithValue(error.response?.data?.message || 'فشلت الاضافة ');
+        return  thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  'فشلت الاضافة ');
     }
 })
 
@@ -21,7 +23,9 @@ export  const getAllSalaryMod = createAsyncThunk('salaryMod/get' ,async (type,th
         return await fetchSalaryMod(type);
     }
     catch (error) {
-        return  thunkAPI.rejectWithValue(error.response?.data?.message || 'فشل جلب البيانات');
+        return  thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  'فشل جلب البيانات');
     }
 })
 
@@ -30,7 +34,9 @@ export const getOneSalaryMod = createAsyncThunk('salaryMod/getOne' , async (id, 
         return await fetchSalaryModById(id);
     }
     catch (error){
-        return  thunkAPI.rejectWithValue(error.response?.data?.message || 'فشل جلب البيانات');
+        return  thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  'فشل جلب البيانات');
     }
 })
 
@@ -39,7 +45,9 @@ export const editSalaryMod = createAsyncThunk('salaryMod/edit' ,async ( {id,data
         return await updateSalaryMod(id,data);
     }
     catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || 'فشل التعديل');
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  'فشل التعديل');
     }
 })
 
@@ -48,7 +56,9 @@ export const deleteSalaryMod = createAsyncThunk('salaryMod/delete' ,async (id,th
         return await removeSalaryMod(id);
     }
     catch (error) {
-        return  thunkAPI.rejectWithValue(error.response?.data?.message || 'فشل الحذف');
+        return  thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  'فشل الحذف');
     }
 })
 

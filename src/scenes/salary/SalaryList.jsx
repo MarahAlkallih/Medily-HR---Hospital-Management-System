@@ -8,8 +8,9 @@ import {
 } from '@mui/x-data-grid';
 import { getSalaries } from '../../features/salary/salarySlice';
 import './SalaryList.css';
-import {useNavigate} from "react-router-dom";
-
+import { useNavigate } from "react-router-dom";
+import { getClasses } from "../../features/classes/ClassSlice.js";
+import { getJobs } from "../../features/job title/jobTitlesSlice.js";
 
 const CustomToolbar = () => (
     <GridToolbarContainer className="custom-toolbar">
@@ -34,14 +35,28 @@ export default function SalaryList() {
     const [validatedRows, setValidatedRows] = useState([]);
 
     useEffect(() => {
+        dispatch(getClasses());
+        dispatch(getJobs());
         dispatch(getSalaries(filters));
     }, [dispatch, filters]);
+
+
+    const classOptions = useMemo(() => {
+        return Array.isArray(classes)
+            ? classes.map(cls => ({ id: cls.id, name: cls.name }))
+            : [];
+    }, [classes]);
+
+    const jobTitleOptions = useMemo(() => {
+        return Array.isArray(jobTitles)
+            ? jobTitles.map(job => ({ id: job.id, name: job.name }))
+            : [];
+    }, [jobTitles]);
 
     useEffect(() => {
         if (Array.isArray(list)) {
             const filtered = list.filter(item => {
                 const employee = item.employee || {};
-
 
                 const matchesName =
                     filterValues.name === '' ||
@@ -89,14 +104,6 @@ export default function SalaryList() {
     const handleDetailsClick = (id) => {
         navigate(`/salaries/view/${id}`);
     };
-
-    const classOptions = Array.isArray(classes)
-        ? classes.map(cls => ({ id: cls.id, name: cls.name }))
-        : [];
-
-    const jobTitleOptions = Array.isArray(jobTitles)
-        ? jobTitles.map(job => ({ id: job.id, name: job.name }))
-        : [];
 
 
     const columns = useMemo(() => [
@@ -155,8 +162,8 @@ export default function SalaryList() {
         }
     ], []);
 
-if (status === 'failed') {
-    return (
+    if (status === 'failed') {
+        return (
             <div className="salary-error-container">
                 <h3>حدث خطأ في تحميل البيانات</h3>
                 <p>{error || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
@@ -198,7 +205,10 @@ if (status === 'failed') {
                         >
                             <option value="">جميع الفئات</option>
                             {classOptions.map(cls => (
-                                <option key={cls} value={cls}>الفئة {cls}</option>
+
+                                <option key={`class-${cls.id}`} value={cls.id}>
+                                    الفئة {cls.name}
+                                </option>
                             ))}
                         </select>
                     </div>
@@ -213,7 +223,10 @@ if (status === 'failed') {
                         >
                             <option value="">جميع المسميات</option>
                             {jobTitleOptions.map(job => (
-                                <option key={job} value={job}>المسمى {job}</option>
+
+                                <option key={`job-${job.id}`} value={job.id}>
+                                    المسمى {job.name}
+                                </option>
                             ))}
                         </select>
                     </div>

@@ -179,7 +179,7 @@ export default function SalaryList() {
 
     return (
         <div className="salary-list-container">
-            <div className="header-section">
+            <div className="salary-list-header-section">
                 <h2 className="list-title">قائمة الرواتب</h2>
 
                 <div className="filters-container">
@@ -207,7 +207,7 @@ export default function SalaryList() {
                             {classOptions.map(cls => (
 
                                 <option key={`class-${cls.id}`} value={cls.id}>
-                                    الفئة {cls.name}
+                                     {cls.name}
                                 </option>
                             ))}
                         </select>
@@ -225,7 +225,7 @@ export default function SalaryList() {
                             {jobTitleOptions.map(job => (
 
                                 <option key={`job-${job.id}`} value={job.id}>
-                                    المسمى {job.name}
+                                     {job.name}
                                 </option>
                             ))}
                         </select>

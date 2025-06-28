@@ -114,12 +114,12 @@
 }
 
 .icon {
-    color: #5d3fd3;
+    color: black;
     transition: all 0.3s;
 }
 
 .icon:hover {
-    color: #4a30b0;
+    color: black;
     transform: scale(1.1);
 }
 

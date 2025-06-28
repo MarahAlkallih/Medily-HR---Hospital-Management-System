@@ -84,7 +84,8 @@ const Profile = () => {
                 </div>
             </div>
 
-            {/* القائمة المنبثقة باستخدام Portal */}
+
+
             {menuOpen && createPortal(
                 <div
                     className="dropdown-menu"
@@ -100,7 +101,7 @@ const Profile = () => {
                         الملف الشخصي
                     </button>
                     <button className="menu-item logout" onClick={handleLogoutClick}>
-                        <IoLogOutOutline className="icon" />
+                        <IoLogOutOutline className="icon" color={"red"} />
                         تسجيل الخروج
                     </button>
                 </div>,

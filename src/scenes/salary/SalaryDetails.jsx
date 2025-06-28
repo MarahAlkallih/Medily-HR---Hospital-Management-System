@@ -282,15 +282,15 @@ export default function SalaryDetails() {
             </div>
 
             <div className="salary-details-container" ref={printRef}>
-                <div className="header-section">
-                    <div className="company-logo">
-                        <div className="logo-placeholder">الشعار</div>
-                    </div>
-                    <div className="header-text">
-                        <h1>شركة التقنية الحديثة</h1>
-                        <p>السجل التجاري: 123456789 - هاتف: 011-1234567</p>
-                    </div>
-                </div>
+                {/*<div className="salary-details-header-section">*/}
+                {/*    <div className="company-logo">*/}
+                {/*        <div className="logo-placeholder">الشعار</div>*/}
+                {/*    </div>*/}
+                {/*    <div className="header-text">*/}
+                {/*        <h1>شركة التقنية الحديثة</h1>*/}
+                {/*        <p>السجل التجاري: 123456789 - هاتف: 011-1234567</p>*/}
+                {/*    </div>*/}
+                {/*</div>*/}
 
                 <h2 className="salary-details-title">بيان راتب الموظف</h2>
 

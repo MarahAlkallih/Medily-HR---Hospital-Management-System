@@ -166,7 +166,7 @@ const ViewAdmins = () => {
                 <h3>حدث خطأ في تحميل البيانات</h3>
                 <p>{errors || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
                 <button
-                    onClick={() => dispatch(getSalaries(filters))}
+                    onClick={() => dispatch(getAllAdmins())}
                     className="retry-button"
                 >
                     إعادة المحاولة

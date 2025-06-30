@@ -5,7 +5,7 @@ const url = 'https://sharing-correctly-elk.ngrok-free.app';
 
 const api = axios.create({
     baseURL: url,
-    timeout: 5000,
+    timeout: 10000,
     headers: {
         Accept: "application/json",
         "Content-Type": "application/json",

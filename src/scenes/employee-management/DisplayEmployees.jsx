@@ -1,42 +1,73 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useState } from "react";
 import { DataGrid } from "@mui/x-data-grid";
-import { IconButton } from "@mui/material";
+import { IconButton, Pagination, Select, MenuItem, Box, Typography } from "@mui/material";
 import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
-import { fetchEmp, deleteEmp } from "../../features/employees/EmpSlice";
+import { fetchEmp, deleteEmp, setPage, setItemsPerPage } from "../../features/employees/EmpSlice";
 import ConfirmModal from "../../components/global/ConfirmModal";
-import './Employee.css';
-import { toast } from "react-toastify";
+import { getSalaries } from "../../features/salary/salarySlice.js";
+import useToast from "../../components/hooks/useToast.jsx";
+import "./EmployeesList.css"
 
 const DisplayEmployees = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const { data, loading, error,success } = useSelector((state) => state.employees);
+    const {
+        data,
+        pagination,
+        loading,
+        error,
+        success
+    } = useSelector((state) => state.employees);
+
+
+
     const [showConfirm, setShowConfirm] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
+    const { notifySuccess, notifyError, notifyInfo } = useToast();
+
+
+    const defaultOptions = [5,10,20,50];
+    const pageSizeOptions = defaultOptions.includes(pagination.itemsPerPage) ?
+        defaultOptions : [...defaultOptions,pagination.itemsPerPage];
+
     const handleDeleteClick = (id) => {
-  setSelectedId(id);
-  setShowConfirm(true);
-};
-const handleConfirmDelete = () => {
-  console.log(selectedId); 
-  dispatch(deleteEmp(selectedId));
-};
-useEffect(() => {
-  dispatch(fetchEmp());
-  
+        setSelectedId(id);
+        setShowConfirm(true);
+    };
 
-}, [dispatch]);
+    const handleConfirmDelete = () => {
+        dispatch(deleteEmp(selectedId));
+    };
 
-useEffect(() => {
-  if(success){
-    toast.success("تم حذف الموظف");
-  }
-}, [success]);
+    const handlePageChange = (event, newPage) => {
+        dispatch(setPage(newPage));
+    };
+
+    const handleItemsPerPageChange = (e) => {
+        const newLimit = parseInt(e.target.value);
+        dispatch(setItemsPerPage(newLimit));
+    };
+
+    useEffect(() => {
+        dispatch(fetchEmp({
+            page: pagination.currentPage,
+            limit: pagination.itemsPerPage
+        }));
+    }, [dispatch, pagination.currentPage, pagination.itemsPerPage]);
+
+    useEffect(() => {
+        if (success) {
+            notifySuccess("تم حذف الموظف");
+            dispatch(fetchEmp({
+                page: pagination.currentPage,
+                limit: pagination.itemsPerPage
+            }));
+        }
+    }, [success]);
 
     const formatDate = (dateString) => {
         if (!dateString) return "";
@@ -44,14 +75,12 @@ useEffect(() => {
         return date.toLocaleDateString('ar-EG');
     };
 
-
     const formatSalary = (salary) => {
         if (!salary) return "0";
         return salary.toLocaleString('ar-EG');
     };
 
-
-    const rows = data?.data?.map(employee => ({
+    const rows = data.map(employee => ({
         id: employee.id,
         firstname: employee.first_name,
         lastname: employee.last_name,
@@ -66,9 +95,8 @@ useEffect(() => {
         job_title_id: employee.job_title_id,
         ce_id: employee.ce_id,
         sp_id: employee.sp_id,
-        subs_id: employee.subs_id
-    })) || [];
-   
+        subs_id: employee.subs_id,
+    }));
 
     const columns = [
         {
@@ -126,67 +154,128 @@ useEffect(() => {
             flex: 1,
             align: "center",
             headerAlign: "center",
-          renderCell: (params) => {
-   
-  return (
-    
-    <>
-      <IconButton onClick={() => handleDeleteClick(params.row.id)} className="icon">
-        <DeleteIcon />
-      </IconButton>
-      <IconButton onClick={() => navigate(`/employees/${params.row.id}`)} className="icon">
-        <ArrowCircleLeftIcon />
-      </IconButton>
-    </>
-  );
-},
-
+            renderCell: (params) => {
+                return (
+                    <>
+                        <IconButton
+                            onClick={() => handleDeleteClick(params.row.id)}
+                            className="icon"
+                        >
+                            <DeleteIcon />
+                        </IconButton>
+                        <IconButton
+                            onClick={() => navigate(`/employees/${params.row.id}`)}
+                            className="icon"
+                        >
+                            <ArrowCircleLeftIcon />
+                        </IconButton>
+                    </>
+                );
+            },
         },
     ];
 
-    if (loading) {
-        return <div className="loading">جارٍ تحميل البيانات...</div>;
-    }
 
     if (error) {
-        return <div className="error">حدث خطأ: {error}</div>;
+        return (
+            <div className="error-container">
+                <h3>حدث خطأ في تحميل البيانات</h3>
+                <p>{error || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
+                <button
+                    onClick={() => dispatch(fetchEmp({
+                        page: pagination.currentPage,
+                        limit: pagination.itemsPerPage
+                    }))}
+                    className="retry-button"
+                >
+                    إعادة المحاولة
+                </button>
+            </div>
+        );
     }
 
     return (
-        
-        <div style={{ height: 600, width: '100%' }}>
-            <DataGrid
-                autoHeight={true}
-                className="grid"
-                rows={rows}
-                columns={columns}
-                pageSize={10}
-                rowsPerPageOptions={[5, 10, 20]}
-                localeText={{
-                    noRowsLabel: 'لا يوجد موظفين لعرضهم',
-                    footerRowSelected: count => `${count.toLocaleString()} صف مختار`,
-                    columnMenuLabel: 'القائمة',
-                    columnMenuShowColumns: 'إظهار الأعمدة',
-                    columnMenuFilter: 'فلترة',
-                    columnMenuHideColumn: 'إخفاء',
-                    columnMenuUnsort: 'إلغاء الفرز',
-                    columnMenuSortAsc: 'فرز تصاعدي',
-                    columnMenuSortDesc: 'فرز تنازلي',
-                    toolbarDensity: 'كثافة',
-                    toolbarDensityLabel: 'كثافة',
-                    toolbarDensityCompact: 'مضغوط',
-                    toolbarDensityStandard: 'قياسي',
-                    toolbarDensityComfortable: 'مريح',
-                }}
-            />
-            <ConfirmModal
-  isOpen={showConfirm}
-  title="تأكيد الحذف"
-  message="هل أنت متأكد أنك تريد حذف هذا الموظف؟"
-  onConfirm={handleConfirmDelete}
-  onCancel={() => setShowConfirm(false)}
-/>
+        <div className="employees-container">
+            <div className="table-header">
+                <h2>قائمة الموظفين</h2>
+                <div className="pagination-controls">
+                    <div className="items-per-page">
+                        <Typography variant="body2">عناصر في الصفحة:</Typography>
+                        <Select
+                            value={pagination.itemsPerPage}
+                            onChange={handleItemsPerPageChange}
+                            size="small">
+                            <MenuItem value={5}>5</MenuItem>
+                            <MenuItem value={10}>10</MenuItem>
+                            <MenuItem value={20}>20</MenuItem>
+                            <MenuItem value={50}>50</MenuItem>
+                        </Select>
+                    </div>
 
+                    <Pagination
+                        count={pagination.totalPages}
+                        page={pagination.currentPage}
+                        onChange={handlePageChange}
+                        color={"purple"}
+
+                        shape="rounded"
+                    />
+                </div>
+            </div>
+
+            <div style={{ height: 500, width: '100%' }}>
+                <DataGrid
+                    loading={loading}
+                    autoHeight={true}
+                    className="grid"
+                    rows={rows}
+                    columns={columns}
+                    pageSize={pagination.itemsPerPage}
+                    PageSizeOptions={pageSizeOptions}
+                    paginationMode="server"
+                    rowCount={pagination.totalItems}
+                    paginationModel={{
+                        page: pagination.currentPage - 1,
+                        pageSize: pagination.itemsPerPage
+                    }}
+                    onPaginationModelChange={(model) => {
+                        dispatch(setPage(model.page + 1));
+                        dispatch(setItemsPerPage(model.pageSize));
+                    }}
+                    sx={{
+                        '& .MuiDataGrid-cell': {
+                            textAlign: 'right',
+                        },
+                        '& .MuiDataGrid-columnHeaderTitle': {
+                            fontWeight: 'bold',
+                        },
+                    }}
+                    localeText={{
+                        noRowsLabel: 'لا يوجد موظفين لعرضهم',
+                        footerRowSelected: count => `${count.toLocaleString()} صف مختار`,
+                        columnMenuLabel: 'القائمة',
+                        columnMenuShowColumns: 'إظهار الأعمدة',
+                        columnMenuFilter: 'فلترة',
+                        columnMenuHideColumn: 'إخفاء',
+                        columnMenuUnsort: 'إلغاء الفرز',
+                        columnMenuSortAsc: 'فرز تصاعدي',
+                        columnMenuSortDesc: 'فرز تنازلي',
+                        toolbarDensity: 'كثافة',
+                        toolbarDensityLabel: 'كثافة',
+                        toolbarDensityCompact: 'مضغوط',
+                        toolbarDensityStandard: 'قياسي',
+                        toolbarDensityComfortable: 'مريح',
+                    }}
+                />
+            </div>
+
+            <ConfirmModal
+                isOpen={showConfirm}
+                title="تأكيد الحذف"
+                message="هل أنت متأكد أنك تريد حذف هذا الموظف؟"
+                onConfirm={handleConfirmDelete}
+                onCancel={() => setShowConfirm(false)}
+            />
         </div>
     );
 };

@@ -1,20 +1,24 @@
 import api from "../../app/Api";
-export const FetchEmpService=async ()=>{
-    
-    try{
-        const response=await api.get('/employees');
-        console.log(response.data);
+
+export const FetchEmpService = async (page = 1, limit = 10) => {
+    try {
+        const response = await api.get('/employees', {
+            params: {
+                page,
+                limit
+            }
+        });
         return response.data;
-
-    }catch(error){
-      throw error.response?.data|| {message: "خطأ غير متوقع أثناء جلب البيانات"}   
-
+    } catch(error) {
+        throw error.response?.data || {message: "خطأ غير متوقع أثناء جلب البيانات"}
     }
 }
+
+
 export const GetByIDSevice=async (id)=>{
   try{
     const response =await api.get(`/employees/${id}`);
-    console.log(response.data);
+    // console.log(response.data);
     return response.data;
 
   }
@@ -24,8 +28,9 @@ export const GetByIDSevice=async (id)=>{
 }
 export const AddEmpService=async (employee)=>{
     try{
+        console.log(employee);
     const req= await api.post('/employees',employee);
-    console.log(req.data);
+    // console.log(req.data);
     return req.data;
   }catch (error){
     throw error?.response?.data || {message: "خطأ غير متوقع  "}

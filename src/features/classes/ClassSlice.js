@@ -6,7 +6,9 @@ export const getClasses = createAsyncThunk('classes/get', async (_, thunkAPI) =>
         return await fetchClasses();
     }
     catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشل عرض الفئات");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشل عرض الفئات");
     }
 })
 
@@ -15,7 +17,9 @@ export const addClass = createAsyncThunk('classes/add', async (data, thunkAPI) =
         return await createClass(data);
     }
     catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشل اضافة الفئات");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشل اضافة الفئات");
     }
 })
 
@@ -24,7 +28,9 @@ export const editClass = createAsyncThunk('classes/update', async ({id,data}, th
         return await updateClass(id,data);
     }
     catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشل تعديل الفئات");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشل تعديل الفئات");
     }
 })
 
@@ -33,7 +39,9 @@ export const deleteClass = createAsyncThunk('classes/delete', async (id, thunkAP
         return await removeClass(id);
     }
     catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشل حذف الفئات");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشل حذف الفئات");
     }
 })
 

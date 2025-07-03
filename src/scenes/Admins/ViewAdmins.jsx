@@ -34,6 +34,7 @@ import { getRoles } from "../../features/admins/roles/RoleSlice";
 import { toast } from "react-toastify";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { arEG } from "@mui/material/locale";
+import {getSalaries} from "../../features/salary/salarySlice.js";
 const ConfirmModal = React.lazy(() => import( "../../components/global/ConfirmModal.jsx") );
 
 const rtlTheme = createTheme(
@@ -48,7 +49,7 @@ const rtlTheme = createTheme(
 
 const ViewAdmins = () => {
     const dispatch = useDispatch();
-    const { admins, loading } = useSelector((state) => state.admins);
+    const { errors,admins, loading } = useSelector((state) => state.admins);
     const { roles } = useSelector((state) => state.roles);
 
     const [anchorEl, setAnchorEl] = useState(null);
@@ -158,6 +159,22 @@ const ViewAdmins = () => {
             },
         ]
     ,[]);
+
+    if (errors) {
+        return (
+            <div className="error-container">
+                <h3>حدث خطأ في تحميل البيانات</h3>
+                <p>{errors || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
+                <button
+                    onClick={() => dispatch(getAllAdmins())}
+                    className="retry-button"
+                >
+                    إعادة المحاولة
+                </button>
+            </div>
+        );
+    }
+
 
     return (
         <ThemeProvider theme={rtlTheme}>

@@ -58,7 +58,7 @@
     justify-content: center;
     flex-direction: column;
     gap: 12px;
-    margin: 20px 0;
+    margin: auto;
 }
 
 .retry-button {

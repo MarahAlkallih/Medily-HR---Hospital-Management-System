@@ -101,9 +101,8 @@ export default function SalaryCalculation() {
         return Array.isArray(list) ? list.reduce((sum, i) => sum + (i.final_value || 0), 0) : 0;
     }, [list]);
 
-    // تحسين دالة تنسيق الأرقام للتعامل مع القيم غير المعرّفة
     const formatNumber = (num) => {
-        // إذا كانت القيمة غير رقمية، نعيد 0
+
         if (typeof num !== 'number' || isNaN(num)) {
             return '0';
         }
@@ -137,7 +136,7 @@ export default function SalaryCalculation() {
                         className={`type-btn ${calculationType === 'employees' ? 'active' : ''}`}
                         onClick={() => setCalculationType('employees')}
                     >
-                        احتساب حسب الموظفين
+                        احتساب حسب المؤهلات
                     </button>
                 </div>
             </div>

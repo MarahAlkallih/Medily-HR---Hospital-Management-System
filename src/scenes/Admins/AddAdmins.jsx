@@ -12,6 +12,7 @@ const AddAdmin = () => {
     const { loading, success, error } = useSelector((state) => state.admins);
     const { notifySuccess, notifyError, notifyInfo } = useToast()
     const {
+        success:rolesSuccess,
         roles,
         loading: rolesLoading,
         error: rolesError,
@@ -33,13 +34,20 @@ const AddAdmin = () => {
 
     useEffect(() => {
         if (success) {
-            notifySuccess(' تمت إضافة المشرف بنجاح')
+            notifySuccess(' تمت إضافة المشرف بنجاح');
             setFormData({ name: '', username: '', password: '', role_id: '' });
-        } else if(error){
-            notifyError('حدث خطأ أثناء الإضافة')
+            dispatch(resetStatus());
         }
-        dispatch(resetStatus());
-    }, [success, error,dispatch]);
+    }, [success, dispatch]);
+
+    useEffect(() => {
+        if (error) {
+            notifyError('حدث خطأ أثناء الإضافة');
+            dispatch(resetStatus());
+        }
+    }, [error, dispatch]);
+
+
 
     const handleChange = (e) => {
         setFormData((prev) => ({ ...prev, [e.target.name]: e.target.name==='role_id'?parseInt(e.target.value) :e.target.value }));
@@ -122,7 +130,7 @@ const AddAdmin = () => {
                                     </option>
                                 ))}
                             </select>
-                            {rolesError && (
+                            {!rolesSuccess && rolesError && (
                                 <small className="error-text">فشل تحميل الأدوار: {rolesError}</small>
                             )}
                         </div>

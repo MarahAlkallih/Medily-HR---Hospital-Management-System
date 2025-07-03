@@ -24,6 +24,7 @@ const topbarConfig = {
     tabs: [
         { label: "تفاصيل الموظف", path: "/employees/:id" },
         { label: "تعديل ", path: "/employees/:id/edit" },
+        { label:  'عرض الموظفين' , path: "/employees/list" },
     ],
 },
    "/employees/:id/edit": {
@@ -32,6 +33,7 @@ const topbarConfig = {
     tabs: [
         { label: "تفاصيل الموظف", path: "/employees/:id" },
         { label: "تعديل ", path: "/employees/:id/edit" },
+        { label:  'عرض الموظفين' , path: "/employees/list" },
     ],
 },
 
@@ -46,7 +48,7 @@ const topbarConfig = {
     },
     "/salaries/add": {
         sectionTitle: "إحتساب راتب",
-        paths: ["القرارات", "إحتساب راتب"],
+        paths: ["الرواتب", "إحتساب راتب"],
         tabs: [
             { label: "عرض الرواتب", path: "/salaries/list" },
             { label: "إضافة راتب", path: "/salaries/add" },

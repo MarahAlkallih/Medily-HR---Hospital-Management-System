@@ -6,7 +6,9 @@ export const getJobs = createAsyncThunk('jobs/get', async (_, thunkAPI) => {
         return await fetchJobTitles();
     }
     catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشل عرض الوظائف");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشل عرض الوظائف");
     }
 })
 
@@ -15,7 +17,9 @@ export const addJob = createAsyncThunk('jobs/add', async (data, thunkAPI) => {
         return await createJobTitle(data);
     }
     catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشل اضافة وظيفة");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشل اضافة وظيفة");
     }
 })
 
@@ -24,7 +28,9 @@ export const editJob = createAsyncThunk('jobs/update', async ({id,data}, thunkAP
         return await updateJobTitle(id,data);
     }
     catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشل تعديل الوظيفة");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشل تعديل الوظيفة");
     }
 })
 
@@ -33,7 +39,9 @@ export const deleteJob = createAsyncThunk('jobs/delete', async (id, thunkAPI) =>
         return await deleteJobTitle(id);
     }
     catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data?.message || "فشل حذف الوظيفة");
+        return thunkAPI.rejectWithValue(error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message ||  "فشل حذف الوظيفة");
     }
 })
 

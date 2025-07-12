@@ -4,7 +4,7 @@ import {
     fetchSalaryDetails,
     calculateByClasses,
     calculateByJobTitles,
-    calculateByEmployees
+    calculateByEmployees, calculateByAcademicQualifications
 } from './salaryServices.js';
 
 const initialState = {
@@ -87,6 +87,19 @@ export const calculateSalariesByEmployees = createAsyncThunk(
     }
 );
 
+export const calculateSalariesByAcademicQualifications = createAsyncThunk(
+    'salary/calculateByAcademicQualifications',
+    async (aqIds, { rejectWithValue }) => {
+        try {
+            return await calculateByAcademicQualifications(aqIds);
+        } catch (error) {
+            return rejectWithValue(error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message ||  'فشل في احتساب الرواتب حسب الموظفين');
+        }
+    }
+);
+
 const salarySlice = createSlice({
     name: 'salary',
     initialState,
@@ -157,7 +170,20 @@ const salarySlice = createSlice({
             .addCase(calculateSalariesByEmployees.rejected, (state, action) => {
                 state.status = 'failed';
                 state.error = action.payload;
+            })
+            .addCase(calculateSalariesByAcademicQualifications.pending, (state) => {
+                state.status = 'loading';
+            })
+            .addCase(calculateSalariesByAcademicQualifications.fulfilled, (state, action) => {
+                state.status = 'succeeded';
+                state.list = action.payload;
+            })
+            .addCase(calculateSalariesByAcademicQualifications.rejected, (state, action) => {
+                state.status = 'failed';
+                state.error = action.payload;
             });
+
+
     }
 });
 

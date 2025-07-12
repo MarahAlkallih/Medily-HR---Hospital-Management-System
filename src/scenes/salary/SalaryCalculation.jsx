@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import {
     calculateSalariesByClass,
     calculateSalariesByJobTitle,
-    calculateSalariesByEmployees
+    calculateSalariesByEmployees,
+    calculateSalariesByAcademicQualifications
 } from '../../features/salary/salarySlice';
 import './SalaryCalculation.css';
 import {getClasses} from "../../features/classes/ClassSlice.js";
@@ -56,7 +57,7 @@ export default function SalaryCalculation() {
                 }
                 return true;
 
-            case 'employees':
+            case 'aqs':
                 if (selectedQualifications.length === 0) {
                     notifyError('يرجى اختيار مؤهل واحد على الأقل');
                     return false;
@@ -83,8 +84,8 @@ export default function SalaryCalculation() {
                     await dispatch(calculateSalariesByJobTitle(selectedJobTitles));
                     break;
 
-                case 'employees':
-                    await dispatch(calculateSalariesByEmployees(selectedQualifications));
+                case 'aqs':
+                    await dispatch(calculateSalariesByAcademicQualifications(selectedQualifications));
                     break;
 
                 default:
@@ -133,8 +134,8 @@ export default function SalaryCalculation() {
                         احتساب حسب الوظائف
                     </button>
                     <button
-                        className={`type-btn ${calculationType === 'employees' ? 'active' : ''}`}
-                        onClick={() => setCalculationType('employees')}
+                        className={`type-btn ${calculationType === 'aqs' ? 'active' : ''}`}
+                        onClick={() => setCalculationType('aqs')}
                     >
                         احتساب حسب المؤهلات
                     </button>
@@ -202,7 +203,7 @@ export default function SalaryCalculation() {
                     </div>
                 )}
 
-                {calculationType === 'employees' && (
+                {calculationType === 'aqs' && (
                     <div className="salary-calc-selector">
                         <div className="selector-header">
                             <label className="salary-calc-label">المؤهلات:</label>

@@ -31,3 +31,8 @@ export const calculateByEmployees = async (employeeIds) => {
     const response = await api.post(`/salaries/employees`, { ids: employeeIds });
     return response.data;
 };
+
+export const calculateByAcademicQualifications = async (aqIds) => {
+    const response = await api.post('/salaries/academic_qualifications', { ids: aqIds });
+    return response.data;
+}

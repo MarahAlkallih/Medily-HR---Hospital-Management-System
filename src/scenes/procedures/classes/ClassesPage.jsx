@@ -13,7 +13,7 @@ import {
 
 import ConfirmModal from '../../../components/global/ConfirmModal';
 import EditModal from '../../../components/global/EditModel.jsx';
-import './classesPage.css';
+import './ClassesPage.css';
 
 export default function ClassesPage() {
     const dispatch = useDispatch();

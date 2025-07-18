@@ -40,7 +40,7 @@ const PersonalDetails = ({ details }) => {
   "التخصص الفرعي": "subs_id",
 };
 
-const numericFields = ["ntional_number", "current_gross_salary", "ce_id", "class_id", "job_title_id", "subs_id"];
+const numericFields = [ "current_gross_salary", "ce_id", "class_id", "job_title_id", "subs_id"];
 useEffect(() => {
   if (success) {
     toast.success("تم تعديل البيانات بنجاح");
@@ -83,17 +83,15 @@ const handleSave = (label, newValue) => {
     ["الاسم الأول", details.first_name],
     ["الاسم الأخير", details.last_name],
     ["الاسم الكامل", details.full_name],
-    ["الرقم الوطني", details.ntional_number],
+    ["الرقم الوطني", details.national_number],
     ["العنوان", details.address],
-    ["الفئة", details.class?.name],
+
     ["نوع العقد", details.contract_type],
     ["الراتب", details.current_gross_salary],
     ["رقم الهاتف", details.phone_number],
     ["الوضع الحالي", details.current_situation],
     ["الوضع العائلي", details.family_situation],
-    ["المسمى الوظيفي", details.jobTitle?.name],
-    ["الشهادة", details.Specialization?.name],
-    ["التخصص الفرعي", details.Subspecialty?.name],
+
   ];
 
   return (

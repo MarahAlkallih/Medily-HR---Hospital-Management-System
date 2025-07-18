@@ -13,6 +13,7 @@ import permissionSlice from "../features/permissions/PermissionSlice.js";
 import salaryModSlice from "../features/salary-modifications/CRUD/SalaryModSlice.js";
 import salaryModRelationSlice from "../features/salary-modifications/relation/SalaryModRelationSlice.js";
 import  salaryReducer from "../features/salary/salarySlice.js"
+import EmpSalaryModsSlice from "../features/employees/SalaryMods/SalaryModsSlice.js";
  const store= configureStore({
  reducer:{
      topbar:topbarReducer,
@@ -28,7 +29,8 @@ import  salaryReducer from "../features/salary/salarySlice.js"
      permissions:permissionSlice,
      salary: salaryReducer,
      salaryMod:salaryModSlice,
-     salaryModRelations:salaryModRelationSlice
+     salaryModRelations:salaryModRelationSlice,
+    empSalaryModsSlice:EmpSalaryModsSlice
  }
 });
 

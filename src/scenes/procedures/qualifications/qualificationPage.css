@@ -95,7 +95,7 @@ select {
     color: #333;
 }
 
-.action-buttons {
+.pre-action-buttons {
     display: flex;
     gap: 0.5rem;
     justify-content: center;

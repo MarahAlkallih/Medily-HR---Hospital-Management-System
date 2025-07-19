@@ -151,7 +151,7 @@ export default function QualificationsPage() {
                                 <td>{item.name}</td>
                                 <td>{qualificationTypes.find(q => q.value === item.type)?.label || item.type}</td>
                                 <td>
-                                    <div className="action-buttons">
+                                    <div className="pre-action-buttons">
                                         <button
                                             onClick={() => toast.info(`عرض: ${item.name}`)}
                                             className="icon-button icon-purple"

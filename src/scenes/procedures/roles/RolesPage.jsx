@@ -134,7 +134,7 @@ export default function RolesPage() {
                             <tr key={item.id}>
                                 <td>{item.name}</td>
                                 <td>
-                                    <div className="action-buttons">
+                                    <div className="pre-action-buttons">
                                         <button onClick={() => toast.info(`عرض: ${item.name}`)} className="icon-button icon-purple">
                                             <Eye size={18} />
                                         </button>

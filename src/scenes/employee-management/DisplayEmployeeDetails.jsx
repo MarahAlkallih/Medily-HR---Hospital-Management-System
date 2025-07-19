@@ -3,10 +3,9 @@
   import { useSelector, useDispatch } from "react-redux";
   import { fetchByID, editEmp } from "../../features/employees/EmpSlice";
   import './EmployeeDetails.css';
-
-  import EditIcon from "@mui/icons-material/Edit";
   import EditModal from "../../components/Modal/EditModal";
   import PersonalDetails from "./EmployeeInfo/PersonalDetails";
+  import SalaryModsDetails from "./EmployeeInfo/SalaryModsDetails";
 
   const DisplayDetails = () => {
     const [activeTab, setActiveTab] = useState('personal');
@@ -38,7 +37,7 @@
         case 'deductions':
           return (
             <div className="content">
-              <p>محتوى الحسميات الخاصة</p>
+            <SalaryModsDetails/>
             </div>
           );
         case 'benefits':
@@ -52,12 +51,12 @@
       }
     };
 
-    // ✅ عرض رسالة تحميل
+  
     if (loading || !selectedEmployee) {
       return <div className="loading">جاري تحميل بيانات الموظف...</div>;
     }
 
-    // ✅ عرض رسالة في حال حدوث خطأ
+
     if (error) {
       return <div className="error">حدث خطأ أثناء تحميل البيانات. الرجاء المحاولة لاحقًا.</div>;
     }

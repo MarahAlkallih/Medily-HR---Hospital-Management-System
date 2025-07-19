@@ -3,8 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { DataGrid } from "@mui/x-data-grid";
 import { IconButton, Pagination, Select, MenuItem, Box, Typography } from "@mui/material";
 import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
 import { fetchEmp, deleteEmp, setPage, setItemsPerPage } from "../../features/employees/EmpSlice";
 import ConfirmModal from "../../components/global/ConfirmModal";
@@ -33,11 +31,6 @@ const DisplayEmployees = () => {
     const defaultOptions = [5,10,20,50];
     const pageSizeOptions = defaultOptions.includes(pagination.itemsPerPage) ?
         defaultOptions : [...defaultOptions,pagination.itemsPerPage];
-
-    const handleDeleteClick = (id) => {
-        setSelectedId(id);
-        setShowConfirm(true);
-    };
 
     const handleConfirmDelete = () => {
         dispatch(deleteEmp(selectedId));
@@ -157,15 +150,10 @@ const DisplayEmployees = () => {
             renderCell: (params) => {
                 return (
                     <>
-                        <IconButton
-                            onClick={() => handleDeleteClick(params.row.id)}
-                            className="icon"
-                        >
-                            <DeleteIcon />
-                        </IconButton>
+                      
                         <IconButton
                             onClick={() => navigate(`/employees/${params.row.id}`)}
-                            className="icon"
+                             sx={{ color: '#E38EE9', marginRight:'30px' }}
                         >
                             <ArrowCircleLeftIcon />
                         </IconButton>

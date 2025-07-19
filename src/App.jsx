@@ -29,7 +29,6 @@ import EditSalaryMod from "./scenes/salaryMod/EditSalaryMod.jsx";
 import SalaryList from "./scenes/salary/SalaryList.jsx";
 import SalaryDetails from "./scenes/salary/SalaryDetails.jsx"
 import SalaryCalculation from "./scenes/salary/SalaryCalculation.jsx";
-import 'bootstrap/dist/css/bootstrap.min.css';
 
 
 function App() {

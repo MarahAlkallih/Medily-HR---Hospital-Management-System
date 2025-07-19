@@ -21,6 +21,7 @@ import {getClasses} from "../../features/classes/ClassSlice.js";
 import {getJobs} from "../../features/job title/jobTitlesSlice.js";
 import {getAQ} from "../../features/academic qualifications/aqSlice.js";
 
+
 export default function SalaryModForm({ modType }) {
     const dispatch = useDispatch();
     const navigate = useNavigate();

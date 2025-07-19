@@ -28,6 +28,7 @@ import {
 } from '../../features/salary-modifications/relation/SalaryModRelationSlice';
 import useToast from '../../components/hooks/useToast';
 
+
 export default function EditSalaryMod({ modType }) {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -316,7 +317,7 @@ export default function EditSalaryMod({ modType }) {
                                 </>
                             ) : (
                                 <>
-                                    <FaSave className="me-2 m-1" />
+                                    <FaSave className="me-2 " />
                                     تحديث المعلومات
                                 </>
                             )}

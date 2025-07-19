@@ -8,6 +8,7 @@ import './jobTitlesPage.css'
 import {resetStatus} from "../../../features/admins/AdminSlice.js";
 import EditModal from "../../../components/global/EditModel.jsx";
 
+
 export default function JobTitlesPage() {
     const dispatch = useDispatch();
     const {  jobTitles, loading, error, success } = useSelector((state) => state.jobTitles);

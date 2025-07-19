@@ -20,6 +20,7 @@ import {
     getAcademicModsByMod,
     resetSalaryModRelationStatus
 } from '../../features/salary-modifications/relation/SalaryModRelationSlice';
+
 import './SalaryModView.css'
 
 export default function SalaryModView({ modType }) {

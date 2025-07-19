@@ -17,6 +17,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import {getSalaries} from "../../features/salary/salarySlice.js";
 import ConfirmModal from "../../components/global/ConfirmModal.jsx";
 
+
 function CustomToolbar() {
     return (
         <GridToolbarContainer sx={{ justifyContent: 'flex-end', padding: '12px 16px', gap: '8px' }}>

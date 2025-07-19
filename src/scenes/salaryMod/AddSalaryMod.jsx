@@ -15,6 +15,8 @@ import {
 import useToast from '../../components/hooks/useToast';
 import { Container, Row, Col, Form, Button, Card, Spinner, Badge } from 'react-bootstrap';
 import { FaPlus, FaTimes, FaForward, FaLink, FaLayerGroup, FaBriefcase, FaGraduationCap } from 'react-icons/fa';
+// import 'bootstrap/dist/css/bootstrap.min.css';
+
 
 export default function AddSalaryMod({ modType }) {
     const dispatch = useDispatch();

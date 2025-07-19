@@ -7,35 +7,46 @@ import proceduresIcon from '../../assets/sidebar/Services.svg';
 import { AdminPanelSettingsOutlined } from '@mui/icons-material';
 
 
-export const SideBarData = [
-  {
+export const getSideBarData = () => {
+  const role = localStorage.getItem('role');
+
+  const adminItem = {
     title: "المشرفين",
     icon: <AdminPanelSettingsOutlined style={{ fontSize: 20 }} />,
     link: "/admins",
-  },
-  {
-    title: "إدارة الموظفين",
-    icon: <img src={employeeIcon} height={30} width={30} alt="الموظفين" />,
-    link: "/employees",
-  },
-  {
-    title: "إدارة الخصومات",
-    icon: <img src={deductionsIcon} height={30} width={30} alt="الخصومات" />,
-    link: "/deductions/list",
-  },
-  {
-    title: "إدارة المستحقات",
-    icon: <img src={rightsIcon} height={30} width={30} alt="المستحقات" />,
-    link: "/allowances/list",
-  },
-  {
-    title: "ادارة الرواتب",
-    icon: <img src={decisionsIcon} height={30} width={30} alt="الرواتب" />,
-    link: "/salaries",
-  },
-  {
-    title: "الإجراءات",
-    icon: <img src={proceduresIcon} height={30} width={30} alt="الإجراءات" />,
-    link: "/procedures",
-  },
-];
+  };
+
+  const baseItems = [
+    {
+      title: "إدارة الموظفين",
+      icon: <img src={employeeIcon} height={30} width={30} alt="الموظفين" />,
+      link: "/employees",
+    },
+    {
+      title: "إدارة الخصومات",
+      icon: <img src={deductionsIcon} height={30} width={30} alt="الخصومات" />,
+      link: "/deductions/list",
+    },
+    {
+      title: "إدارة المستحقات",
+      icon: <img src={rightsIcon} height={30} width={30} alt="المستحقات" />,
+      link: "/allowances/list",
+    },
+    {
+      title: "ادارة الرواتب",
+      icon: <img src={decisionsIcon} height={30} width={30} alt="الرواتب" />,
+      link: "/salaries",
+    },
+    {
+      title: "الإجراءات",
+      icon: <img src={proceduresIcon} height={30} width={30} alt="الإجراءات" />,
+      link: "/procedures",
+    },
+  ];
+
+   if (role === 'super') {
+    return [adminItem, ...baseItems];
+  }
+
+  return baseItems;
+};

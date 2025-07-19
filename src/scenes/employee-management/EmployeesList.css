@@ -27,6 +27,7 @@
     color: #5d3fd3;
     font-size: 1.8rem;
     margin-bottom: 1rem;
+    direction: rtl;
 }
 
 .pagination-controls {

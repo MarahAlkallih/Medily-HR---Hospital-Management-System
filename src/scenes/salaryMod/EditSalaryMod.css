@@ -1,0 +1,117 @@
+:root {
+    --primary-color: #6a5acd;
+    --secondary-color: #8a6de9;
+    --success-color: #28c76f;
+    --info-color: #00cfe8;
+    --warning-color: #ff9f43;
+    --danger-color: #ea5455;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --card-bg: #ffffff;
+    --input-bg: #f8f9fa;
+    --border-color: #dee2e6;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    --allowance-color: #8C80BF;
+    --deduction-color: #E38EE9;
+    --edit-color: #4e73df;
+}
+
+.card {
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    border: none;
+    transition: all 0.3s ease;
+    direction: rtl;
+}
+
+.card:hover {
+    box-shadow: var(--hover-shadow);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.checkbox-label {
+    padding: 12px 15px;
+    background-color: white;
+
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-label:hover {
+    border-color: var(--primary-color);
+    background-color: rgba(106, 90, 205, 0.05);
+    transform: translateY(-2px);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(106, 90, 205, 0.25);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #5a4fbd;
+    border-color: #5a4fbd;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.btn-success:hover {
+    background-color: #22b15d;
+    border-color: #22b15d;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f8f9fa;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+    color: #856404;
+}
+
+.header-card {
+    background: linear-gradient(45deg, rgba(78, 115, 223, 0.1), rgba(78, 115, 223, 0.05));
+    border-left: 5px solid var(--primary-color);
+}
+
+.salary-mod-save-edit{
+    background-color: var(--primary-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-header h5 {
+        font-size: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

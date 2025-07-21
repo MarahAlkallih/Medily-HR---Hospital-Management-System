@@ -8,6 +8,7 @@ import './jobTitlesPage.css'
 import {resetStatus} from "../../../features/admins/AdminSlice.js";
 import EditModal from "../../../components/global/EditModel.jsx";
 
+
 export default function JobTitlesPage() {
     const dispatch = useDispatch();
     const {  jobTitles, loading, error, success } = useSelector((state) => state.jobTitles);
@@ -131,7 +132,7 @@ export default function JobTitlesPage() {
                         <tr key={item.id}>
                             <td>{item.name}</td>
                             <td>
-                                <div className="action-buttons">
+                                <div className="pre-action-buttons">
                                     <button
                                         onClick={() => toast.info(`عرض: ${item.name}`)}
                                         className="icon-button icon-purple"

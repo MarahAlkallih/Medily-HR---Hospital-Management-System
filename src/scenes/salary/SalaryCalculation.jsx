@@ -39,6 +39,9 @@ export default function SalaryCalculation() {
             .filter(opt => opt.selected)
             .map(opt => opt.value);
         setter(values);
+
+
+
     };
 
     const validateSelection = () => {

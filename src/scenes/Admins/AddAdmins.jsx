@@ -124,7 +124,8 @@ const AddAdmin = () => {
                                 <option value="">
                                     {rolesLoading ? 'جارٍ التحميل...' : 'اختر الدور'}
                                 </option>
-                                {roles && roles?.map((role) => (
+                                {roles && roles?.filter((role) => role.name.toLowerCase() !== 'super')
+                                    .map((role) => (
                                     <option key={role.id} value={role.id}>
                                         {role.name}
                                     </option>

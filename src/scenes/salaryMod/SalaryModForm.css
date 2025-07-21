@@ -1,342 +1,147 @@
-/* SalaryModForm.css */
-.salary-mod-form-container {
-    padding: 20px;
+:root {
+    --primary-color: #6a5acd;
+    --secondary-color: #8a6de9;
+    --success-color: #28c76f;
+    --info-color: #00cfe8;
+    --warning-color: #ff9f43;
+    --danger-color: #ea5455;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --card-bg: #ffffff;
+    --input-bg: #f8f9fa;
+    --border-color: #dee2e6;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    --allowance-color: #8C80BF;
+    --deduction-color: #E38EE9;
+}
+
+.salary-mod-container {
     max-width: 1200px;
     margin: 0 auto;
+    padding: 20px;
     direction: rtl;
-    font-family: 'Cairo', sans-serif;
 }
 
-.salary-mod-form-header {
-    font-family: 'Noto Kufi Arabic', sans-serif;
-    font-weight: 700;
-    margin-bottom: 30px;
-    text-align: center;
-    font-size: 1.75rem;
-    padding: 15px;
-    background: linear-gradient(45deg, rgba(140, 128, 191, 0.1), rgba(227, 142, 233, 0.1));
-    border-radius: 12px;
-}
-
-.allowance-title {
-    color: #8C80BF;
-}
-
-.deduction-title {
-    color: #E38EE9;
-}
-
-.form-container {
-    flex-direction: column;
-    padding: 24px;
+.salary-mod-header {
+    background: linear-gradient(45deg, rgba(140, 128, 191, 0.15), rgba(227, 142, 233, 0.15));
     border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    background-color: #fff;
-    margin-bottom: 20px;
-    border: 1px solid #f0f0f0;
-}
-
-.section-title-form {
-    font-family: Cairo, sans-serif;
-    font-weight: 700;
-    color: #5a4a9c;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f0f0f0;
-}
-
-.form-grid {
-    margin-top: 15px;
-}
-
-.form-field {
-    margin-bottom: 20px;
-}
-
-.form-field .MuiInputLabel-root {
-    font-family: 'Cairo', sans-serif;
-    font-weight: 600;
-    color: #555;
-}
-
-.form-field .MuiInputBase-root {
-    font-family: 'Cairo', sans-serif;
-    border-radius: 8px;
-}
-
-.form-field .MuiInputBase-root.Mui-focused {
-    border-color: #8C80BF;
-}
-
-.form-field .MuiInputBase-input {
-    padding: 14px;
-}
-
-.form-field .MuiSelect-select {
-    padding: 14px;
-}
-
-.form-field .MuiFormHelperText-root {
-    font-family: 'Cairo', sans-serif;
-    margin-right: 5px;
-}
-
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 30px;
-    gap: 12px;
-}
-/* SalaryModForm.css - الإضافات والتعديلات */
-
-/* تنسيق حقل الاختيار */
-.form-select-field {
-    position: relative;
-    width: 100%;
-    margin-bottom: 20px;
-}
-
-.form-select-field label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: #444;
-    font-size: 0.95rem;
-}
-
-.select-wrapper {
-    position: relative;
-    display: block;
-    width: 100%;
-}
-
-.select-wrapper::after {
-    content: "▼";
-    font-size: 0.8rem;
-    position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #8C80BF;
-    pointer-events: none;
-}
-
-.form-select-field select {
-    width: 100%;
-    padding: 14px;
-    border-radius: 10px;
-    border: 1px solid #e0e0e0;
-    background-color: #f9f9f9;
-    font-family: 'Cairo', sans-serif;
-    font-size: 1rem;
-    appearance: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.form-select-field select:hover {
-    border-color: #8C80BF;
-}
-
-.form-select-field select:focus {
-    outline: none;
-    border-color: #8C80BF;
-    box-shadow: 0 0 0 2px rgba(140, 128, 191, 0.2);
-    background-color: #fff;
-}
-
-.form-select-field.error select {
-    border-color: #f44336;
-}
-
-.form-error {
-    color: #f44336;
-    font-size: 0.85rem;
-    margin-top: 5px;
-    font-family: 'Cairo', sans-serif;
-}
-.cancel-form {
-    padding: 12px 28px;
-    border-radius: 8px;
-    border: 1px solid #8C80BF;
-    color: #8C80BF;
-    font-family: 'Cairo', sans-serif;
-    font-weight: 600;
-    background: transparent;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1rem;
-}
-
-.cancel-form:hover {
-    background-color: #f5f3ff;
-    border-color: #7a6fb3;
-}
-
-.submit-button {
-    padding: 12px 28px;
-    border-radius: 8px;
-    background: linear-gradient(45deg, #E38EE9, #8C80BF);
-    color: white;
-    font-family: 'Cairo', sans-serif;
-    font-weight: 600;
     border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1rem;
-    box-shadow: 0 4px 8px rgba(140, 128, 191, 0.2);
+    box-shadow: var(--shadow);
 }
 
-.submit-button:hover {
-    background: linear-gradient(45deg, #d47ada, #7a6fb3);
-    box-shadow: 0 6px 12px rgba(140, 128, 191, 0.3);
+.allowance-header {
+    border-left: 5px solid var(--allowance-color);
 }
 
-.submit-button:disabled {
-    background: #e0e0e0;
-    color: #9e9e9e;
-    cursor: not-allowed;
-    box-shadow: none;
+.deduction-header {
+    border-left: 5px solid var(--deduction-color);
 }
 
-.checkbox-section {
-    flex-direction:row;
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 25px;
-    margin-top: 15px;
-}
-select option {
-    text-align: center;
+.salary-mod-card {
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: none;
+    overflow: hidden;
 }
 
-.checkbox-item {
-    display: flex;
-    align-items: center;
-    padding: 10px;
-    border-radius: 8px;
-    background: #f9f9f9;
-    transition: all 0.2s ease;
+.salary-mod-card-header {
+    background-color: #f8f9fa;
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary-color);
 }
 
-.checkbox-item:hover {
-    background: #f0f0f0;
-    transform: translateY(-2px);
-}
-.form-container-classes{
-
-}
-
-.checkbox-label input[type="checkbox"] {
-    margin-left: 8px;
-    accent-color: #8C80BF;
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-}
-.checkbox-label{
-    width: 100%;
-}
-
-.select-all-button {
-    margin-right: 10px;
-    padding: 2px 8px;
-    font-size: 0.85rem;
-    background-color: #eee;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.select-all-button:hover {
-    background-color: #ddd;
-}
-
-.error-alert {
-    margin-top: 20px;
-    padding: 15px;
-    border-radius: 12px;
-    background-color: #ffebee;
-    color: #c62828;
-    font-family: 'Cairo', sans-serif;
-    font-weight: 600;
-}
-
-.form-description-field .MuiInputBase-root {
-    min-height: 120px;
-    align-items: flex-start;
-}
-
-.form-description-field .MuiInputBase-input {
-    padding-top: 14px;
-}
-
-.readonly-field {
-    background-color: #f9f9f9;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-family: 'Cairo', sans-serif;
-}
-
-.readonly-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-family: 'Cairo', sans-serif;
-    background-color: #fdfdfd;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-}
-.readonly-list span {
-    background-color: #eee;
-    padding: 6px 10px;
-    border-radius: 6px;
-}
-
-
-.relation-errors {
-    background-color: #fff3cd;
-    border-left: 4px solid #ffc107;
-    padding: 10px 15px;
+.form-section-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    padding-bottom: 12px;
     margin-bottom: 20px;
-    border-radius: 4px;
+    border-bottom: 2px solid #f0f0f0;
+    position: relative;
 }
 
-.error-message {
-    color: #856404;
-    margin: 5px 0;
+.form-section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: 0;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(45deg, var(--allowance-color), var(--deduction-color));
 }
 
-.saving-indicator {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border: 2px solid rgba(52, 152, 219, 0.3);
-    border-top-color: #3498db;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-left: 5px;
-}
-
-.saving-text {
-    display: flex;
+.salary-md-button {
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
 }
 
-.saving-text::after {
-    content: "";
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top-color: white;
-    border-radius: 100%;
-    animation: spin 1s linear infinite;
+.salary-md-button-primary {
+    background: linear-gradient(45deg, var(--allowance-color), var(--deduction-color));
+    color: white;
 }
 
-@keyframes spin {
-    to { transform: rotate(360deg); }
+.salary-md-button-primary:hover {
+    background: linear-gradient(45deg, #7a6fb3, #d47ada);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(140, 128, 191, 0.3);
+}
+
+.salary-md-button-outline {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.salary-md-button-outline:hover {
+    background-color: rgba(106, 90, 205, 0.05);
+}
+
+.relation-section {
+    margin-bottom: 30px;
+    background-color: #fafbff;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #f0f0f0;
+}
+
+.relation-checkbox {
+    padding: 12px 15px;
+    border-radius: 8px;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.relation-checkbox:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 8px rgba(106, 90, 205, 0.1);
+    transform: translateY(-2px);
+}
+
+.relation-checkbox .form-check-input {
+    margin-left: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .salary-md-button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
 }

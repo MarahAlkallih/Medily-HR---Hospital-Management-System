@@ -27,11 +27,12 @@ export default function QualificationsPage() {
     const [deleteTargetId, setDeleteTargetId] = useState(null);
     const [operationType, setOperationType] = useState(null);
 
-    const qualificationTypes = aq.map((item) =>({
-        id:item.id,
-        label: item.type,
-        type:item.type
-    }))
+    // أنواع المؤهلات المعروضة باللغة العربية
+    const qualificationTypes = [
+        { value: 'certificate', label: 'شهادة' },
+        { value: 'specialization', label: 'تخصص' },
+        { value: 'subspecialty', label: 'تخصص فرعي' },
+    ];
 
     useEffect(() => {
         dispatch(getAQ());
@@ -49,23 +50,20 @@ export default function QualificationsPage() {
         }
     }, [error, success, loading, operationType, dispatch]);
 
-
     const handleSubmit = async () => {
-        if (!name.trim()) return toast.warning('الرجاء إدخال اسم المؤهل');
+        if (!name.trim() || !type.trim()) return toast.warning('الرجاء إدخال معلومات المؤهل الاكاديمي');
 
         const data = { name, type };
         setOperationType(editing ? 'edit' : 'add');
 
         if (editing) {
             await dispatch(editAQ({ id: editing.id, data })).unwrap();
-
         } else {
-            console.log(data)
             await dispatch(addAQ(data)).unwrap();
         }
 
         setName('');
-        setType('');
+        setType('certificate');
         dispatch(getAQ());
     };
 
@@ -99,7 +97,7 @@ export default function QualificationsPage() {
             <h1 className="page-title">إدارة المؤهلات الوظيفية</h1>
 
             <div className="card">
-                <div className="form-section form-section-top">
+                <div className="form-section">
                     <input
                         type="text"
                         value={name}
@@ -112,6 +110,7 @@ export default function QualificationsPage() {
                         onChange={(e) => setType(e.target.value)}
                         className="input"
                     >
+                        <option value="">اختر نوع المؤهل</option>
                         {qualificationTypes.map(opt => (
                             <option key={opt.value} value={opt.value}>
                                 {opt.label}
@@ -122,23 +121,21 @@ export default function QualificationsPage() {
                         {editing ? 'تعديل' : 'إضافة'}
                     </button>
                 </div>
-
             </div>
-
 
             <div className="table-container">
                 <div className="search-wrapper">
                     <input
                         type="text"
-                        placeholder=" ابحث عن المؤهل العلمي..."
+                        placeholder="ابحث عن المؤهل العلمي..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         className="input search-input"
                     />
-
                 </div>
+
                 {loading ? (
-                    <div className="loading">جاري التحميل...</div>
+                    <div className="loading-text">جاري التحميل...</div>
                 ) : (
                     <table className="table">
                         <thead>
@@ -154,7 +151,7 @@ export default function QualificationsPage() {
                                 <td>{item.name}</td>
                                 <td>{qualificationTypes.find(q => q.value === item.type)?.label || item.type}</td>
                                 <td>
-                                    <div className="action-buttons">
+                                    <div className="pre-action-buttons">
                                         <button
                                             onClick={() => toast.info(`عرض: ${item.name}`)}
                                             className="icon-button icon-purple"
@@ -194,7 +191,7 @@ export default function QualificationsPage() {
                 onClose={() => {
                     setEditing(null);
                     setName('');
-                    setType('');
+                    setType('certificate');
                 }}
                 onSubmit={handleSubmit}
                 name={name}
@@ -202,7 +199,6 @@ export default function QualificationsPage() {
                 type={type}
                 setType={setType}
             />
-
         </div>
     );
 }

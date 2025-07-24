@@ -23,6 +23,14 @@ import QualificationsPage from "./scenes/procedures/qualifications/Qualification
 import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
 import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
 import SalaryModForm from "./scenes/salaryMod/SalaryModForm.jsx";
+import SalaryModView from "./scenes/salaryMod/SalaryModView.jsx";
+import AddSalaryMod from "./scenes/salaryMod/AddSalaryMod.jsx";
+import EditSalaryMod from "./scenes/salaryMod/EditSalaryMod.jsx";
+import SalaryList from "./scenes/salary/SalaryList.jsx";
+import SalaryDetails from "./scenes/salary/SalaryDetails.jsx"
+import SalaryCalculation from "./scenes/salary/SalaryCalculation.jsx";
+import AddPenalties from './scenes/penalties/AddPenalties.jsx';
+import PenaltiesList from './scenes/penalties/PenaltiesList.jsx';
 import SalaryModView from "./scenes/salaryMod/salary-mod-view/SalaryModView.jsx";
 import AddSalaryMod from "./scenes/salaryMod/add-salary-mod/AddSalaryMod.jsx";
 import EditSalaryMod from "./scenes/salaryMod/edit-salary-mod/EditSalaryMod.jsx";
@@ -103,7 +111,14 @@ function App() {
                     <Route path="edit/:id" element={<EditSalaryMod modType="allowance" />} />
                     <Route path="view/:id" element={<SalaryModView modType="allowance" />} />
                 </Route>
+                //---penalties
 
+                             <Route path="penalties">
+                    <Route index element={<Navigate to="list" />} />
+                    <Route path="list" element={<PenaltiesList />} />
+                    <Route path="add" element={<AddPenalties />} />
+
+                </Route>
 
 
                 {/* loans */}

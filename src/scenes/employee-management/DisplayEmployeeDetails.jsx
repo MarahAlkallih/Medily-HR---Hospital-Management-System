@@ -74,7 +74,7 @@
             className={activeTab === 'deductions' ? 'active' : ''}
             onClick={() => setActiveTab('deductions')}
           >
-            الحسميات الخاصة
+           الحسميات والمستحقات
           </button>
           <button
             className={activeTab === 'benefits' ? 'active' : ''}

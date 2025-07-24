@@ -1,4 +1,4 @@
-// components/EditModal.jsx
+
 import React, { useState } from "react";
 import "./EditModal.css";
 

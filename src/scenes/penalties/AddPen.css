@@ -1,0 +1,63 @@
+.container {
+  direction: rtl;
+  height: 50vh;
+  width: 50vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  
+  align-items: center;
+
+  font-family: 'Cairo', sans-serif;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-60%, -50%);
+}
+
+
+.container h2 {
+    color: rgb(42, 41, 41);
+    margin-bottom: 30px;
+}
+
+.container form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.container form label {
+    font-size: 18px;
+    color: rgb(42, 41, 41);
+}
+
+.container form input {
+    font-family: 'Cairo', sans-serif;
+    padding: 10px;
+    border-radius: 5px;
+    width: 250px;
+    height: 36px;
+    border-radius: 5px;
+}
+
+.container button {
+    margin: 20px;
+    height: 40px;
+    width: 160px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    color: white;
+    background-color: var(--purple, #6a0dad);
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.container button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+

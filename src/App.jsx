@@ -29,8 +29,8 @@ import EditSalaryMod from "./scenes/salaryMod/EditSalaryMod.jsx";
 import SalaryList from "./scenes/salary/SalaryList.jsx";
 import SalaryDetails from "./scenes/salary/SalaryDetails.jsx"
 import SalaryCalculation from "./scenes/salary/SalaryCalculation.jsx";
-
-
+import AddPenalties from './scenes/penalties/AddPenalties.jsx';
+import PenaltiesList from './scenes/penalties/PenaltiesList.jsx';
 function App() {
     const [splash, setSplash] = useState(true);
     const [showConnectionMessage, setShowConnectionMessage] = useState(false);
@@ -97,7 +97,14 @@ function App() {
                     <Route path="edit/:id" element={<EditSalaryMod modType="allowance" />} />
                     <Route path="view/:id" element={<SalaryModView modType="allowance" />} />
                 </Route>
-
+                //---penalties
+                  
+                             <Route path="penalties">
+                    <Route index element={<Navigate to="list" />} />
+                    <Route path="list" element={<PenaltiesList />} />
+                    <Route path="add" element={<AddPenalties />} />
+            
+                </Route>
 
 
 

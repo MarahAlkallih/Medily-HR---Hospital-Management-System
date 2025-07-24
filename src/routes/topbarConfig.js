@@ -211,6 +211,25 @@ const topbarConfig = {
             { label: "إضافة مشرف", path: "/admins/add" },
         ],
     },
+      // ================== penalties ==================
+        "/penalties/list": {
+        sectionTitle: "عرض العقوبات",
+        paths: ["العقوبات","عرض العقوبات"],
+        tabs: [
+            { label: "عرض العقوبات", path: "/penalties/list" },
+            { label: "إضافة عقوبة", path: "/penalties/add" },
+        ],
+    },
+
+    "/penalties/add": {
+        sectionTitle: "إضافة عقوبة",
+        paths: ["العقوبات","إضافة عقوبة"],
+        tabs: [
+            { label: "عرض العقوبات", path: "/penalties/list" },
+            { label: "إضافة عقوبة", path: "/penalties/add" },
+        ],
+    },
+
 };
 
 

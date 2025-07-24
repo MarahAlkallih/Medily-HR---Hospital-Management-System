@@ -1,7 +1,7 @@
 import React, { useState,useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import EditIcon from "@mui/icons-material/Edit";
-import EditModal from "../../../components/Modal/EditModal";
+import EditModal from "../../../components/Modal/editModal/EditModal.jsx";
 import "./PersonalDetails.css";
 import {editEmp,fetchByID,resetSuccess} from "../../../features/employees/EmpSlice";
 import { toast, ToastContainer } from 'react-toastify';

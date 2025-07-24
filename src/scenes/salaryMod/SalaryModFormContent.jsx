@@ -1,6 +1,6 @@
 // SalaryModFormContent.jsx
 import React from 'react';
-import './SalaryModForm.css';
+import './add-salary-mod/SalaryModForm.css';
 
 export default function SalaryModFormContent({
                                                  isEdit,

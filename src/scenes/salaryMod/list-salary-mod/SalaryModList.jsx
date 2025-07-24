@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {deleteSalaryMod, getAllSalaryMod, resetStatus} from '../../features/salary-modifications/CRUD/SalaryModSlice';
+import {deleteSalaryMod, getAllSalaryMod, resetStatus} from '../../../features/salary-modifications/CRUD/SalaryModSlice.js';
 import {
     DataGrid,
     GridToolbarContainer,
@@ -14,8 +14,8 @@ import EditIcon from '@mui/icons-material/Edit';
 import './SalaryModList.css';
 import ReplayIcon from '@mui/icons-material/Replay';
 import DeleteIcon from "@mui/icons-material/Delete";
-import {getSalaries} from "../../features/salary/salarySlice.js";
-import ConfirmModal from "../../components/global/ConfirmModal.jsx";
+import {getSalaries} from "../../../features/salary/salarySlice.js";
+import ConfirmModal from "../../../components/global/ConfirmModal.jsx";
 
 
 function CustomToolbar() {

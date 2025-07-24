@@ -29,7 +29,7 @@ import {
     getAllAdmins,
     removeAdmin,
      updateAdminRole,
-} from "../../features/admins/adminSlice";
+} from "../../features/admins/AdminSlice";
 import { getRoles } from "../../features/admins/roles/RoleSlice";
 import { toast } from "react-toastify";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
@@ -183,14 +183,6 @@ const ViewAdmins = () => {
                     قائمة المشرفين
                 </Typography>
 
-                {loading ? (
-                    <Skeleton
-                        variant="rectangular"
-                        height={400}
-                        animation="wave"
-                        sx={{ borderRadius: 2 }}
-                    />
-                ) : (
                     <Box
                         sx={{
                             height: 500,
@@ -201,6 +193,7 @@ const ViewAdmins = () => {
                         }}
                     >
                         <DataGrid
+                            loading={loading}
                             rows={validAdmins}
                             columns={columns}
                             pageSize={8}
@@ -223,7 +216,7 @@ const ViewAdmins = () => {
                             }}
                         />
                     </Box>
-                )}
+
 
                 <Menu
                     anchorEl={anchorEl}

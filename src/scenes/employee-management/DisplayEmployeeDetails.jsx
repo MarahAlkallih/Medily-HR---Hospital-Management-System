@@ -3,7 +3,7 @@
   import { useSelector, useDispatch } from "react-redux";
   import { fetchByID, editEmp } from "../../features/employees/EmpSlice";
   import './EmployeeDetails.css';
-  import EditModal from "../../components/Modal/EditModal";
+  import EditModal from "../../components/Modal/editModal/EditModal.jsx";
   import PersonalDetails from "./EmployeeInfo/PersonalDetails";
   import SalaryModsDetails from "./EmployeeInfo/SalaryModsDetails";
 

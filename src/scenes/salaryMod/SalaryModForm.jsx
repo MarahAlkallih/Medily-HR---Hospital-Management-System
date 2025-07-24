@@ -16,7 +16,7 @@ import {
     saveJobTitlesForMod
 } from '../../features/salary-modifications/relation/SalaryModRelationSlice';
 import {useNavigate, useParams} from 'react-router-dom';
-import './SalaryModForm.css';
+import './add-salary-mod/SalaryModForm.css';
 import {getClasses} from "../../features/classes/ClassSlice.js";
 import {getJobs} from "../../features/job title/jobTitlesSlice.js";
 import {getAQ} from "../../features/academic qualifications/aqSlice.js";

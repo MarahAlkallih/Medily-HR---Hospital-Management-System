@@ -1,0 +1,679 @@
+/* EmployeeSalaryCalculation.css */
+.employee-salary-calc-container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+    border: 1px solid #eaeaea;
+    background: linear-gradient(to bottom, #f8f9ff, #ffffff);
+}
+
+.employee-salary-calc-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0ff;
+}
+
+.employee-salary-calc-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #2c3e50;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.employee-salary-calc-subtitle {
+    font-size: 18px;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.employee-salary-calc-content {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 30px;
+    align-items: start;
+}
+
+.employee-selection-section {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e0e0ff;
+    box-shadow: 0 6px 15px rgba(140, 128, 191, 0.1);
+    overflow: hidden;
+}
+
+.search-section {
+    padding: 20px;
+    background: linear-gradient(to right, #f8f9ff, #f0f0ff);
+    border-bottom: 1px solid #e0e0ff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+.search-input-container {
+    position: relative;
+    flex-grow: 1;
+    min-width: 250px;
+}
+
+.employee-search-input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border: 2px solid #d0d0ff;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: 'Cairo', sans-serif;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.employee-search-input:focus {
+    outline: none;
+    border-color: #8C80BF;
+    box-shadow: 0 0 0 3px rgba(140, 128, 191, 0.2);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8C80BF;
+    font-size: 18px;
+}
+
+.selection-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.select-all-btn, .clear-selection-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.select-all-btn {
+    background: linear-gradient(to right, #8C80BF, #6a5f9e);
+    color: white;
+}
+
+.select-all-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(140, 128, 191, 0.3);
+}
+
+.clear-selection-btn {
+    background: linear-gradient(to right, #e74c3c, #c0392b);
+    color: white;
+}
+
+.clear-selection-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.employees-list-container {
+    max-height: 500px;
+    overflow-y: auto;
+    background-color: #f9f9ff;
+    display: flex;
+    flex-direction: column;
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #666;
+    font-size: 16px;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #8C80BF;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.employees-list {
+    padding: 0;
+    flex-grow: 1;
+}
+
+.employee-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+
+.employee-item:hover {
+    background-color: #f8f9ff;
+    transform: scaleX(0.99);
+}
+
+.employee-item.selected {
+    background: linear-gradient(to right, #f0f0ff, #e8e8ff);
+    border-right: 4px solid #8C80BF;
+}
+
+.employee-checkbox {
+    margin-left: 15px;
+}
+
+.employee-checkbox-input {
+    width: 18px;
+    height: 18px;
+    accent-color: #8C80BF;
+    cursor: pointer;
+}
+
+.employee-info {
+    flex: 1;
+}
+
+.employee-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.employee-details {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #666;
+    flex-wrap: wrap;
+}
+
+.employee-number, .employee-job {
+    background-color: #f8f9ff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #e0e0ff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.no-employees {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.no-employees i {
+    font-size: 36px;
+    color: #8C80BF;
+}
+
+.selected-summary {
+    padding: 20px;
+    background-color: #f8f9ff;
+    border-top: 1px solid #e0e0ff;
+}
+
+.selected-count {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.selected-names {
+    font-size: 14px;
+    color: #555;
+}
+
+.names-list {
+    margin-top: 8px;
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e0e0ff;
+    max-height: 100px;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+.calculation-section {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e0e0ff;
+    box-shadow: 0 6px 15px rgba(140, 128, 191, 0.1);
+    padding: 25px;
+    position: sticky;
+    top: 20px;
+}
+
+.calculation-actions {
+    margin-bottom: 25px;
+}
+
+.calculate-btn {
+    width: 100%;
+    background: linear-gradient(to right, #8C80BF, #6a5f9e);
+    color: white;
+    padding: 16px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(140, 128, 191, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60px;
+    gap: 10px;
+}
+
+.calculate-btn:disabled {
+    background: linear-gradient(to right, #b0a5d5, #9a90c1);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.calculate-btn:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(140, 128, 191, 0.6);
+}
+
+.loading-spinner-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ffffff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.results-summary {
+    background: linear-gradient(to bottom, #f8f9ff, #f0f0ff);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #e0e0ff;
+}
+
+.results-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.results-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e0e0ff;
+    transition: all 0.3s ease;
+}
+
+.result-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(140, 128, 191, 0.1);
+}
+
+.result-label {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.result-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.error-message {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #fff0f0;
+    border: 1px solid #ffcccc;
+    border-radius: 8px;
+    color: #c0392b;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.dismiss-error-btn {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    background: none;
+    border: none;
+    color: #c0392b;
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.dismiss-error-btn:hover {
+    opacity: 1;
+}
+
+/* Pagination styles */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background-color: #f8f9ff;
+    border-top: 1px solid #e0e0ff;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    padding: 8px 15px;
+    background-color: #f0f0ff;
+    border: 1px solid #d0d0ff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: #e0e0ff;
+    transform: translateY(-1px);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-numbers {
+    display: flex;
+    gap: 5px;
+}
+
+.page-number {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d0d0ff;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: white;
+    transition: all 0.2s ease;
+}
+
+.page-number:hover {
+    background-color: #f0f0ff;
+}
+
+.page-number.active {
+    background: linear-gradient(to right, #8C80BF, #6a5f9e);
+    color: white;
+    border-color: #6a5f9e;
+}
+
+.page-size-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+.page-size-selector select {
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px solid #d0d0ff;
+    background-color: white;
+    font-family: 'Cairo', sans-serif;
+}
+
+.employee-item.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.employee-checkbox-input:disabled {
+    cursor: not-allowed;
+}
+
+
+.error-message {
+    position: relative;
+    padding-right: 40px;
+}
+
+.dismiss-error-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: none;
+    border: none;
+    color: #c0392b;
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.dismiss-error-btn:hover {
+    opacity: 1;
+}
+
+
+.loading-spinner-btn .spinner {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid #ffffff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+.no-results {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 16px;
+    background-color: #f9f9ff;
+    border-radius: 8px;
+    border: 1px solid #e0e0ff;
+    margin-top: 20px;
+}
+
+.no-results i {
+    font-size: 36px;
+    color: #8C80BF;
+    margin-bottom: 10px;
+}
+
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .employee-salary-calc-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .calculation-section {
+        position: static;
+    }
+}
+
+@media (max-width: 992px) {
+    .employee-salary-calc-container {
+        padding: 25px;
+    }
+
+    .employee-salary-calc-title {
+        font-size: 28px;
+    }
+
+    .search-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-input-container {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .employee-salary-calc-container {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .employee-salary-calc-title {
+        font-size: 24px;
+    }
+
+    .employee-salary-calc-subtitle {
+        font-size: 16px;
+    }
+
+    .employee-details {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .calculation-section {
+        padding: 20px;
+    }
+
+    .calculate-btn {
+        font-size: 16px;
+        padding: 14px 20px;
+    }
+
+    .selection-controls {
+        width: 100%;
+    }
+
+    .select-all-btn, .clear-selection-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pagination-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .employee-salary-calc-container {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .employee-salary-calc-title {
+        font-size: 20px;
+    }
+
+    .employee-search-input {
+        font-size: 14px;
+        padding: 10px 40px 10px 12px;
+    }
+
+    .employee-name {
+        font-size: 14px;
+    }
+
+    .employee-details {
+        font-size: 12px;
+    }
+
+    .calculate-btn {
+        font-size: 15px;
+    }
+
+    .page-size-selector {
+        margin-left: 0;
+    }
+}

@@ -33,9 +33,14 @@ export const getSideBarData = () => {
       link: "/allowances/list",
     },
     {
-      title: "ادارة الرواتب",
+      title: "قسم المحاسبة",
       icon: <img src={decisionsIcon} height={30} width={30} alt="الرواتب" />,
       link: "/salaries",
+    },
+    {
+      title: "القسم قروض",
+      icon: <img src={decisionsIcon} height={30} width={30} alt="القروض" />,
+      link: "/loans",
     },
     {
       title: "الإجراءات",

@@ -6,11 +6,11 @@ import {
     GridToolbarFilterButton,
     GridToolbarExport
 } from '@mui/x-data-grid';
-import { getSalaries } from '../../features/salary/salarySlice';
+import { getSalaries } from '../../../features/salary/salarySlice.js';
 import './SalaryList.css';
 import { useNavigate } from "react-router-dom";
-import { getClasses } from "../../features/classes/ClassSlice.js";
-import { getJobs } from "../../features/job title/jobTitlesSlice.js";
+import { getClasses } from "../../../features/classes/ClassSlice.js";
+import { getJobs } from "../../../features/job title/jobTitlesSlice.js";
 
 const CustomToolbar = () => (
     <GridToolbarContainer className="custom-toolbar">

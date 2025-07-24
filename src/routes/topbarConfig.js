@@ -44,6 +44,7 @@ const topbarConfig = {
         tabs: [
             { label: "عرض الرواتب", path: "/salaries/list" },
             { label: "إحتساب راتب", path: "/salaries/add" },
+            { label: "إحتساب راتب حسب الموظفين", path: "/salaries/add/employee" },
         ],
     },
     "/salaries/add": {
@@ -51,7 +52,18 @@ const topbarConfig = {
         paths: ["الرواتب", "إحتساب راتب"],
         tabs: [
             { label: "عرض الرواتب", path: "/salaries/list" },
-            { label: "إضافة راتب", path: "/salaries/add" },
+            { label: "إحتساب راتب", path: "/salaries/add" },
+            { label: "إحتساب راتب حسب الموظفين", path: "/salaries/add/employee" },
+        ],
+    },
+
+    "/salaries/add/employee": {
+        sectionTitle: "إحتساب راتب حسب موظفين",
+        paths: ["الرواتب", "إحتساب راتب حسب موظفين"],
+        tabs: [
+            { label: "عرض الرواتب", path: "/salaries/list" },
+            { label: "إحتساب راتب", path: "/salaries/add" },
+            { label: "إحتساب راتب حسب الموظفين", path: "/salaries/add/employee" },
         ],
     },
 
@@ -139,6 +151,45 @@ const topbarConfig = {
             { label: "إضافة مستحق", path: "/allowances/add" },
         ],
     },
+    // ================== procedure ==================
+    "/loans": {
+        sectionTitle: " عرض القروض والسلف",
+        paths: ["القروض", "عرض القروض"],
+        tabs: [
+            { label: "إضافة قرض شخصي", path: "/loans/create-personal" },
+            { label: "عرض القروض", path: "/loans" },
+            { label: "اضافة سلفه", path: "/loans/create-advanced" },
+
+        ],
+    },
+    "/loans/create-personal": {
+        sectionTitle: "إضافة قرض شخصي",
+        paths: ["القروض", "إضافة قرض شخصي"],
+        tabs: [
+            { label: "إضافة قرض شخصي", path: "/loans/create-personal" },
+            { label: "عرض القروض", path: "/loans" },
+            { label: "اضافة سلفه", path: "/loans/create-advanced" },
+        ],
+    },
+    "/loans/create-advanced": {
+        sectionTitle: "اضافة سلفه",
+        paths: ["القروض", "اضافة سلفه"],
+        tabs: [
+            { label: "إضافة قرض شخصي", path: "/loans/create-personal" },
+            { label: "عرض القروض", path: "/loans" },
+            { label: "اضافة سلفه", path: "/loans/create-advanced" },
+        ],
+    },
+    "/loans/view/:id": {
+        sectionTitle: "عرض القرض الخاص",
+        paths: ["القروض", "عرض القروض", "عرض القرض الخاص"],
+        tabs: [
+            { label: "إضافة قرض شخصي", path: "/loans/create-personal" },
+            { label: "عرض القروض", path: "/loans" },
+            { label: "اضافة سلفه", path: "/loans/create-advanced" },
+        ],
+    },
+
 
     // ================== procedure ==================
     "/procedures/roles": {

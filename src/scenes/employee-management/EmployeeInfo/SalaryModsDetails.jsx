@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
-import {getAllMods} from "../../../features/employees/SalaryMods/SalaryModsSlice.js";
+import {getAllMods} from "../../../features/SalaryMods/SalaryModsSlice.js";
 import DeleteIcon from "@mui/icons-material/Delete";
 import "./SalaryModsDetails.css";
 const SalaryModsDetails=()=>{

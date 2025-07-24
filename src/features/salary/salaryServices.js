@@ -28,8 +28,22 @@ export const calculateByJobTitles = async (jobTitleIds) => {
 };
 
 export const calculateByEmployees = async (employeeIds) => {
-    const response = await api.post(`/salaries/employees`, { ids: employeeIds });
-    return response.data;
+    try {
+        const response = await api.post(`/salaries/employees`, { ids: employeeIds });
+
+
+
+        return response.data;
+    } catch (error) {
+
+        console.error('Error in calculateByEmployees:', error);
+        if (error.response) {
+            console.error('Response data:', error.response.data);
+            console.error('Response status:', error.response.status);
+            console.error('Response headers:', error.response.headers);
+        }
+        throw error;
+    }
 };
 
 export const calculateByAcademicQualifications = async (aqIds) => {

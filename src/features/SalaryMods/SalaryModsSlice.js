@@ -1,5 +1,5 @@
 import { createAsyncThunk,createSlice } from "@reduxjs/toolkit";
-import { getAll } from "./SalaryModsService";
+import { getAll } from "./SalaryModsService.js";
 export const getAllMods=createAsyncThunk('employees/getAllMods',async (id,thunkAPI)=>{
     try{
         return await getAll(id);

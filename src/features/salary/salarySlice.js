@@ -78,8 +78,16 @@ export const calculateSalariesByEmployees = createAsyncThunk(
     'salary/calculateByEmployees',
     async (employeeIds, { rejectWithValue }) => {
         try {
+
+
             return await calculateByEmployees(employeeIds);
+
+
         } catch (error) {
+
+            if (error.message === 'Network Error') {
+                return rejectWithValue('فشل الاتصال بالخادم. يرجى التحقق من اتصالك بالإنترنت.');
+            }
             return rejectWithValue(error.response?.data?.message ||
                 error.response?.data?.error ||
                 error.message ||  'فشل في احتساب الرواتب حسب الموظفين');

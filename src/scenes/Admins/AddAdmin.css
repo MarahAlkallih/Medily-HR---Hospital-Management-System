@@ -6,7 +6,7 @@
     min-height: calc(80vh - var(--topbar-height));
     animation: fadeIn 0.4s ease;
     font-family: "Cairo", sans-serif;
-    ;
+;
 }
 
 .add-admin-form-container {
@@ -29,13 +29,13 @@
 }
 
 
-.form-grid {
+.add-admin-form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px 32px;
 }
 
-.form-grid label {
+.add-admin-form-grid label {
     font-size: 15px;
     font-weight: 600;
     margin-bottom: 6px;
@@ -43,8 +43,8 @@
     display: block;
 }
 
-.form-grid input,
-.form-grid select {
+.add-admin-form-grid input,
+.add-admin-form-grid select {
     padding: 12px 14px;
     border-radius: 10px;
     font-size: 15px;
@@ -54,14 +54,14 @@
     width: 100%;
 }
 
-.form-grid input:focus,
-.form-grid select:focus {
+.add-admin-form-grid input:focus,
+.add-admin-form-grid select:focus {
     border-color: #8C80BF;
     box-shadow: 0 0 0 3px rgba(140, 128, 191, 0.2);
     outline: none;
 }
 
-.add-button {
+.add-admin-add-button {
     cursor: pointer;
     align-items: center;
     background: var(--button-color);
@@ -78,16 +78,16 @@
     font-family: "Cairo", sans-serif;
 }
 
-.add-button:hover {
+.add-admin-add-button:hover {
     filter: brightness(0.95);
 }
 
-.add-button:disabled {
+.add-admin-add-button:disabled {
     background-color: #d1d5db;
     cursor: not-allowed;
 }
 
-.button-wrapper {
+.add-admin-button-wrapper {
     text-align: center;
     align-items: center;
     width: 100% !important;
@@ -124,29 +124,30 @@
         font-size: 24px;
     }
 
-    .form-grid {
+    .add-admin-form-grid {
         grid-template-columns: 1fr;
     }
 
-    .add-button {
+    .add-admin-add-button {
         cursor: pointer;
         width: 100%;
         text-align: center;
     }
 }
 
-.password-input-container {
+.add-admin-password-input-container {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-.password-input-container input {
+.add-admin-password-input-container input {
     flex: 1;
-    padding-right: 70px; /* مساحة للزر */
+    padding-right: 70px;
+
 }
 
-.toggle-password {
+.add-admin-toggle-password {
     justify-content: space-between;
     position: absolute;
     left: 10px;
@@ -155,4 +156,10 @@
     color: rgba(209, 122, 239, 0.99);
     cursor: pointer;
     font-size: 0.9rem;
+}
+
+.add-admin-password-wrapper {
+}
+
+.add-admin-error-text {
 }

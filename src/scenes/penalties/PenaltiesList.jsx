@@ -1,4 +1,4 @@
-import "./PenaltiesList.css";
+// import "./PenaltiesList.css";
 import { fetchAllPen, resetStatus, updatePen, deletePen } from "../../features/penalties/PenaltiesSlice";
 import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
@@ -52,13 +52,14 @@ const PenaltiesList = () => {
         dispatch(resetStatus());
     }
 };
+
 const handleEditSubmit = async () => {
     try {
         const result = await dispatch(updatePen({
             id: editId,
             data: {
                 type: editType,
-                value: Number(editValue),  
+                value: Number(editValue),
             }
         }));
         if (updatePen.fulfilled.match(result)) {

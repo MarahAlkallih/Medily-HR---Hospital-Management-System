@@ -22,7 +22,13 @@ export default function SalaryCalculation() {
     const { jobTitles } = useSelector(state => state.jobTitles);
     const { aq: qualifications } = useSelector(state => state.qualifications);
     const { data: employees } = useSelector(state => state.employees);
-    const { list = [], status, error } = useSelector(state => state.salary);
+    const {
+        list = [],
+            status,
+            error,
+            salaryCount,
+            totalSalaries
+    } = useSelector(state => state.salary);
 
     const [selectedClasses, setSelectedClasses] = useState([]);
     const [selectedJobTitles, setSelectedJobTitles] = useState([]);
@@ -34,7 +40,7 @@ export default function SalaryCalculation() {
         dispatch(getClasses());
         dispatch(getJobs());
         dispatch(getAQ());
-        dispatch(fetchEmp({ page: 1, limit: 1000 })); // جلب جميع الموظفين
+        dispatch(fetchEmp({ page: 1, limit: 1000 }));
     }, [dispatch]);
 
     const handleSelectionChange = (setter) => (e) => {
@@ -113,9 +119,9 @@ export default function SalaryCalculation() {
         }
     };
 
-    const totalSalaries = useMemo(() => {
-        return Array.isArray(list) ? list.reduce((sum, i) => sum + (i.final_value || 0), 0) : 0;
-    }, [list]);
+    // const totalSalaries = useMemo(() => {
+    //     return Array.isArray(list) ? list.reduce((sum, i) => sum + (i.final_value || 0), 0) : 0;
+    // }, [list]);
 
     const formatNumber = (num) => {
         if (typeof num !== 'number' || isNaN(num)) {
@@ -134,27 +140,27 @@ export default function SalaryCalculation() {
             </div>
 
             <div className="salary-calc-type-selector">
-                <div className="type-selector-row">
+                <div className="salary-calc-type-selector-row">
                     <button
-                        className={`type-btn ${calculationType === 'classes' ? 'active' : ''}`}
+                        className={`salary-calc-type-btn ${calculationType === 'classes' ? 'active' : ''}`}
                         onClick={() => setCalculationType('classes')}
                     >
                         احتساب حسب الفئات
                     </button>
                     <button
-                        className={`type-btn ${calculationType === 'jobs' ? 'active' : ''}`}
+                        className={`salary-calc-type-btn ${calculationType === 'jobs' ? 'active' : ''}`}
                         onClick={() => setCalculationType('jobs')}
                     >
                         احتساب حسب الوظائف
                     </button>
                     <button
-                        className={`type-btn ${calculationType === 'aqs' ? 'active' : ''}`}
+                        className={`salary-calc-type-btn ${calculationType === 'aqs' ? 'active' : ''}`}
                         onClick={() => setCalculationType('aqs')}
                     >
                         احتساب حسب المؤهلات
                     </button>
                     <button
-                        className={`type-btn ${calculationType === 'employees' ? 'active' : ''}`}
+                        className={`salary-calc-type-btn ${calculationType === 'employees' ? 'active' : ''}`}
                         onClick={() => setCalculationType('employees')}
                     >
                         احتساب حسب الموظفين
@@ -165,9 +171,9 @@ export default function SalaryCalculation() {
             <div className="salary-calc-selectors">
                 {calculationType === 'classes' && (
                     <div className="salary-calc-selector">
-                        <div className="selector-header">
+                        <div className="salary-calc-selector-header">
                             <label className="salary-calc-label">الفئات:</label>
-                            <span className="selection-hint">(اضغط Ctrl/Command لتحديد أكثر من فئة)</span>
+                            <span className="salary-calc-selection-hint">(اضغط Ctrl/Command لتحديد أكثر من فئة)</span>
                         </div>
                         <select
                             multiple
@@ -179,11 +185,11 @@ export default function SalaryCalculation() {
                                 <option key={cls.id} value={cls.id}>الفئة {cls.name || cls.id}</option>
                             ))}
                         </select>
-                        <div className="selected-count">
+                        <div className="salary-calc-selected-count">
                             <span>المحدد: {selectedClasses.length}</span>
                             {selectedClasses.length > 0 && (
                                 <button
-                                    className="clear-selection-btn"
+                                    className="salary-calc-clear-selection-btn"
                                     onClick={() => setSelectedClasses([])}
                                 >
                                     مسح التحديد
@@ -195,9 +201,9 @@ export default function SalaryCalculation() {
 
                 {calculationType === 'jobs' && (
                     <div className="salary-calc-selector">
-                        <div className="selector-header">
+                        <div className="salary-calc-selector-header">
                             <label className="salary-calc-label">الوظائف:</label>
-                            <span className="selection-hint">(اضغط Ctrl/Command لتحديد أكثر من وظيفة)</span>
+                            <span className="salary-calc-selection-hint">(اضغط Ctrl/Command لتحديد أكثر من وظيفة)</span>
                         </div>
                         <select
                             multiple
@@ -213,7 +219,7 @@ export default function SalaryCalculation() {
                             <span>المحدد: {selectedJobTitles.length}</span>
                             {selectedJobTitles.length > 0 && (
                                 <button
-                                    className="clear-selection-btn"
+                                    className="salary-calc-clear-selection-btn"
                                     onClick={() => setSelectedJobTitles([])}
                                 >
                                     مسح التحديد
@@ -225,9 +231,9 @@ export default function SalaryCalculation() {
 
                 {calculationType === 'aqs' && (
                     <div className="salary-calc-selector">
-                        <div className="selector-header">
+                        <div className="salary-calc-selector-header">
                             <label className="salary-calc-label">المؤهلات:</label>
-                            <span className="selection-hint">(اضغط Ctrl/Command لتحديد أكثر من مؤهل)</span>
+                            <span className="salary-calc-selection-hint">(اضغط Ctrl/Command لتحديد أكثر من مؤهل)</span>
                         </div>
                         <select
                             multiple
@@ -239,11 +245,11 @@ export default function SalaryCalculation() {
                                 <option key={q.id} value={q.id}>{q.name || q.id}</option>
                             ))}
                         </select>
-                        <div className="selected-count">
+                        <div className="salary-calc-selected-count">
                             <span>المحدد: {selectedQualifications.length}</span>
                             {selectedQualifications.length > 0 && (
                                 <button
-                                    className="clear-selection-btn"
+                                    className="salary-calc-clear-selection-btn"
                                     onClick={() => setSelectedQualifications([])}
                                 >
                                     مسح التحديد
@@ -255,9 +261,9 @@ export default function SalaryCalculation() {
 
                 {calculationType === 'employees' && (
                     <div className="salary-calc-selector">
-                        <div className="selector-header">
+                        <div className="salary-calc-selector-header">
                             <label className="salary-calc-label">الموظفون:</label>
-                            <span className="selection-hint">(اضغط Ctrl/Command لتحديد أكثر من موظف)</span>
+                            <span className="salary-calc-selection-hint">(اضغط Ctrl/Command لتحديد أكثر من موظف)</span>
                         </div>
                         <select
                             multiple
@@ -271,11 +277,11 @@ export default function SalaryCalculation() {
                                 </option>
                             ))}
                         </select>
-                        <div className="selected-count">
+                        <div className="salary-calc-selected-count">
                             <span>المحدد: {selectedEmployees.length}</span>
                             {selectedEmployees.length > 0 && (
                                 <button
-                                    className="clear-selection-btn"
+                                    className="salary-calc-clear-selection-btn"
                                     onClick={() => setSelectedEmployees([])}
                                 >
                                     مسح التحديد
@@ -293,8 +299,8 @@ export default function SalaryCalculation() {
                     disabled={status === 'loading'}
                 >
                     {status === 'loading' ? (
-                        <div className="loading-spinner-btn">
-                            <div className="spinner"></div>
+                        <div className="salary-calc-loading-spinner-btn">
+                            <div className="salary-calc-spinner"></div>
                             <span>جاري الاحتساب...</span>
                         </div>
                     ) : (
@@ -308,16 +314,17 @@ export default function SalaryCalculation() {
                 <div className="salary-calc-summary-item">
                     <span className="salary-calc-summary-label">عدد الموظفين المحتسبة رواتبهم:</span>
                     <span className="salary-calc-summary-value">
-                        {formatNumber(employeeCount)}
-                    </span>
+            {formatNumber(salaryCount)}
+        </span>
                 </div>
                 <div className="salary-calc-summary-item">
                     <span className="salary-calc-summary-label">إجمالي الرواتب:</span>
                     <span className="salary-calc-summary-value">
-                        {formatNumber(totalSalaries)} SYP
-                    </span>
+            {formatNumber(totalSalaries)} SYP
+        </span>
                 </div>
             </div>
+
 
         </div>
     );

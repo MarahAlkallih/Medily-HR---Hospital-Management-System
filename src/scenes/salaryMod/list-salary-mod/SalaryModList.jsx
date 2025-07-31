@@ -16,6 +16,7 @@ import ReplayIcon from '@mui/icons-material/Replay';
 import DeleteIcon from "@mui/icons-material/Delete";
 import {getSalaries} from "../../../features/salary/salarySlice.js";
 import ConfirmModal from "../../../components/global/ConfirmModal.jsx";
+import {toast} from "react-toastify";
 
 
 function CustomToolbar() {
@@ -28,10 +29,11 @@ function CustomToolbar() {
 }
 
 function validateData(mods) {
+    if (!Array.isArray(mods)) return [];
     return mods.map(mod => ({
         id: mod?.id ?? 0,
         name: mod?.name ?? 'غير معروف',
-        cal_type: mod?.cal_type ==='ratio' ? 'نسبة' : 'ثابت',
+        cal_type: mod?.cal_type === 'ratio' ? 'نسبة' : 'ثابت',
         value: typeof mod?.value === 'number' ? mod.value : 0,
         mod_type: mod?.mod_type ?? 'unknown'
     }));
@@ -49,15 +51,22 @@ export default function SalaryModList({ modType }) {
     useEffect(() => {
         dispatch(getAllSalaryMod(modType));
         return () => dispatch(resetStatus());
-    }, [dispatch]);
+    }, [dispatch, modType]);
+
 
     const validatedMods = validateData(salaryMods);
 
     const handleView = id => navigate(`/${modType}s/view/${id}`);
     const handleEdit = id => navigate(`/${modType}s/edit/${id}`);
-    const handleDelete = id => {
+    const handleDelete = async(id) => {
+        try {
+            await dispatch(deleteSalaryMod(id))
+            toast.success('تم الحذف بنجاح')
+        }
+        catch (error) {
+            toast.error( error?.data?.message||'حدث خطأ اثناء الحذف')
+        }
 
-        dispatch(deleteSalaryMod(id))
     };
     const handleMenuOpen = (event, id) => {
         setAnchorEl(event.currentTarget);

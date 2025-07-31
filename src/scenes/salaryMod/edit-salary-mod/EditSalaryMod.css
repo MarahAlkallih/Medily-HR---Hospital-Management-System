@@ -1,4 +1,5 @@
-:root {
+
+.edit-salary-mod-container {
     --primary-color: #6a5acd;
     --secondary-color: #8a6de9;
     --success-color: #28c76f;
@@ -15,103 +16,396 @@
     --allowance-color: #8C80BF;
     --deduction-color: #E38EE9;
     --edit-color: #4e73df;
-}
 
-.card {
-    border-radius: 0.5rem;
-    box-shadow: var(--shadow);
-    border: none;
-    transition: all 0.3s ease;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
     direction: rtl;
 }
 
-.card:hover {
-    box-shadow: var(--hover-shadow);
-    transform: translateY(-2px);
+.edit-salary-mod-header-card {
+    background: linear-gradient(45deg, rgba(78, 115, 223, 0.1), rgba(78, 115, 223, 0.05));
+    border-left: 5px solid var(--primary-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    overflow: hidden;
 }
 
-.card-header {
+.edit-salary-mod-card {
     background-color: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.edit-salary-mod-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+}
+
+.edit-salary-mod-card:hover {
+    box-shadow: var(--hover-shadow);
+    transform: translateY(-5px);
+}
+
+.edit-salary-mod-card-header {
+    background-color: #f8f9fc;
+    padding: 20px 25px;
     border-bottom: 1px solid var(--border-color);
     font-weight: 700;
     color: var(--primary-color);
-}
-
-.checkbox-label {
-    padding: 12px 15px;
-    background-color: white;
-
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-bottom: 10px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
 }
 
-.checkbox-label:hover {
+.edit-salary-mod-card-title {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+}
+
+.edit-salary-mod-card-body {
+    padding: 25px;
+}
+
+.edit-salary-mod-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.edit-salary-mod-primary {
+    color: var(--primary-color);
+}
+
+.edit-salary-mod-danger {
+    color: var(--danger-color);
+}
+
+.edit-salary-mod-icon {
+    margin-left: 10px;
+    font-size: 1.2em;
+    vertical-align: middle;
+}
+
+/* Form Styles */
+.edit-salary-mod-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+
+.edit-salary-mod-form-group {
+    flex: 1;
+    min-width: 300px;
+    padding: 0 15px;
+    margin-bottom: 20px;
+}
+
+.edit-salary-mod-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--dark-color);
+}
+
+.edit-salary-mod-input,
+.edit-salary-mod-select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.edit-salary-mod-input:focus,
+.edit-salary-mod-select:focus {
     border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(106, 90, 205, 0.25);
+    outline: none;
+}
+
+.edit-salary-mod-input-error {
+    border-color: var(--danger-color);
+}
+
+.edit-salary-mod-input-error:focus {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 3px rgba(234, 84, 85, 0.25);
+}
+
+.edit-salary-mod-error-message {
+    color: var(--danger-color);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Relation Styles */
+.edit-salary-mod-relation-card {
+    margin-bottom: 25px;
+}
+
+.edit-salary-mod-relation-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.edit-salary-mod-relation-item {
+    background-color: #f8f9fc;
+    border-radius: 8px;
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.edit-salary-mod-relation-item:hover {
+    background-color: #eef2f7;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.edit-salary-mod-checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 0;
+    position: relative;
+}
+
+.edit-salary-mod-checkbox-input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.edit-salary-mod-checkbox-custom {
+    height: 22px;
+    width: 22px;
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    margin-left: 10px;
+    transition: all 0.2s;
+}
+
+.edit-salary-mod-checkbox-input:checked ~ .edit-salary-mod-checkbox-custom {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.edit-salary-mod-checkbox-input:checked ~ .edit-salary-mod-checkbox-custom::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.edit-salary-mod-checkbox-text {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.edit-salary-mod-relation-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(106, 90, 205, 0.3);
+    border-top: 2px solid var(--primary-color);
+    border-radius: 50%;
+    animation: edit-salary-mod-spin 1s linear infinite;
+    margin-right: 8px;
+}
+
+/* Buttons */
+.edit-salary-mod-btn {
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    border: none;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+}
+
+.edit-salary-mod-btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+.edit-salary-mod-btn-primary:hover {
+    background: linear-gradient(45deg, #5a4fbd, #7a5fdf);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(106, 90, 205, 0.3);
+}
+
+.edit-salary-mod-btn-success {
+    background: linear-gradient(45deg, var(--success-color), #1e9b54);
+    color: white;
+}
+
+.edit-salary-mod-btn-success:hover {
+    background: linear-gradient(45deg, #22b15d, #1a8747);
+    transform: translateY(-2px);
+}
+
+.edit-salary-mod-btn-outline-danger {
+    background-color: transparent;
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+}
+
+.edit-salary-mod-btn-outline-danger:hover {
+    background-color: rgba(234, 84, 85, 0.05);
+    color: var(--danger-color);
+    transform: translateY(-2px);
+}
+
+.edit-salary-mod-select-all-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-salary-mod-select-all-btn:hover {
     background-color: rgba(106, 90, 205, 0.05);
     transform: translateY(-2px);
 }
 
-.form-control:focus, .form-select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.2rem rgba(106, 90, 205, 0.25);
+.edit-salary-mod-select-all-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-.btn-primary {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
+.edit-salary-mod-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
 }
 
-.btn-primary:hover {
-    background-color: #5a4fbd;
-    border-color: #5a4fbd;
+.edit-salary-mod-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
 }
 
-.btn-success {
-    background-color: var(--success-color);
-    border-color: var(--success-color);
-}
-
-.btn-success:hover {
-    background-color: #22b15d;
-    border-color: #22b15d;
-}
-
-.btn-outline-secondary:hover {
-    background-color: #f8f9fa;
-}
-
-.alert-warning {
+/* Alerts */
+.edit-salary-mod-alert-warning {
     background-color: #fff3cd;
     border-left: 5px solid #ffc107;
     color: #856404;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
 }
 
-.header-card {
-    background: linear-gradient(45deg, rgba(78, 115, 223, 0.1), rgba(78, 115, 223, 0.05));
-    border-left: 5px solid var(--primary-color);
+.edit-salary-mod-alert-heading {
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
 }
 
-.salary-mod-save-edit{
-    background-color: var(--primary-color);
+.edit-salary-mod-alert-message {
+    margin-bottom: 8px;
+}
+
+/* Spinner */
+.edit-salary-mod-btn-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: edit-salary-mod-spin 1s linear infinite;
+    margin-left: 8px;
+}
+
+/* Animations */
+@keyframes edit-salary-mod-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 /* Responsive adjustments */
+@media (max-width: 992px) {
+    .edit-salary-mod-form-group {
+        min-width: 100%;
+    }
+}
+
 @media (max-width: 768px) {
-    .card-header h5 {
-        font-size: 1rem;
+    .edit-salary-mod-title {
+        font-size: 1.5rem;
     }
 
-    .btn {
-        width: 100%;
-        margin-bottom: 10px;
+    .edit-salary-mod-card-title {
+        font-size: 1.1rem;
     }
 
-    .d-flex.justify-content-between {
+    .edit-salary-mod-actions {
         flex-direction: column;
-        gap: 10px;
+    }
+
+    .edit-salary-mod-btn {
+        width: 100%;
+    }
+
+    .edit-salary-mod-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .edit-salary-mod-select-all-btn {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+    .edit-salary-mod-container {
+        padding: 15px;
+    }
+
+    .edit-salary-mod-card-header,
+    .edit-salary-mod-card-body {
+        padding: 15px;
+    }
+
+    .edit-salary-mod-relation-items {
+        grid-template-columns: 1fr;
     }
 }

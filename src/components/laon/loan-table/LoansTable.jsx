@@ -85,7 +85,7 @@ const LoansTable = () => {
                 </tr>
                 </thead>
                 <tbody>
-                {loans.map((loan) => {
+                {!!loans?  loans?.map((loan) => {
                     const statusStyle = getStatusStyle(loan.status);
 
                     return (
@@ -113,7 +113,9 @@ const LoansTable = () => {
                             </td>
                         </tr>
                     );
-                })}
+                }):(
+                    <p>لا توجد بيانات</p>
+                )}
                 </tbody>
             </table>
         </div>

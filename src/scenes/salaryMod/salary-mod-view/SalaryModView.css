@@ -1,4 +1,5 @@
-:root {
+/* أضفت البادئة view-salaty-mod- لكل className */
+.view-salaty-mod-container {
     --primary-color: #6a5acd;
     --secondary-color: #8a6de9;
     --success-color: #28c76f;
@@ -15,16 +16,15 @@
     --allowance-color: #8C80BF;
     --deduction-color: #E38EE9;
     --edit-color: #4e73df;
-}
 
-.salary-mod-view {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
     background-color: #f8f9fc;
+    font-family: Arial, sans-serif;
 }
 
-.header-card {
+.view-salaty-mod-header-card {
     background: linear-gradient(45deg, rgba(106, 90, 205, 0.1), rgba(138, 109, 233, 0.05));
     border-left: 5px solid var(--primary-color);
     box-shadow: var(--shadow);
@@ -33,15 +33,27 @@
     margin-bottom: 30px;
 }
 
-.header-card h2 {
+.view-salaty-mod-card-body {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.view-salaty-mod-header-title {
     color: var(--primary-color);
     font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 0;
+    font-size: 1.8rem;
 }
 
-.info-card {
+.view-salaty-mod-icon {
+    font-size: 1.2em;
+    vertical-align: middle;
+}
+
+.view-salaty-mod-info-card {
     background-color: var(--card-bg);
     border-radius: 16px;
     box-shadow: var(--shadow);
@@ -52,7 +64,7 @@
     position: relative;
 }
 
-.info-card::before {
+.view-salaty-mod-info-card::before {
     content: '';
     position: absolute;
     top: 0;
@@ -62,12 +74,12 @@
     background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
 }
 
-.info-card:hover {
+.view-salaty-mod-info-card:hover {
     box-shadow: var(--hover-shadow);
     transform: translateY(-5px);
 }
 
-.card-header {
+.view-salaty-mod-card-header {
     background-color: #f8f9fc;
     padding: 20px 25px;
     border-bottom: 1px solid var(--border-color);
@@ -77,14 +89,28 @@
     align-items: center;
 }
 
-.card-header h5 {
+.view-salaty-mod-card-title {
     margin: 0;
     display: flex;
     align-items: center;
     gap: 10px;
+    font-size: 1.25rem;
 }
 
-.info-item {
+.view-salaty-mod-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+
+.view-salaty-mod-col {
+    flex: 1;
+    min-width: 300px;
+    padding: 0 15px;
+    margin-bottom: 20px;
+}
+
+.view-salaty-mod-info-item {
     padding: 20px;
     background-color: #f8f9fc;
     border-radius: 12px;
@@ -92,64 +118,76 @@
     height: 100%;
 }
 
-.info-item:hover {
+.view-salaty-mod-info-item:hover {
     background-color: #eef2f7;
     transform: translateY(-3px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
 }
 
-.info-item h6 {
+.view-salaty-mod-info-label {
     color: var(--primary-color);
     font-weight: 600;
     margin-bottom: 8px;
     font-size: 0.9rem;
 }
 
-.info-item p {
+.view-salaty-mod-info-value {
     font-size: 1.1rem;
     font-weight: 500;
     color: var(--dark-color);
     margin: 0;
 }
 
-.badge-section {
+.view-salaty-mod-badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     padding: 20px;
 }
 
-.badge {
+.view-salaty-mod-badge {
     padding: 10px 20px;
     border-radius: 50px;
     font-weight: 500;
     transition: all 0.2s ease;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     font-size: 0.95rem;
-    margin-bottom: 10px;
-    margin-right: 10px;
     display: inline-flex;
     align-items: center;
+    animation: view-salaty-mod-fadeIn 0.4s ease forwards;
 }
 
-.badge-info {
+.view-salaty-mod-badge-info {
     background: linear-gradient(45deg, var(--info-color), #00bcd4);
     color: white;
 }
 
-.badge-warning {
+.view-salaty-mod-badge-warning {
     background: linear-gradient(45deg, var(--warning-color), #ffb74d);
     color: white;
 }
 
-.badge-primary {
+.view-salaty-mod-badge-primary {
     background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
     color: white;
 }
 
-.badge:hover {
+.view-salaty-mod-badge-success {
+    background: linear-gradient(45deg, var(--success-color), #1e9b54);
+    color: white;
+}
+
+.view-salaty-mod-badge-danger {
+    background: linear-gradient(45deg, var(--danger-color), #d32f2f);
+    color: white;
+}
+
+.view-salaty-mod-badge:hover {
     transform: scale(1.05);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
-.btn {
+.view-salaty-mod-btn {
     padding: 12px 30px;
     border-radius: 12px;
     font-weight: 600;
@@ -160,40 +198,41 @@
     font-size: 1rem;
     border: none;
     box-shadow: var(--shadow);
+    cursor: pointer;
 }
 
-.btn-outline-secondary {
+.view-salaty-mod-btn-outline-secondary {
     background-color: transparent;
     color: var(--primary-color);
     border: 1px solid var(--primary-color);
 }
 
-.btn-outline-secondary:hover {
+.view-salaty-mod-btn-outline-secondary:hover {
     background-color: rgba(106, 90, 205, 0.05);
     color: var(--primary-color);
     transform: translateY(-2px);
     box-shadow: 0 6px 12px rgba(106, 90, 205, 0.1);
 }
 
-.btn-primary {
+.view-salaty-mod-btn-primary {
     background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
     color: white;
 }
 
-.btn-primary:hover {
+.view-salaty-mod-btn-primary:hover {
     background: linear-gradient(45deg, #5a4fbd, #7a5fdf);
     transform: translateY(-2px);
     box-shadow: 0 6px 15px rgba(106, 90, 205, 0.3);
 }
 
-.action-buttons {
+.view-salaty-mod-action-buttons {
     display: flex;
     justify-content: space-between;
     margin-top: 30px;
     gap: 20px;
 }
 
-.no-data-message {
+.view-salaty-mod-no-data {
     text-align: center;
     padding: 30px;
     color: #6c757d;
@@ -204,65 +243,96 @@
     margin: 20px 0;
 }
 
+.view-salaty-mod-alert {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid #f5c6cb;
+}
+
+.view-salaty-mod-spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50vh;
+}
+
+.view-salaty-mod-spinner {
+    width: 3rem;
+    height: 3rem;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: view-salaty-mod-spin .75s linear infinite;
+    color: var(--primary-color);
+}
+
 /* Animations */
-@keyframes fadeIn {
+@keyframes view-salaty-mod-fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.badge {
-    animation: fadeIn 0.4s ease forwards;
-}
-
-.info-card {
-    animation: fadeIn 0.5s ease forwards;
+@keyframes view-salaty-mod-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 /* Responsive adjustments */
 @media (max-width: 992px) {
-    .info-item {
+    .view-salaty-mod-info-item {
         margin-bottom: 20px;
     }
 }
 
 @media (max-width: 768px) {
-    .header-card h2 {
+    .view-salaty-mod-header-title {
         font-size: 1.5rem;
     }
 
-    .card-header h5 {
+    .view-salaty-mod-card-title {
         font-size: 1.1rem;
     }
 
-    .action-buttons {
+    .view-salaty-mod-action-buttons {
         flex-direction: column;
     }
 
-    .btn {
+    .view-salaty-mod-btn {
         width: 100%;
         margin-bottom: 10px;
     }
 
-    .badge {
+    .view-salaty-mod-badge {
         padding: 8px 15px;
         font-size: 0.9rem;
     }
 }
 
 @media (max-width: 576px) {
-    .salary-mod-view {
+    .view-salaty-mod-container {
         padding: 15px;
     }
 
-    .card-header {
+    .view-salaty-mod-card-header {
         padding: 15px 20px;
     }
 
-    .info-item {
+    .view-salaty-mod-info-item {
         padding: 15px;
     }
 
-    .header-card {
+    .view-salaty-mod-header-card {
         border-left-width: 4px;
+    }
+
+    .view-salaty-mod-row {
+        flex-direction: column;
+    }
+
+    .view-salaty-mod-col {
+        min-width: 100%;
     }
 }

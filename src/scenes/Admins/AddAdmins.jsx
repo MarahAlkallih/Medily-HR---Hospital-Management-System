@@ -65,7 +65,7 @@ const AddAdmin = () => {
             <div className="add-admin-form-container">
                 <h2 className="add-admin-header">إضافة مشرف جديد</h2>
                 <form onSubmit={handleSubmit}>
-                    <div className="form-grid">
+                    <div className="add-admin-form-grid">
                         <div>
                             <label>الاسم الكامل</label>
                             <input
@@ -90,9 +90,9 @@ const AddAdmin = () => {
                             />
                         </div>
 
-                        <div className="password-wrapper">
+                        <div className="add-admin-password-wrapper">
                             <label>كلمة المرور</label>
-                            <div className="password-input-container">
+                            <div className="add-admin-password-input-container">
                                 <input
                                     type={showPassword ? "text" : "password"}
                                     name="password"
@@ -103,7 +103,7 @@ const AddAdmin = () => {
                                 />
                                 <button
                                     type="button"
-                                    className="toggle-password"
+                                    className="add-admin-toggle-password"
                                     onClick={() => setShowPassword(!showPassword)}
                                 >
                                     {showPassword ? 'إخفاء' : 'إظهار'}
@@ -126,22 +126,22 @@ const AddAdmin = () => {
                                 </option>
                                 {roles && roles?.filter((role) => role.name.toLowerCase() !== 'super')
                                     .map((role) => (
-                                    <option key={role.id} value={role.id}>
-                                        {role.name}
-                                    </option>
-                                ))}
+                                        <option key={role.id} value={role.id}>
+                                            {role.name}
+                                        </option>
+                                    ))}
                             </select>
                             {!rolesSuccess && rolesError && (
-                                <small className="error-text">فشل تحميل الأدوار: {rolesError}</small>
+                                <small className="add-admin-error-text">فشل تحميل الأدوار: {rolesError}</small>
                             )}
                         </div>
                     </div>
 
-                    <div className="button-wrapper">
+                    <div className="add-admin-button-wrapper">
                         <button
                             type="submit"
                             disabled={loading || rolesLoading}
-                            className="add-button"
+                            className="add-admin-add-button"
                             onClick={handleSubmit}
                         >
                             {loading ? 'جارٍ الإضافة...' : 'إضافة المشرف'}

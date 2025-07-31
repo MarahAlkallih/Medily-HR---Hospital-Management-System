@@ -28,9 +28,11 @@ const DisplayEmployees = () => {
     const { notifySuccess, notifyError, notifyInfo } = useToast();
 
 
-    const defaultOptions = [5,10,20,50];
-    const pageSizeOptions = defaultOptions.includes(pagination.itemsPerPage) ?
-        defaultOptions : [...defaultOptions,pagination.itemsPerPage];
+    const maxPageSize = 100;
+    const defaultOptions = [5, 10, 20, 50];
+    const pageSizeOptions = defaultOptions.includes(pagination.itemsPerPage)
+        ? defaultOptions
+        : [...defaultOptions, pagination.itemsPerPage].filter(v => v <= maxPageSize);
 
     const handleConfirmDelete = () => {
         dispatch(deleteEmp(selectedId));
@@ -224,7 +226,7 @@ const DisplayEmployees = () => {
                     rowCount={pagination.totalItems}
                     paginationModel={{
                         page: pagination.currentPage - 1,
-                        pageSize: pagination.itemsPerPage
+                        pageSize: Math.min(pagination.itemsPerPage, 100), // ا
                     }}
                     onPaginationModelChange={(model) => {
                         dispatch(setPage(model.page + 1));

@@ -19,6 +19,7 @@ import loansTable from "../components/laon/loan-table/LoansTable.jsx";
 import loanSlice from "../features/loan/crud/LoanSlice.js";
 import EmpSalaryModsSlice from "../features/employees/SalaryMods/SalaryModsSlice.js";
 import penaltiesSlice from "../features/penalties/PenaltiesSlice.js";
+
  const store= configureStore({
  reducer:{
      topbar:topbarReducer,

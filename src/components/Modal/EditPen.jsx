@@ -1,7 +1,7 @@
 
 import React from 'react';
 import {createPortal} from "react-dom";
-import './editModal.css';
+import './editModal/EditModal.css';
 
 export default function EditPen({ open, onClose, onSubmit, type, setType, value, setValue }) {
     if (!open) return null;

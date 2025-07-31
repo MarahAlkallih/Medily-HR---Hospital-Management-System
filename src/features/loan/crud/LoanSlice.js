@@ -18,7 +18,7 @@ export const fetchAllLoans = createAsyncThunk(
     async (_, { rejectWithValue }) => {
         try {
             const response = await api.get('/loans');
-            return response.data;
+            return response.data || [];
         } catch (error) {
             return rejectWithValue(handleApiError(error));
         }

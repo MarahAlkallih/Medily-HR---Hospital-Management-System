@@ -1,18 +1,16 @@
-.employee-details {
+.employee-details-wrapper {
   direction: rtl;
   font-family: 'Cairo', sans-serif;
   background-color: #f0f0f0;
   padding: 20px;
-  border-radius: none;
 }
 
-.tabs {
+.employee-details-tabs {
   display: flex;
   gap: 5px;
-  
 }
 
-.tabs button {
+.employee-details-tab-button {
   background-color: #e0e0e0;
   border: none;
   padding: 10px 20px;
@@ -24,28 +22,35 @@
   transition: all 0.3s ease;
 }
 
-.tabs button.active {
+.employee-details-tab-button.active {
   border-top: 4px solid var(--lelac-color);
   background-color: #f5f5f5;
   color: #000;
-   font-family: 'Cairo', sans-serif;
 }
 
-.content {
+.employee-details-content {
   background-color: #f5f5f5;
   padding: 20px;
-   min-height: 100vh;
-  gap: 10px;
+  min-height: 100vh;
   font-size: 16px;
   color: #444;
 }
 
-.content .column {
+.employee-details-content .employee-details-column {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.edit-icon {
+
+.employee-details-loading,
+.employee-details-error {
+  font-family: 'Cairo', sans-serif;
+  font-size: 18px;
+  color: #555;
+  padding: 20px;
+}
+
+.employee-details-edit-icon {
   margin-right: 10px;
   cursor: pointer;
   color: var(--purble);
@@ -53,7 +58,6 @@
   transition: color 0.3s;
 }
 
-.edit-icon:hover {
+.employee-details-edit-icon:hover {
   color: var(--lelac-color);
 }
-

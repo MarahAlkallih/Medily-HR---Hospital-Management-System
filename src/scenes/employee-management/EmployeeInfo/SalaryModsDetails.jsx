@@ -8,6 +8,8 @@ import ConfirmModal from "../../../components/global/ConfirmModal.jsx";
 import AddModModal from "./AddModModal";
 import "./SalaryModsDetails.css";
 import { toast } from "react-toastify";
+
+
 const SalaryModsDetails = () => {
   const dispatch = useDispatch();
   const [addMod, setAddMod] = useState(null);

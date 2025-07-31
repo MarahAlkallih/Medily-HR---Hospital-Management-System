@@ -151,7 +151,7 @@ const topbarConfig = {
             { label: "إضافة مستحق", path: "/allowances/add" },
         ],
     },
-    // ================== procedure ==================
+    // ================== loan ==================
     "/loans": {
         sectionTitle: " عرض القروض والسلف",
         paths: ["القروض", "عرض القروض"],

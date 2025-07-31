@@ -2,9 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-    Container, Row, Col, Form, Button, Card, Spinner, Alert, Badge
-} from 'react-bootstrap';
-import {
     FaSave, FaTimes, FaCheck, FaLayerGroup,
     FaBriefcase, FaGraduationCap, FaLink, FaEdit
 } from 'react-icons/fa';
@@ -28,7 +25,6 @@ import {
 } from '../../../features/salary-modifications/relation/SalaryModRelationSlice.js';
 import useToast from '../../../components/hooks/useToast.jsx';
 
-
 export default function EditSalaryMod({ modType }) {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -36,7 +32,6 @@ export default function EditSalaryMod({ modType }) {
     const numericId = Number(id);
     const { notifySuccess, notifyError } = useToast();
 
-    // Redux selectors
     const { oneSalaryMod, loading: infoLoading } = useSelector(state => state.salaryMod);
     const {
         RelationClasses,
@@ -52,7 +47,7 @@ export default function EditSalaryMod({ modType }) {
     const { jobTitles = [] } = useSelector(state => state.jobTitles);
     const { aq = [] } = useSelector(state => state.qualifications);
 
-    // State management
+
     const [form, setForm] = useState({ name: '', cal_type: '', value: '' });
     const [selectedClasses, setSelectedClasses] = useState([]);
     const [selectedJobs, setSelectedJobs] = useState([]);
@@ -63,7 +58,7 @@ export default function EditSalaryMod({ modType }) {
         value: false
     });
 
-    // Initialize data
+
     useEffect(() => {
         if (id) {
             dispatch(getOneSalaryMod(id));
@@ -81,7 +76,7 @@ export default function EditSalaryMod({ modType }) {
         };
     }, [dispatch, id]);
 
-    // Set form data when salary mod is loaded
+
     useEffect(() => {
         if (oneSalaryMod) {
             setForm({
@@ -92,14 +87,14 @@ export default function EditSalaryMod({ modType }) {
         }
     }, [oneSalaryMod]);
 
-    // Set selected items when relations are loaded
+
     useEffect(() => {
         if (RelationClasses.length > 0) setSelectedClasses(RelationClasses.map(c => c.id));
         if (RelationJobTitles.length > 0) setSelectedJobs(RelationJobTitles.map(j => j.id));
         if (RelationAcademicMods.length > 0) setSelectedAcademics(RelationAcademicMods.map(a => a.id));
     }, [RelationClasses, RelationJobTitles, RelationAcademicMods]);
 
-    // Helper functions
+
     const getModTypeName = () => modType === 'allowance' ? 'مستحق' : 'خصم';
     const isSavingRelations = savingClasses || savingJobs || savingAcademics;
     const hasRelationErrors = errors.classes || errors.jobs || errors.academics;
@@ -122,7 +117,7 @@ export default function EditSalaryMod({ modType }) {
         setSelected(selectedItems.length === allItems.length ? [] : allItems.map(item => item.id));
     };
 
-    // Submit handlers
+
     const handleInfoSubmit = async () => {
         if (!validateForm()) {
             notifyError('الرجاء تعبئة الحقول المطلوبة بشكل صحيح');
@@ -186,196 +181,181 @@ export default function EditSalaryMod({ modType }) {
         }
     };
 
-    // Render section for each relation type
+
     const renderRelationSection = (title, icon, items, selectedItems, setSelected, saving) => (
-        <Card className="mb-4">
-            <Card.Header className="d-flex justify-content-between align-items-center py-3">
-                <h5 className="mb-0">
-                    {icon} {title}
+        <div className="edit-salary-mod-card edit-salary-mod-relation-card">
+            <div className="edit-salary-mod-card-header">
+                <h5 className="edit-salary-mod-card-title">
+                    <span className="edit-salary-mod-icon">{icon}</span> {title}
                 </h5>
-                <Button
-                    variant="outline-primary"
-                    size="sm"
+                <button
+                    className="edit-salary-mod-select-all-btn"
                     onClick={() => toggleSelectAll(items, selectedItems, setSelected)}
                     disabled={isSavingRelations}
                 >
                     {selectedItems.length === items.length ? "إلغاء التحديد" : "تحديد الكل"}
-                </Button>
-            </Card.Header>
-            <Card.Body>
-                <Row>
+                </button>
+            </div>
+            <div className="edit-salary-mod-card-body">
+                <div className="edit-salary-mod-relation-items">
                     {items.map(item => (
-                        <Col key={item.id} xs={6} md={4} lg={3} className="mb-2">
-                            <Form.Check
-                                type="checkbox"
-                                id={`${title}-${item.id}`}
-                                label={
-                                    <div className="d-flex align-items-center">
-                                        {item.name}
-                                        {saving && selectedItems.includes(item.id) && (
-                                            <Spinner animation="border" size="sm" className="ms-2" />
-                                        )}
-                                    </div>
-                                }
-                                checked={selectedItems.includes(item.id)}
-                                onChange={() => toggleSelect(item.id, setSelected)}
-                                disabled={isSavingRelations}
-                                className="checkbox-label"
-                            />
-                        </Col>
+                        <div key={item.id} className="edit-salary-mod-relation-item">
+                            <label className="edit-salary-mod-checkbox-label">
+                                <input
+                                    type="checkbox"
+                                    checked={selectedItems.includes(item.id)}
+                                    onChange={() => toggleSelect(item.id, setSelected)}
+                                    disabled={isSavingRelations}
+                                    className="edit-salary-mod-checkbox-input"
+                                />
+                                <span className="edit-salary-mod-checkbox-custom"></span>
+                                <span className="edit-salary-mod-checkbox-text">
+                                    {item.name}
+                                    {saving && selectedItems.includes(item.id) && (
+                                        <span className="edit-salary-mod-relation-spinner"></span>
+                                    )}
+                                </span>
+                            </label>
+                        </div>
                     ))}
-                </Row>
-            </Card.Body>
-        </Card>
+                </div>
+            </div>
+        </div>
     );
 
     return (
-        <Container className="py-4">
-            <Card className="mb-4 border-0 shadow-sm">
-                <Card.Body className="py-4 text-center">
-                    <h2 className={`mb-0 ${modType === 'allowance' ? 'text-primary' : 'text-danger'}`}>
-                        <FaEdit className="me-2" />
+        <div className="edit-salary-mod-container">
+            {/* Header */}
+            <div className="edit-salary-mod-header-card">
+                <div className="edit-salary-mod-card-body">
+                    <h2 className={`edit-salary-mod-title ${modType === 'allowance' ? 'edit-salary-mod-primary' : 'edit-salary-mod-danger'}`}>
+                        <FaEdit className="edit-salary-mod-icon" />
                         تعديل {getModTypeName()}
                     </h2>
-                </Card.Body>
-            </Card>
+                </div>
+            </div>
 
-            {/* Basic Information Section */}
-            <Card className="mb-4">
-                <Card.Header className="d-flex align-items-center py-3">
-                    <FaLink className="me-2" />
-                    <h5 className="mb-0">المعلومات الأساسية</h5>
-                </Card.Header>
-                <Card.Body>
-                    <Row>
-                        <Col md={6}>
-                            <Form.Group controlId="formName" className="mb-3">
-                                <Form.Label className="fw-bold">الاسم</Form.Label>
-                                <Form.Control
-                                    disabled
-                                    type="text"
-                                    value={form.name}
-                                    isInvalid={formErrors.name}
-                                />
-                                {formErrors.name && (
-                                    <Form.Control.Feedback type="invalid">
-                                        هذا الحقل مطلوب
-                                    </Form.Control.Feedback>
-                                )}
-                            </Form.Group>
-                        </Col>
 
-                        <Col md={3}>
-                            <Form.Group controlId="formType" className="mb-3">
-                                <Form.Label className="fw-bold">نوع الحساب</Form.Label>
-                                <Form.Select
-                                    value={form.cal_type}
-                                    onChange={e => setForm(f => ({ ...f, cal_type: e.target.value }))}
-                                    isInvalid={formErrors.cal_type}
-                                >
-                                    <option value="">اختر النوع</option>
-                                    <option value="fixed">قيمة ثابتة</option>
-                                    <option value="ratio">نسبة مئوية</option>
-                                </Form.Select>
-                                {formErrors.cal_type && (
-                                    <Form.Control.Feedback type="invalid">
-                                        هذا الحقل مطلوب
-                                    </Form.Control.Feedback>
-                                )}
-                            </Form.Group>
-                        </Col>
+            <div className="edit-salary-mod-card">
+                <div className="edit-salary-mod-card-header">
+                    <FaLink className="edit-salary-mod-icon" />
+                    <h5 className="edit-salary-mod-card-title">المعلومات الأساسية</h5>
+                </div>
+                <div className="edit-salary-mod-card-body">
+                    <div className="edit-salary-mod-form-row">
+                        <div className="edit-salary-mod-form-group">
+                            <label className="edit-salary-mod-label">الاسم</label>
+                            <input
+                                type="text"
+                                value={form.name}
+                                disabled
+                                className={`edit-salary-mod-input ${formErrors.name ? 'edit-salary-mod-input-error' : ''}`}
+                            />
+                            {formErrors.name && (
+                                <div className="edit-salary-mod-error-message">هذا الحقل مطلوب</div>
+                            )}
+                        </div>
 
-                        <Col md={3}>
-                            <Form.Group controlId="formValue" className="mb-3">
-                                <Form.Label className="fw-bold">القيمة</Form.Label>
-                                <Form.Control
-                                    type="number"
-                                    value={form.value}
-                                    onChange={e => setForm(f => ({ ...f, value: e.target.value }))}
-                                    isInvalid={formErrors.value}
-                                />
-                                {formErrors.value && (
-                                    <Form.Control.Feedback type="invalid">
-                                        القيمة يجب أن تكون أكبر من الصفر
-                                    </Form.Control.Feedback>
-                                )}
-                            </Form.Group>
-                        </Col>
-                    </Row>
+                        <div className="edit-salary-mod-form-group">
+                            <label className="edit-salary-mod-label">نوع الحساب</label>
+                            <select
+                                value={form.cal_type}
+                                onChange={e => setForm(f => ({ ...f, cal_type: e.target.value }))}
+                                className={`edit-salary-mod-select ${formErrors.cal_type ? 'edit-salary-mod-input-error' : ''}`}
+                            >
+                                <option value="">اختر النوع</option>
+                                <option value="fixed">قيمة ثابتة</option>
+                                <option value="ratio">نسبة مئوية</option>
+                            </select>
+                            {formErrors.cal_type && (
+                                <div className="edit-salary-mod-error-message">هذا الحقل مطلوب</div>
+                            )}
+                        </div>
 
-                    <div className="d-flex justify-content-end mt-3">
-                        <Button
-                            variant="primary"
+                        <div className="edit-salary-mod-form-group">
+                            <label className="edit-salary-mod-label">القيمة</label>
+                            <input
+                                type="number"
+                                value={form.value}
+                                onChange={e => setForm(f => ({ ...f, value: e.target.value }))}
+                                className={`edit-salary-mod-input ${formErrors.value ? 'edit-salary-mod-input-error' : ''}`}
+                            />
+                            {formErrors.value && (
+                                <div className="edit-salary-mod-error-message">القيمة يجب أن تكون أكبر من الصفر</div>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="edit-salary-mod-form-actions">
+                        <button
+                            className="edit-salary-mod-btn edit-salary-mod-btn-primary"
                             onClick={handleInfoSubmit}
                             disabled={infoLoading}
-                            className="d-flex align-items-center"
                         >
                             {infoLoading ? (
                                 <>
-                                    <Spinner as="span" animation="border" size="sm" className="me-2" />
+                                    <span className="edit-salary-mod-btn-spinner"></span>
                                     جاري التحديث...
                                 </>
                             ) : (
                                 <>
-                                    <FaSave className="me-2 " />
+                                    <FaSave className="edit-salary-mod-icon" />
                                     تحديث المعلومات
                                 </>
                             )}
-                        </Button>
+                        </button>
                     </div>
-                </Card.Body>
-            </Card>
+                </div>
+            </div>
 
             {/* Relation Errors */}
             {hasRelationErrors && (
-                <Alert variant="warning" className="mb-4">
-                    <Alert.Heading>خطأ في العلاقات</Alert.Heading>
-                    {errors.classes && <div className="mb-2">خطأ في الفئات: {errors.classes}</div>}
-                    {errors.jobs && <div className="mb-2">خطأ في المسميات: {errors.jobs}</div>}
-                    {errors.academics && <div>خطأ في المؤهلات: {errors.academics}</div>}
-                </Alert>
+                <div className="edit-salary-mod-alert-warning">
+                    <div className="edit-salary-mod-alert-heading">خطأ في العلاقات</div>
+                    {errors.classes && <div className="edit-salary-mod-alert-message">خطأ في الفئات: {errors.classes}</div>}
+                    {errors.jobs && <div className="edit-salary-mod-alert-message">خطأ في المسميات: {errors.jobs}</div>}
+                    {errors.academics && <div className="edit-salary-mod-alert-message">خطأ في المؤهلات: {errors.academics}</div>}
+                </div>
             )}
 
-            {/* Relations Sections */}
+
             {renderRelationSection("الفئات", <FaLayerGroup />, classes, selectedClasses, setSelectedClasses, savingClasses)}
             {renderRelationSection("المسميات الوظيفية", <FaBriefcase />, jobTitles, selectedJobs, setSelectedJobs, savingJobs)}
             {renderRelationSection("المؤهلات الأكاديمية", <FaGraduationCap />, aq, selectedAcademics, setSelectedAcademics, savingAcademics)}
 
-            {/* Save Relations Button */}
-            <Card className="mb-4">
-                <Card.Body>
-                    <div className="d-flex justify-content-between">
-                        <Button
-                            variant="outline-danger"
+
+            <div className="edit-salary-mod-card">
+                <div className="edit-salary-mod-card-body">
+                    <div className="edit-salary-mod-actions">
+                        <button
+                            className="edit-salary-mod-btn edit-salary-mod-btn-outline-danger"
                             onClick={() => navigate(-1)}
                             disabled={isSavingRelations || infoLoading}
-                            className="d-flex align-items-center"
                         >
-                            <FaTimes className="me-2 m-1" />
+                            <FaTimes className="edit-salary-mod-icon" />
                             إلغاء
-                        </Button>
+                        </button>
 
-                        <Button
-                            variant="success"
+                        <button
+                            className="edit-salary-mod-btn edit-salary-mod-btn-success"
                             onClick={handleRelationsSubmit}
                             disabled={isSavingRelations}
-                            className="d-flex align-items-center"
                         >
                             {isSavingRelations ? (
                                 <>
-                                    <Spinner as="span" animation="border" size="sm" className="me-2 m-1" />
+                                    <span className="edit-salary-mod-btn-spinner"></span>
                                     جاري تحديث العلاقات...
                                 </>
                             ) : (
-                                <div className={"justify-content-between"}>
-                                    <FaCheck className="me-2 m-1" />
+                                <>
+                                    <FaCheck className="edit-salary-mod-icon" />
                                     تحديث العلاقات
-                                </div>
+                                </>
                             )}
-                        </Button>
+                        </button>
                     </div>
-                </Card.Body>
-            </Card>
-        </Container>
+                </div>
+            </div>
+        </div>
     );
 }

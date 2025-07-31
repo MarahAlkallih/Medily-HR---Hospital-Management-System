@@ -10,6 +10,8 @@ import {
 const initialState = {
     list: [],
     details: null,
+    salaryCount: 0,
+    totalSalaries: 0,
     status: 'idle',
     error: null,
     filters: {
@@ -148,6 +150,8 @@ const salarySlice = createSlice({
             .addCase(calculateSalariesByClass.fulfilled, (state, action) => {
                 state.status = 'succeeded';
                 state.list = action.payload;
+                state.salaryCount = action.payload.salary_count || 0;
+                state.totalSalaries = action.payload.total_salaries || 0;
             })
             .addCase(calculateSalariesByClass.rejected, (state, action) => {
                 state.status = 'failed';
@@ -161,6 +165,8 @@ const salarySlice = createSlice({
             .addCase(calculateSalariesByJobTitle.fulfilled, (state, action) => {
                 state.status = 'succeeded';
                 state.list = action.payload;
+                state.salaryCount = action.payload.salary_count || 0;
+                state.totalSalaries = action.payload.total_salaries || 0;
             })
             .addCase(calculateSalariesByJobTitle.rejected, (state, action) => {
                 state.status = 'failed';
@@ -174,6 +180,8 @@ const salarySlice = createSlice({
             .addCase(calculateSalariesByEmployees.fulfilled, (state, action) => {
                 state.status = 'succeeded';
                 state.list = action.payload;
+                state.salaryCount = action.payload.salary_count || 0;
+                state.totalSalaries = action.payload.total_salaries || 0;
             })
             .addCase(calculateSalariesByEmployees.rejected, (state, action) => {
                 state.status = 'failed';
@@ -185,6 +193,8 @@ const salarySlice = createSlice({
             .addCase(calculateSalariesByAcademicQualifications.fulfilled, (state, action) => {
                 state.status = 'succeeded';
                 state.list = action.payload;
+                state.salaryCount = action.payload.salary_count || 0;
+                state.totalSalaries = action.payload.total_salaries || 0;
             })
             .addCase(calculateSalariesByAcademicQualifications.rejected, (state, action) => {
                 state.status = 'failed';

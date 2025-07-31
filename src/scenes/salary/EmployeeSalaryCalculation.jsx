@@ -20,7 +20,13 @@ export default function EmployeeSalaryCalculation() {
         }
     } = useSelector(state => state.employees);
 
-    const { list = [], status, error } = useSelector(state => state.salary);
+    const {
+        list = [],
+            status,
+            error,
+            salaryCount,
+            totalSalaries
+    } = useSelector(state => state.salary);
 
     const [selectedEmployees, setSelectedEmployees] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
@@ -97,10 +103,10 @@ export default function EmployeeSalaryCalculation() {
             .join(', ');
     }, [allEmployeesData, selectedEmployees]);
 
-    const totalSalaries = useMemo(() => {
-        if (!Array.isArray(list)) return 0;
-        return list.reduce((sum, item) => sum + (item.final_value || 0), 0);
-    }, [list]);
+    // const totalSalaries = useMemo(() => {
+    //     if (!Array.isArray(list)) return 0;
+    //     return list.reduce((sum, item) => sum + (item.final_value || 0), 0);
+    // }, [list]);
 
     const formatNumber = useCallback((num) => {
         if (typeof num !== 'number' || isNaN(num)) return '0';
@@ -313,7 +319,7 @@ export default function EmployeeSalaryCalculation() {
                         </button>
                     </div>
 
-                    {isValidList && (
+                    {salaryCount > 0 && (
                         <div className="results-summary">
                             <h3 className="results-title">
                                 <i className="fas fa-chart-bar"></i> نتائج الاحتساب
@@ -323,7 +329,7 @@ export default function EmployeeSalaryCalculation() {
                                     <div className="result-label">
                                         <i className="fas fa-users"></i> عدد الموظفين
                                     </div>
-                                    <div className="result-value">{list.length}</div>
+                                    <div className="result-value">{salaryCount}</div>
                                 </div>
                                 <div className="result-item">
                                     <div className="result-label">
@@ -334,6 +340,7 @@ export default function EmployeeSalaryCalculation() {
                             </div>
                         </div>
                     )}
+
 
                     {calculationError && (
                         <div className="error-message">

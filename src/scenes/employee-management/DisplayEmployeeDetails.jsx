@@ -1,7 +1,7 @@
   import React, { useEffect, useState } from "react";
   import { useParams } from "react-router-dom";
   import { useSelector, useDispatch } from "react-redux";
-  import { fetchByID, editEmp } from "../../features/employees/EmpSlice";
+  import { fetchByID } from "../../features/employees/EmpSlice";
   import './EmployeeDetails.css';
   import EditModal from "../../components/Modal/EditModal";
   import PersonalDetails from "./EmployeeInfo/PersonalDetails";
@@ -43,7 +43,7 @@
         case 'benefits':
           return (
             <div className="content">
-              <p>محتوى المستحقات الخاصة</p>
+              <p>محتوى العقوبات الخاصة</p>
             </div>
           );
         default:
@@ -80,7 +80,7 @@
             className={activeTab === 'benefits' ? 'active' : ''}
             onClick={() => setActiveTab('benefits')}
           >
-            المستحقات الخاصة
+            العقوبات الخاصة
           </button>
         </div>
 

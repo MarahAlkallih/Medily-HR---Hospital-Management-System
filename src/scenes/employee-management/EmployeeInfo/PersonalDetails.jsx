@@ -1,81 +1,119 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import EditIcon from "@mui/icons-material/Edit";
 import EditModal from "../../../components/Modal/EditModal";
 import "./PersonalDetails.css";
-import {editEmp,fetchByID,resetSuccess} from "../../../features/employees/EmpSlice";
-import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { editEmp, fetchByID, resetSuccess } from "../../../features/employees/EmpSlice";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { getClasses } from "../../../features/classes/ClassSlice.js";
+import { getJobs } from "../../../features/job title/jobTitlesSlice.js";
+import { getAQ } from "../../../features/academic qualifications/aqSlice.js";
 
 const PersonalDetails = ({ details }) => {
-  const {success,error}=useSelector((state)=>state.employees);
+  const { success } = useSelector((state) => state.employees);
+  const { classes } = useSelector((state) => state.classes);
+  const { jobTitles } = useSelector((state) => state.jobTitles);
+  const { aq } = useSelector((state) => state.qualifications);
   const dispatch = useDispatch();
- 
+
   const [editingField, setEditingField] = useState(null);
   const [editingValue, setEditingValue] = useState("");
 
-  const handleEditClick = (label, value) => {
-    setEditingField(label);
-    setEditingValue(value);
-  };
-
-  const handleModalClose = () => {
-    setEditingField(null);
-    setEditingValue("");
-  };
   const fieldMap = {
-  "الاسم الأول": "first_name",
-  "الاسم الأخير": "last_name",
-  "الاسم الكامل": "full_name",
-  "الرقم الوطني": "ntional_number",
-  "العنوان": "address",
-  "الفئة": "class_id",
-  "نوع العقد": "contract_type",
-  "الراتب": "current_gross_salary",
-  "رقم الهاتف": "phone_number",
-  "الوضع الحالي": "current_situation",
-  "الوضع العائلي": "family_situation",
-  "المسمى الوظيفي": "job_title_id",
-  "الشهادة": "ce_id",
-  "التخصص الفرعي": "subs_id",
-};
+    "الاسم الأول": "first_name",
+    "الاسم الأخير": "last_name",
+    "الاسم الكامل": "full_name",
+    "الرقم الوطني": "ntional_number",
+    "العنوان": "address",
+    "الفئة": "class_id",
+    "نوع العقد": "contract_type",
+    "الراتب": "current_gross_salary",
+    "رقم الهاتف": "phone_number",
+    "الوضع الحالي": "current_situation",
+    "الوضع العائلي": "family_situation",
+    "المسمى الوظيفي": "job_title_id",
+    "الشهادة": "ce_id",
+    "التخصص الفرعي": "subs_id",
+  };
 
-const numericFields = [ "current_gross_salary", "ce_id", "class_id", "job_title_id", "subs_id"];
+  const numericFields = [
+    "current_gross_salary",
+    "ce_id",
+    "class_id",
+    "job_title_id",
+    "subs_id",
+  ];
+
+  const selectFields = {
+    "الفئة": classes.map((c) => ({ label: c.name, value: c.id })),
+    "المسمى الوظيفي": jobTitles.map((j) => ({ label: j.name, value: j.id })),
+    "الشهادة": aq.map((q) => ({ label: q.name, value: q.id })),
+  };
+
+
+useEffect(() => {
+  dispatch(getAQ());
+  dispatch(getClasses());
+  dispatch(getJobs());
+}, [dispatch]);
+
+
 useEffect(() => {
   if (success) {
     toast.success("تم تعديل البيانات بنجاح");
-     dispatch(resetSuccess());
+    dispatch(resetSuccess());
   }
-}, [success,dispatch]);
-const handleSave = (label, newValue) => {
-  const field = fieldMap[label];
+}, [success, dispatch]);
 
-  if (!field) {
-    console.error("حقل غير معروف:", label);
-    return;
-  }
+  const handleEditClick = (label, value) => {
+    let actualValue = value;
 
-  const formattedValue = numericFields.includes(field) ? Number(newValue) : newValue;
+    if (label === "الفئة") {
+      actualValue = classes.find((c) => c.name === value)?.id || "";
+    } else if (label === "المسمى الوظيفي") {
+      actualValue = jobTitles.find((j) => j.name === value)?.id || "";
+    } else if (label === "الشهادة") {
+      actualValue = aq.find((q) => q.name === value)?.id || "";
+    }
 
-  const data = {
-    [field]: formattedValue,
+    setEditingField(label);
+    setEditingValue(actualValue);
   };
 
-  console.log("البيانات المرسلة:", data);
-
-  dispatch(editEmp({ id: details.id, data }))
-    .unwrap()
-    .then(() => {
-        dispatch(fetchByID(details.id));
-      handleModalClose();
-    })
-    .catch((error) => {
-      console.error("خطأ أثناء التعديل:", error);
-    });
+const handleModalClose = () => {
+  setEditingField(null);
+  setEditingValue("");
+  dispatch(resetSuccess()); 
 };
 
 
+  const handleSave = (label, newValue) => {
+    const field = fieldMap[label];
 
+    if (!field) {
+      console.error("حقل غير معروف:", label);
+      return;
+    }
+
+    const formattedValue = numericFields.includes(field)
+      ? Number(newValue)
+      : newValue;
+
+    const data = {
+      [field]: formattedValue,
+    };
+
+    dispatch(editEmp({ id: details.id, data }))
+      .unwrap()
+      .then(() => {
+        dispatch(fetchByID(details.id));
+        handleModalClose();
+      })
+      .catch((error) => {
+        console.error("خطأ أثناء التعديل:", error);
+      });
+  };
 
   if (!details) return null;
 
@@ -85,13 +123,13 @@ const handleSave = (label, newValue) => {
     ["الاسم الكامل", details.full_name],
     ["الرقم الوطني", details.national_number],
     ["العنوان", details.address],
-
     ["نوع العقد", details.contract_type],
     ["الراتب", details.current_gross_salary],
     ["رقم الهاتف", details.phone_number],
     ["الوضع الحالي", details.current_situation],
     ["الوضع العائلي", details.family_situation],
-
+    ["الفئة", details.class.name],
+    ["المسمى الوظيفي", details.jobTitle.name],
   ];
 
   return (
@@ -125,6 +163,7 @@ const handleSave = (label, newValue) => {
           value={editingValue}
           onClose={handleModalClose}
           onSave={handleSave}
+          selectOptions={selectFields[editingField] || null}
         />
       )}
     </div>

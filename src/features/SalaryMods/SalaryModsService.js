@@ -15,12 +15,12 @@ export const addModsForEmp=async (empId,id)=>{
 
 
     }
-   
+
 }
 export const deleteMods = async (empId, id) => {
   try {
     const res = await api.delete(`/employees/mods/remove/${empId}`, {
-      data: id, 
+      data: id,
     });
     return res.data;
   } catch (error) {

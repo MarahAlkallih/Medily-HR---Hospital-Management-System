@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { getSalaryDetails } from '../../features/salary/salarySlice';
+import { getSalaryDetails } from '../../../features/salary/salarySlice';
 import './SalaryDetails.css';
 import { CircularProgress } from '@mui/material';
 

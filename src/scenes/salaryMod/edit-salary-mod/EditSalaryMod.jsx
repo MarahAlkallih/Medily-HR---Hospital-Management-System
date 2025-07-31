@@ -13,10 +13,10 @@ import {
     editSalaryMod,
     getOneSalaryMod,
     resetStatus
-} from '../../features/salary-modifications/CRUD/SalaryModSlice';
-import { getClasses } from '../../features/classes/ClassSlice';
-import { getJobs } from '../../features/job title/jobTitlesSlice';
-import { getAQ } from '../../features/academic qualifications/aqSlice';
+} from '../../../features/salary-modifications/CRUD/SalaryModSlice.js';
+import { getClasses } from '../../../features/classes/ClassSlice.js';
+import { getJobs } from '../../../features/job title/jobTitlesSlice.js';
+import { getAQ } from '../../../features/academic qualifications/aqSlice.js';
 import {
     getClassesByMod,
     getJobTitlesByMod,
@@ -25,8 +25,8 @@ import {
     saveClassesForMod,
     saveJobTitlesForMod,
     saveAcademicModsForMod
-} from '../../features/salary-modifications/relation/SalaryModRelationSlice';
-import useToast from '../../components/hooks/useToast';
+} from '../../../features/salary-modifications/relation/SalaryModRelationSlice.js';
+import useToast from '../../../components/hooks/useToast.jsx';
 
 
 export default function EditSalaryMod({ modType }) {

@@ -31,6 +31,19 @@ import SalaryDetails from "./scenes/salary/SalaryDetails.jsx"
 import SalaryCalculation from "./scenes/salary/SalaryCalculation.jsx";
 import AddPenalties from './scenes/penalties/AddPenalties.jsx';
 import PenaltiesList from './scenes/penalties/PenaltiesList.jsx';
+import SalaryModView from "./scenes/salaryMod/salary-mod-view/SalaryModView.jsx";
+import AddSalaryMod from "./scenes/salaryMod/add-salary-mod/AddSalaryMod.jsx";
+import EditSalaryMod from "./scenes/salaryMod/edit-salary-mod/EditSalaryMod.jsx";
+import SalaryList from "./scenes/salary/salary-list/SalaryList.jsx";
+import SalaryDetails from "./scenes/salary/salary-details/SalaryDetails.jsx"
+import SalaryCalculation from "./scenes/salary/salary-calculation/SalaryCalculation.jsx";
+import EmployeeSalaryCalculation from "./scenes/salary/EmployeeSalaryCalculation.jsx";
+import Loan from "./scenes/loan/Loan.jsx";
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import CreatePersonalLoanPage from "./scenes/loan/personal-loan/PersonalLoanModal.jsx";
+import CreateAdvancedLoanPage from "./scenes/loan/advanced-loan/CreateAdvancedLoan.jsx";
+import GetLoan from "./scenes/loan/one-loan/getLoan.jsx";
+
 function App() {
     const [splash, setSplash] = useState(true);
     const [showConnectionMessage, setShowConnectionMessage] = useState(false);
@@ -79,6 +92,7 @@ function App() {
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<SalaryList />} />
                     <Route path="add" element={<SalaryCalculation />} />
+                    <Route path={"add/employee"} element={<EmployeeSalaryCalculation />} />
                     <Route path={"view/:id"} element={<SalaryDetails />} />
                 </Route>
 
@@ -98,15 +112,22 @@ function App() {
                     <Route path="view/:id" element={<SalaryModView modType="allowance" />} />
                 </Route>
                 //---penalties
-                  
+
                              <Route path="penalties">
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<PenaltiesList />} />
                     <Route path="add" element={<AddPenalties />} />
-            
+
                 </Route>
 
 
+                {/* loans */}
+                <Route path="loans">
+                    <Route index element={<Loan />} />
+                    <Route path="create-personal" element={<CreatePersonalLoanPage />} />
+                    <Route path="create-advanced" element={<CreateAdvancedLoanPage />} />
+                    <Route path={"view/:id"} element={<GetLoan/>} />
+                </Route>
 
 
                 {/* procedures */}

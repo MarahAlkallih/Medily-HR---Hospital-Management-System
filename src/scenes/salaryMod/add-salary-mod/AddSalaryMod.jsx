@@ -2,17 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import './SalaryModForm.css';
-import { addSalaryMod, resetStatus } from '../../features/salary-modifications/CRUD/SalaryModSlice';
-import { getClasses } from '../../features/classes/ClassSlice';
-import { getJobs } from '../../features/job title/jobTitlesSlice';
-import { getAQ } from '../../features/academic qualifications/aqSlice';
+import { addSalaryMod, resetStatus } from '../../../features/salary-modifications/CRUD/SalaryModSlice.js';
+import { getClasses } from '../../../features/classes/ClassSlice.js';
+import { getJobs } from '../../../features/job title/jobTitlesSlice.js';
+import { getAQ } from '../../../features/academic qualifications/aqSlice.js';
 import {
     resetSalaryModRelationStatus,
     saveClassesForMod,
     saveJobTitlesForMod,
     saveAcademicModsForMod
-} from '../../features/salary-modifications/relation/SalaryModRelationSlice';
-import useToast from '../../components/hooks/useToast';
+} from '../../../features/salary-modifications/relation/SalaryModRelationSlice.js';
+import useToast from '../../../components/hooks/useToast.jsx';
 import { Container, Row, Col, Form, Button, Card, Spinner, Badge } from 'react-bootstrap';
 import { FaPlus, FaTimes, FaForward, FaLink, FaLayerGroup, FaBriefcase, FaGraduationCap } from 'react-icons/fa';
 // import 'bootstrap/dist/css/bootstrap.min.css';

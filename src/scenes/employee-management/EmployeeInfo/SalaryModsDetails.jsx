@@ -42,16 +42,16 @@ const SalaryModsDetails = () => {
   const certificateMods = [
     ...(allMods?.Certificate?.salary_modifications || [])];
 const handleDelet = ({ empId, modID }) => {
- 
+
  dispatch(deleteModsForEmp({ empId, id: { id: modID } }));
-  setModToDelete(null); 
+  setModToDelete(null);
   dispatch(resetStatus());
 };
 
 useEffect(() => {
   if (deleteSuccess) {
     toast.success("تم الحذف");
-    dispatch(getAllMods(id)); 
+    dispatch(getAllMods(id));
   } else if (deleteSuccess === false && modToDelete === null) {
    
   } else if (error) {

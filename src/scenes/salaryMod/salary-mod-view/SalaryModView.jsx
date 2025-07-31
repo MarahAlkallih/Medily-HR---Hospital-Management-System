@@ -13,13 +13,13 @@ import { useNavigate, useParams } from 'react-router-dom';
 import {
     getOneSalaryMod,
     resetStatus
-} from '../../features/salary-modifications/CRUD/SalaryModSlice';
+} from '../../../features/salary-modifications/CRUD/SalaryModSlice.js';
 import {
     getClassesByMod,
     getJobTitlesByMod,
     getAcademicModsByMod,
     resetSalaryModRelationStatus
-} from '../../features/salary-modifications/relation/SalaryModRelationSlice';
+} from '../../../features/salary-modifications/relation/SalaryModRelationSlice.js';
 
 import './SalaryModView.css'
 

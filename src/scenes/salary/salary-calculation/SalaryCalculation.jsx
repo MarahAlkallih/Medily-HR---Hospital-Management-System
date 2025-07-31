@@ -5,13 +5,14 @@ import {
     calculateSalariesByJobTitle,
     calculateSalariesByEmployees,
     calculateSalariesByAcademicQualifications
-} from '../../features/salary/salarySlice';
+} from '../../../features/salary/salarySlice.js';
 import './SalaryCalculation.css';
-import {getClasses} from "../../features/classes/ClassSlice.js";
-import {getJobs} from "../../features/job title/jobTitlesSlice.js";
-import {getAcademicModsByMod} from "../../features/salary-modifications/relation/SalaryModRelationSlice.js";
-import {getAQ} from "../../features/academic qualifications/aqSlice.js";
-import useToast from '../../components/hooks/useToast';
+import {getClasses} from "../../../features/classes/ClassSlice.js";
+import {getJobs} from "../../../features/job title/jobTitlesSlice.js";
+import {getAcademicModsByMod} from "../../../features/salary-modifications/relation/SalaryModRelationSlice.js";
+import {getAQ} from "../../../features/academic qualifications/aqSlice.js";
+import {fetchEmp} from "../../../features/employees/EmpSlice.js";
+import useToast from '../../../components/hooks/useToast.jsx';
 
 export default function SalaryCalculation() {
     const dispatch = useDispatch();
@@ -20,17 +21,20 @@ export default function SalaryCalculation() {
     const { classes } = useSelector(state => state.classes);
     const { jobTitles } = useSelector(state => state.jobTitles);
     const { aq: qualifications } = useSelector(state => state.qualifications);
+    const { data: employees } = useSelector(state => state.employees);
     const { list = [], status, error } = useSelector(state => state.salary);
 
     const [selectedClasses, setSelectedClasses] = useState([]);
     const [selectedJobTitles, setSelectedJobTitles] = useState([]);
     const [selectedQualifications, setSelectedQualifications] = useState([]);
+    const [selectedEmployees, setSelectedEmployees] = useState([]);
     const [calculationType, setCalculationType] = useState('classes');
 
     useEffect(() => {
         dispatch(getClasses());
         dispatch(getJobs());
         dispatch(getAQ());
+        dispatch(fetchEmp({ page: 1, limit: 1000 })); // جلب جميع الموظفين
     }, [dispatch]);
 
     const handleSelectionChange = (setter) => (e) => {
@@ -39,9 +43,6 @@ export default function SalaryCalculation() {
             .filter(opt => opt.selected)
             .map(opt => opt.value);
         setter(values);
-
-
-
     };
 
     const validateSelection = () => {
@@ -63,6 +64,13 @@ export default function SalaryCalculation() {
             case 'aqs':
                 if (selectedQualifications.length === 0) {
                     notifyError('يرجى اختيار مؤهل واحد على الأقل');
+                    return false;
+                }
+                return true;
+
+            case 'employees':
+                if (selectedEmployees.length === 0) {
+                    notifyError('يرجى اختيار موظف واحد على الأقل');
                     return false;
                 }
                 return true;
@@ -91,6 +99,10 @@ export default function SalaryCalculation() {
                     await dispatch(calculateSalariesByAcademicQualifications(selectedQualifications));
                     break;
 
+                case 'employees':
+                    await dispatch(calculateSalariesByEmployees(selectedEmployees));
+                    break;
+
                 default:
                     notifyError('نوع الاحتساب غير معروف');
                     return;
@@ -106,7 +118,6 @@ export default function SalaryCalculation() {
     }, [list]);
 
     const formatNumber = (num) => {
-
         if (typeof num !== 'number' || isNaN(num)) {
             return '0';
         }
@@ -141,6 +152,12 @@ export default function SalaryCalculation() {
                         onClick={() => setCalculationType('aqs')}
                     >
                         احتساب حسب المؤهلات
+                    </button>
+                    <button
+                        className={`type-btn ${calculationType === 'employees' ? 'active' : ''}`}
+                        onClick={() => setCalculationType('employees')}
+                    >
+                        احتساب حسب الموظفين
                     </button>
                 </div>
             </div>
@@ -235,6 +252,38 @@ export default function SalaryCalculation() {
                         </div>
                     </div>
                 )}
+
+                {calculationType === 'employees' && (
+                    <div className="salary-calc-selector">
+                        <div className="selector-header">
+                            <label className="salary-calc-label">الموظفون:</label>
+                            <span className="selection-hint">(اضغط Ctrl/Command لتحديد أكثر من موظف)</span>
+                        </div>
+                        <select
+                            multiple
+                            value={selectedEmployees}
+                            onChange={handleSelectionChange(setSelectedEmployees)}
+                            className="salary-calc-select"
+                        >
+                            {employees.map(emp => (
+                                <option key={emp.id} value={emp.id}>
+                                    {emp.first_name} {emp.last_name} - {emp.employee_number || emp.id}
+                                </option>
+                            ))}
+                        </select>
+                        <div className="selected-count">
+                            <span>المحدد: {selectedEmployees.length}</span>
+                            {selectedEmployees.length > 0 && (
+                                <button
+                                    className="clear-selection-btn"
+                                    onClick={() => setSelectedEmployees([])}
+                                >
+                                    مسح التحديد
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                )}
             </div>
 
             <div className="salary-calc-action-bar">
@@ -253,17 +302,6 @@ export default function SalaryCalculation() {
                     )}
                 </button>
 
-                <button
-                    className="salary-calc-reset-btn"
-                    onClick={() => {
-                        setSelectedClasses([]);
-                        setSelectedJobTitles([]);
-                        setSelectedQualifications([]);
-                        notifyInfo('تم مسح جميع التحديدات');
-                    }}
-                >
-                    مسح الكل
-                </button>
             </div>
 
             <div className="salary-calc-results-summary">

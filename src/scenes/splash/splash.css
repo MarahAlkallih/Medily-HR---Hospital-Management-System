@@ -22,7 +22,6 @@
 }
 
 .splash-text {
-    font-size: 20px;
     margin-bottom: 15px;
     font-weight: 500;
     direction: rtl;
@@ -47,7 +46,6 @@
 
 .splash-warning {
     margin-top: 20px;
-    font-size: 16px;
     color: #ffdede;
     background: rgba(255, 0, 0, 0.1);
     padding: 10px 20px;

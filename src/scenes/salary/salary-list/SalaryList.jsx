@@ -57,6 +57,11 @@ export default function SalaryList() {
         if (Array.isArray(list)) {
             const filtered = list.filter(item => {
                 const employee = item.employee || {};
+                const employeeClassName = employee.class?.name;
+                const employeeJobTitleName = employee.jobTitle?.name;
+
+                const selectedClass = classes.find(c => c.id.toString() === filterValues.class_id);
+                const selectedJob = jobTitles.find(j => j.id.toString() === filterValues.job_title_id);
 
                 const matchesName =
                     filterValues.name === '' ||
@@ -65,20 +70,19 @@ export default function SalaryList() {
 
                 const matchesClass =
                     filterValues.class_id === '' ||
-                    (employee.class_id &&
-                        String(employee.class_id) === filterValues.class_id);
+                    (employeeClassName && selectedClass && employeeClassName === selectedClass.name);
 
                 const matchesJob =
                     filterValues.job_title_id === '' ||
-                    (employee.job_title_id &&
-                        String(employee.job_title_id) === filterValues.job_title_id);
+                    (employeeJobTitleName && selectedJob && employeeJobTitleName === selectedJob.name);
 
                 return matchesName && matchesClass && matchesJob;
             });
 
             setFilteredList(filtered);
         }
-    }, [list, filterValues]);
+    }, [list, filterValues, classes, jobTitles]);
+
 
     useEffect(() => {
         if (Array.isArray(filteredList)) {
@@ -117,7 +121,7 @@ export default function SalaryList() {
         {
             field: 'full_name',
             headerName: 'اسم الموظف',
-            width: 220,
+            width: 150,
             headerClassName: 'header-cell',
             cellClassName: 'data-cell',
         },
@@ -148,7 +152,7 @@ export default function SalaryList() {
         {
             field: 'actions',
             headerName: 'التفاصيل',
-            width: 150,
+            width: 170,
             headerClassName: 'header-cell',
             cellClassName: 'data-cell',
             renderCell: (params) => (
@@ -278,6 +282,7 @@ export default function SalaryList() {
                         filterPanelInputPlaceholder: 'قيمة الفلتر',
                     }}
                     sx={{
+                        width:'auto',
                         direction: "rtl",
                         '& .MuiDataGrid-cell': {
                             textAlign: 'right',

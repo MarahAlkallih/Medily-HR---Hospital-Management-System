@@ -2,9 +2,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageHeader from '../../../components/common/page-header/PageHeader';
+import useToast from "../../../components/hooks/useToast.jsx";
 
 const CreateAdvancedLoanPage = () => {
     const navigate = useNavigate();
+
+    const {} = useToast();
     const [formData, setFormData] = useState({
         employee: '',
         amount: '',
@@ -21,7 +24,6 @@ const CreateAdvancedLoanPage = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log('تم إرسال بيانات السلفة:', formData);
-        navigate('/loans');
     };
 
     return (

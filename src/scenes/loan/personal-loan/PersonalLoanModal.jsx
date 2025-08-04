@@ -92,22 +92,10 @@ const CreatePersonalLoanPage = () => {
     return (
         <div className="app-container">
             <div className="loan-main-content">
-                <PageHeader
-                    title="إضافة قرض شخصي جديد"
-                    icon="fas fa-file-contract"
-                    actions={
-                        <button
-                            className="btn btn-outline"
-                            onClick={() => navigate('/loans')}
-                            disabled={loading}
-                        >
-                            <i className="fas fa-arrow-left"></i> العودة
-                        </button>
-                    }
-                />
 
-                <div className="content-body">
-                    <div className="personal-loan-container">
+
+
+                    <div className=" ">
                         <div className="personal-loan-form-card">
                             <div className="personal-loan-card-header">
                                 <h2><i className="fas fa-info-circle"></i> معلومات القرض الشخصي</h2>
@@ -254,17 +242,10 @@ const CreatePersonalLoanPage = () => {
                                 </div>
 
                                 <div className="personal-loan-form-footer">
-                                    <button
-                                        type="button"
-                                        className="btn btn-outline"
-                                        onClick={() => navigate('/loans')}
-                                        disabled={loading}
-                                    >
-                                        إلغاء
-                                    </button>
+
                                     <button
                                         type="submit"
-                                        className="btn btn-primary"
+                                        className="btn btn-primary btn-sm"
                                         disabled={loading}
                                     >
                                         {loading ? (
@@ -292,7 +273,7 @@ const CreatePersonalLoanPage = () => {
                         {/*    </ul>*/}
                         {/*</div>*/}
                     </div>
-                </div>
+
             </div>
 
             {showEmployeeModal && (

@@ -6,7 +6,7 @@
 
 
 .page-title {
-    font-size: 1.8rem;
+
     font-weight: bold;
     margin-bottom: 1.5rem;
     color: #333;
@@ -54,7 +54,7 @@
     padding: 0.6rem 1rem;
     border: 1px solid #ccc;
     border-radius: 8px;
-    font-size: 1rem;
+
     min-width: 180px;
 }
 
@@ -145,6 +145,6 @@
 .loading-text {
     text-align: center;
     padding: 2rem;
-    font-size: 1.2rem;
+
     color: #666;
 }

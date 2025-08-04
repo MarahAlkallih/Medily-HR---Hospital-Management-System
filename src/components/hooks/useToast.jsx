@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 const useToast = () => {
     const notifySuccess = (message) => {
         toast.success(message, {
-            position: "top-right",
+            position: "top-left",
             autoClose: 2000,
             closeOnClick: true,
             pauseOnHover: true,
@@ -13,7 +13,7 @@ const useToast = () => {
 
     const notifyError = (message) => {
         toast.error(message, {
-            position: "top-right",
+            position: "top-left",
             autoClose: 2000,
             closeOnClick: true,
             pauseOnHover: true,
@@ -22,7 +22,7 @@ const useToast = () => {
 
     const notifyInfo = (message) => {
         toast.info(message, {
-            position: "top-center",
+            position: "top-left",
             autoClose: 2000,
             closeOnClick: true,
             pauseOnHover: true,

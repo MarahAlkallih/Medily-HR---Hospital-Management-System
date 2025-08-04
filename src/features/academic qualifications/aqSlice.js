@@ -50,6 +50,7 @@ const AQSlice = createSlice({
         resetStatus: (state) => {
             state.success = false;
             state.error = null;
+            state.loading=false;
         }
     },
     extraReducers: (builder) => {

@@ -7,6 +7,7 @@ import topbarConfig from "../../routes/topbarConfig.js";
 import Profile from "../profile/Profile.jsx";
 import { useDispatch } from "react-redux";
 import { setEmployeePage } from "../../features/employees/EmployeesPageSlice.js";
+
 const fillParams = (path, params) => {
     let result = path;
     for (const key in params) {
@@ -21,6 +22,9 @@ const Topbar = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const path = location.pathname;
+
+
+
  const getMatchedConfig = () => {
     for (const key in topbarConfig) {
         const pattern = new RegExp("^" + key.replace(/:\w+/g, "[^/]+") + "$");
@@ -38,6 +42,7 @@ const Topbar = () => {
         pattern: "",
     };
 };
+
 
 const config = getMatchedConfig();
     // const config = topbarConfig[path] ?? {

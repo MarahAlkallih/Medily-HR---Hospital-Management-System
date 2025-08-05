@@ -1,6 +1,7 @@
 // features/loan/loanSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import api from '../../../app/Api.js';
+import {handleApiError} from "../../../components/utils/handleApError.js";
 
 
 const initialState = {
@@ -78,24 +79,6 @@ export const updateLoan = createAsyncThunk(
 );
 
 
-const handleApiError = (error) => {
-
-    console.error('API Error:', error);
-
-
-    if (error.response) {
-
-        return error.response.data?.message ||
-            error.response.data?.error ||
-            `خطأ في الخادم: ${error.response.status}`;
-    } else if (error.request) {
-
-        return 'لا يوجد استجابة من الخادم';
-    } else {
-
-        return error.message || 'حدث خطأ غير متوقع';
-    }
-};
 
 const loanSlice = createSlice({
     name: 'loan',

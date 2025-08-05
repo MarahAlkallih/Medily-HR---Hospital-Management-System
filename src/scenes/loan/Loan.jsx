@@ -15,12 +15,12 @@ const Loan = () => {
     return (
         <div className="app-container">
             <div className="loan-main-content">
-                <div className="content-header">
-                    <h1 className="header-title">
-                        <i className="fas fa-hand-holding-usd"></i> نظام إدارة القروض
-                    </h1>
+                {/*<div className="content-header">*/}
+                {/*    <h1 className="header-title">*/}
+                {/*        <i className="fas fa-hand-holding-usd"></i> نظام إدارة القروض*/}
+                {/*    </h1>*/}
 
-                </div>
+                {/*</div>*/}
 
                 <div className="content-body">
                     <div className="dashboard-cards">

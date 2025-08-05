@@ -1,0 +1,233 @@
+/* src/pages/loans/CreateAdvancedLoanPage.css */
+.advanced-loan-container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(140, 128, 191, 0.15);
+    font-family: 'Cairo', 'Noto Kufi Arabic', sans-serif;
+}
+
+.advanced-loan-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(45deg, #8C80BF, #E38EE9);
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(140, 128, 191, 0.25);
+}
+
+.advanced-loan-title {
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.advanced-loan-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.advanced-loan-form-container {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid #f0f0f0;
+}
+
+.advanced-loan-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.advanced-loan-section {
+    padding: 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #8C80BF;
+}
+
+.advanced-loan-section-title {
+    color: #8C80BF;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px dashed #E38EE9;
+    font-size: 1.3rem;
+}
+
+.advanced-loan-group {
+    margin-bottom: 1.5rem;
+}
+
+.advanced-loan-label {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-weight: 600;
+    color: #555;
+    font-size: 1.05rem;
+}
+
+.advanced-loan-error {
+    color: #ff4d4f;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    background: #fff0f0;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.advanced-loan-selected-employee {
+    margin-top: 0.8rem;
+    padding: 0.8rem;
+    background: #f5f0ff;
+    border-radius: 8px;
+    border-left: 3px solid #8C80BF;
+    font-weight: 600;
+    color: #6a5acd;
+}
+
+.advanced-loan-info-box {
+    background: #f8f9ff;
+    border-left: 4px solid #4a6baf;
+}
+
+.advanced-loan-info-content {
+    color: #4a5568;
+    line-height: 1.8;
+}
+
+.advanced-loan-info-content p {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.advanced-loan-info-content i {
+    color: #4a6baf;
+    font-size: 1.2rem;
+    margin-top: 0.2rem;
+}
+
+.advanced-loan-info-list {
+    padding-left: 1.5rem;
+    margin-top: 1rem;
+}
+
+.advanced-loan-info-list li {
+    margin-bottom: 0.8rem;
+    position: relative;
+}
+
+.advanced-loan-info-list li:before {
+    content: "•";
+    color: #8C80BF;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+    font-size: 1.2rem;
+}
+
+.advanced-loan-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.2rem;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.advanced-loan-btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.05rem;
+    border: none;
+}
+
+.advanced-loan-btn-primary {
+    background: linear-gradient(45deg, #8C80BF, #E38EE9);
+    color: white;
+    box-shadow: 0 4px 15px rgba(140, 128, 191, 0.3);
+}
+
+.advanced-loan-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(45deg, #7b6db0, #d872df);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(140, 128, 191, 0.4);
+}
+
+.advanced-loan-btn-primary:disabled {
+    background: #c0c0c0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+.advanced-loan-btn-secondary {
+    background: #f5f5f5;
+    color: #555;
+    border: 1px solid #e0e0e0;
+}
+
+.advanced-loan-btn-secondary:hover {
+    background: #eaeaea;
+    border-color: #d0d0d0;
+}
+
+.advanced-loan-spinner {
+    display: inline-block;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 0.2em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: advanced-loan-spin 0.75s linear infinite;
+}
+
+@keyframes advanced-loan-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    .advanced-loan-container {
+        padding: 1.2rem;
+        margin: 1rem;
+    }
+
+    .advanced-loan-form-container {
+        padding: 1.2rem;
+    }
+
+    .advanced-loan-section {
+        padding: 1rem;
+    }
+
+    .advanced-loan-actions {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .advanced-loan-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

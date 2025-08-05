@@ -27,8 +27,18 @@ export default function RolesPage() {
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [deleteTargetId, setDeleteTargetId] = useState(null);
     const [operationType, setOperationType] = useState(null);
+    const [permissionsModalOpen, setPermissionsModalOpen] = useState(false); // تم التعديل هنا
     const [selectedRole, setSelectedRole] = useState(null);
-    const [openModal, setOpenModal] = useState(false);
+
+    const [modalOpen, setModalOpen] = useState(false);
+    const [selectedRoleId, setSelectedRoleId] = useState(null);
+    const [selectedRoleName, setSelectedRoleName] = useState('');
+
+    const handleEditPermissions = (role) => {
+        setSelectedRoleId(role.id);
+        setSelectedRoleName(role.name);
+        setModalOpen(true);
+    };
 
     useEffect(() => {
         dispatch(getRoles());
@@ -44,12 +54,11 @@ export default function RolesPage() {
 
     const handleOpenPermissionsModal = (role) => {
         setSelectedRole(role);
-        setOperationType(null);
-        setOpenModal(true);
+        setPermissionsModalOpen(true); // تم التعديل هنا
     };
 
-    const handleCloseModal = () => {
-        setOpenModal(false);
+    const handleClosePermissionsModal = () => {
+        setPermissionsModalOpen(false); // تم التعديل هنا
     };
 
     const handleSubmitRole = async () => {
@@ -178,14 +187,13 @@ export default function RolesPage() {
                 setName={setName}
             />
 
-            {selectedRole && (
-                <PermissionsModal
-                    open={openModal}
-                    onClose={handleCloseModal}
-                    roleName={selectedRole.name}
-                    id={selectedRole.id}
-                />
-            )}
+            {/* تم التعديل هنا - استخدام حالة منفصلة لفتح النافذة */}
+            <PermissionsModal
+                open={modalOpen}
+                onClose={handleClosePermissionsModal}
+                roleName={selectedRole?.name || ''}
+                id={selectedRole?.id || null}
+            />
         </div>
     );
 }

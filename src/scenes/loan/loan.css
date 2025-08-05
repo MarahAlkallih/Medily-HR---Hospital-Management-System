@@ -75,7 +75,6 @@
     justify-content: center;
     flex: 1;
     padding: 25px;
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 25px;
@@ -133,7 +132,7 @@
     background: white;
     border-radius: 16px;
     box-shadow: var(--shadow);
-    overflow: hidden;
+    overflow: visible;
 }
 
 .section-header {

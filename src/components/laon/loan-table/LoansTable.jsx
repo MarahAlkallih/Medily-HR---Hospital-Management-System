@@ -7,14 +7,19 @@ import {
     selectLoansStatus,
     selectLoansError
 } from '../../../features/loan/crud/LoanSlice';
-import {useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import {getErrorMessage} from "../../utils/errorMessage.js";
 
 const LoansTable = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+
     const loans = useSelector(selectAllLoans);
     const status = useSelector(selectLoansStatus);
     const error = useSelector(selectLoansError);
+
+
+    const displayedLoans = Array.isArray(loans) ? loans : [];
 
     useEffect(() => {
         if (status === 'idle') {
@@ -35,9 +40,9 @@ const LoansTable = () => {
         }
     };
 
-    const onViewLoan = (id) =>{
+    const onViewLoan = (id) => {
         navigate(`/loans/view/${id}`);
-    }
+    };
 
     if (status === 'loading') {
         return (
@@ -51,7 +56,7 @@ const LoansTable = () => {
         return (
             <div className="error-container">
                 <h3>حدث خطأ في تحميل البيانات</h3>
-                <p>{error || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
+                <p>{getErrorMessage(error)  || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
                 <button
                     onClick={() => dispatch(fetchAllLoans())}
                     className="retry-button"
@@ -62,7 +67,7 @@ const LoansTable = () => {
         );
     }
 
-    if (!loans || loans.length === 0) {
+    if (displayedLoans.length === 0) {
         return (
             <div className="empty-state">
                 <p>لا توجد قروض مسجلة حالياً.</p>
@@ -85,7 +90,7 @@ const LoansTable = () => {
                 </tr>
                 </thead>
                 <tbody>
-                {!!loans?  loans?.map((loan) => {
+                {displayedLoans.map((loan) => {
                     const statusStyle = getStatusStyle(loan.status);
 
                     return (
@@ -113,9 +118,7 @@ const LoansTable = () => {
                             </td>
                         </tr>
                     );
-                }):(
-                    <p>لا توجد بيانات</p>
-                )}
+                })}
                 </tbody>
             </table>
         </div>

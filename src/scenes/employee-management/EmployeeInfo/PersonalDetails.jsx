@@ -34,7 +34,9 @@ const PersonalDetails = ({ details }) => {
     "الوضع العائلي": "family_situation",
     "المسمى الوظيفي": "job_title_id",
     "الشهادة": "ce_id",
-    "التخصص الفرعي": "subs_id",
+    "التخصص": "sb_id",
+    "التخصص الفرعي" : "subs_id",
+  
   };
 
   const numericFields = [
@@ -130,6 +132,9 @@ const handleModalClose = () => {
     ["الوضع العائلي", details.family_situation],
     ["الفئة", details.class.name],
     ["المسمى الوظيفي", details.jobTitle.name],
+    ["الشهادة", details.Certificate.name],
+    ["التخصص", details.Specialization.name],
+    ["التخصص الفرعي", details.Subspecialty.name],
   ];
 
   return (

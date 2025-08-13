@@ -1,0 +1,29 @@
+
+.pen-container {
+  direction: rtl; 
+  padding: 16px;
+  border-radius: 8px;
+ height: 100vh;
+}
+.pen-header{
+    display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add-pen {
+  font-family: 'Cairo', sans-serif;
+  background-color: #e74c3c; 
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-pen:hover {
+  background-color: #c0392b; 
+}

@@ -24,7 +24,9 @@ const SalaryModsDetails = () => {
     console.log(salaryMods)
   }, [dispatch, id]);
   const handleOpenAddForm = () => {
-    setAddMod(true);
+    console.log("clicked"); 
+  setAddMod(true);
+  console.log("addMod after set:", true);
   }
   const combienedMods = [
     ...(allMods?.employee_mods || []),

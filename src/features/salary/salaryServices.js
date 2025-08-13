@@ -11,6 +11,7 @@ export const fetchSalaries = async (filters) => {
     console.log(response.data,params.toString());
     return response.data;
 };
+
 export const fetchSalaryDetails = async (id) => {
     const response = await api.get(`/salaries/${id}`);
     console.log(response.data);

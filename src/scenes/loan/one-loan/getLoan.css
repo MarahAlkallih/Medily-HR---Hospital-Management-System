@@ -30,7 +30,7 @@
 }
 
 .header-title h1 {
-    font-size: 28px;
+
     color: var(--purble);
     font-weight: 700;
 }
@@ -44,7 +44,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+
 }
 
 .action-buttons {
@@ -62,7 +62,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 16px;
+
     box-shadow: var(--shadow);
 }
 
@@ -121,14 +121,14 @@
 }
 
 .card-title h2 {
-    font-size: 20px;
+
     color: var(--purble);
     font-weight: 700;
 }
 
 .card-title svg {
     color: var(--lelac-color);
-    font-size: 20px;
+
 }
 
 .info-grid {
@@ -143,7 +143,7 @@
 }
 
 .info-label {
-    font-size: 14px;
+
     color: #666;
     margin-bottom: 5px;
     display: flex;
@@ -152,7 +152,7 @@
 }
 
 .info-value {
-    font-size: 18px;
+
     font-weight: 600;
     color: #444;
     padding: 8px 0;
@@ -160,14 +160,14 @@
 
 .info-value.important {
     color: var(--purble);
-    font-size: 22px;
+
 }
 
 .info-value.status {
     display: inline-block;
     padding: 6px 15px;
     border-radius: 20px;
-    font-size: 16px;
+
     font-weight: 500;
 }
 
@@ -185,7 +185,7 @@
     display: inline-block;
     padding: 6px 15px;
     border-radius: 20px;
-    font-size: 16px;
+
     font-weight: 500;
 }
 
@@ -208,7 +208,7 @@
 }
 
 .timeline-title h3 {
-    font-size: 18px;
+
     color: var(--purble);
 }
 
@@ -260,13 +260,13 @@
 
 .step-label {
     text-align: center;
-    font-size: 14px;
+
     color: #666;
     max-width: 100px;
 }
 
 .step-date {
-    font-size: 12px;
+
     color: #999;
     margin-top: 5px;
 }
@@ -296,7 +296,7 @@
 }
 
 .doc-icon {
-    font-size: 18px;
+
 }
 
 .pdf {
@@ -313,7 +313,7 @@
     border: none;
     color: var(--purble);
     cursor: pointer;
-    font-size: 16px;
+
 }
 
 .loan-footer {
@@ -324,7 +324,7 @@
     margin-top: 20px;
     border-top: 1px solid #e0e0ff;
     color: #777;
-    font-size: 14px;
+
 }
 
 .document-actions {
@@ -392,14 +392,12 @@
 }
 
 .spinner-icon {
-    font-size: 60px;
     color: var(--purble);
     animation: spin 1.5s linear infinite;
     margin-bottom: 20px;
 }
 
 .error-icon, .no-data-icon {
-    font-size: 60px;
     color: #e74c3c;
     margin-bottom: 20px;
 }
@@ -412,7 +410,6 @@
 .error-container p {
     margin-bottom: 25px;
     color: #666;
-    font-size: 18px;
 }
 
 .status-rejected {
@@ -433,4 +430,143 @@
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
+}
+
+
+.payments-table-container {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.payments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.payments-table th {
+  background-color: #f0f0ff;
+  padding: 12px 15px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--purble);
+}
+
+.payments-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e0e0ff;
+  text-align: center;
+}
+
+.payments-table tr:hover {
+  background-color: #f8f9ff;
+}
+
+.payments-table .important {
+  color: var(--purble);
+  font-weight: 600;
+}
+
+.payments-table .status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.9em;
+}
+
+.payments-table .status-paid {
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #27ae60;
+}
+
+.payments-table .no-payments {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+}
+
+
+.timeline-steps {
+  justify-content: space-around;
+}
+
+.timeline-step {
+  width: 33%;
+}
+
+
+.status-pending {
+  background-color: rgba(52, 152, 219, 0.15);
+  color: #2980b9;
+}
+
+/* src/components/getLoan.css */
+/* ... الأكواد السابقة ... */
+
+/* تحسين تنسيق الأرقام */
+.info-value.important {
+  font-weight: 700;
+  color: var(--purble);
+}
+
+/* تحسين تنسيق جدول المدفوعات */
+.payments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 0.95em;
+}
+
+.payments-table th, 
+.payments-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0ff;
+}
+
+.payments-table th {
+  background-color: #f0f0ff;
+  font-weight: 600;
+  color: var(--purble);
+}
+
+.payments-table tr:hover {
+  background-color: #f8f9ff;
+}
+
+.payments-table .no-payments {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+}
+
+
+.status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.status-pending {
+  background-color: rgba(52, 152, 219, 0.15);
+  color: #2980b9;
+}
+
+.status-paid {
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #27ae60;
+}
+
+
+.info-grid {
+  gap: 15px;
+}
+
+
+.step-date, .info-value {
+  font-size: 0.9em;
 }

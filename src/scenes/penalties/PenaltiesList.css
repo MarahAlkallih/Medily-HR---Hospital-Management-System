@@ -1,23 +1,23 @@
-.list{
+.penalties-list{
     direction: rtl;
     margin: 20px;
     
 }
-.table{
+.penalties-table{
   width: 100%;
   border-collapse: collapse;
   
   background-color: #fff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
-.table tr th{
+.penalties-table tr th{
   font-family: 'Cairo', sans-serif;
 }
-.filtered{
+.penalties-filtered{
   margin: 10px;
   
 }
-.filtered input{
+.penalties-filtered input{
   margin: 20px;
   height: 40px;
   padding: 5px;

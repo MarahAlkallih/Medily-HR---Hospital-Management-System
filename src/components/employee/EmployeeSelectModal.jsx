@@ -1,124 +1,61 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchEmp, setPage } from '../../features/employees/EmpSlice.js';
-import { createPortal } from "react-dom";
+// components/employees/EmployeeSelect.jsx
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import AsyncSelectPaginate from '../common/select/AsyncSelectPaginate.jsx';
+import { fetchEmp } from '../../features/employees/EmpSlice.js';
 
-const EmployeeSelectModal = ({ onClose, onSelect }) => {
+const EmployeeSelect = ({ onSelect, disabled, error }) => {
+    const [selectedEmployee, setSelectedEmployee] = useState(null);
     const dispatch = useDispatch();
-    const { data, pagination, loading } = useSelector(state => state.employees);
-    const [search, setSearch] = useState('');
-    const [isMounted, setIsMounted] = useState(false);
 
-    useEffect(() => {
-        setIsMounted(true);
-        return () => setIsMounted(false);
-    }, []);
+    const loadEmployees = async (inputValue = '', page = 1) => {
+        try {
+            const limit = 10;
+            const action = await dispatch(fetchEmp({ search: inputValue, page, limit }));
+            const result = action.payload;
 
-    useEffect(() => {
-        if (isMounted) {
-            dispatch(fetchEmp({ page: pagination.currentPage, limit: 5, search }));
+            return {
+                data: (result.data || []).map(emp => ({
+                    ...emp,
+                    label: emp.full_name,
+                    value: emp.id,
+                })),
+                hasMore: result.totalPages && page < result.totalPages,
+            };
+        } catch (error) {
+            console.error('فشل تحميل الموظفين:', error);
+            return {
+                data: [],
+                hasMore: false,
+            };
         }
-    }, [dispatch, pagination.currentPage, search, isMounted]);
-
-    const handleSelect = (employee) => {
-        onSelect(employee);
-        onClose();
     };
 
-    if (!isMounted) return null;
+    const handleChange = (employee) => {
+        setSelectedEmployee(employee);
+        onSelect(employee);
+    };
 
-    return createPortal((
-        <div className="modal-overlay">
-            <div className="modal-content">
-                <div className="modal-header">
-                    <h2><i className="fas fa-users"></i> اختيار موظف</h2>
-                    <button
-                        className="close-btn"
-                        onClick={onClose}
-                        aria-label="إغلاق"
-                    >
-                        <i className="fas fa-times"></i>
-                    </button>
+    return (
+        <AsyncSelectPaginate
+            value={selectedEmployee}
+            onChange={handleChange}
+            loadOptions={loadEmployees}
+            placeholder="اختر موظفاً..."
+            isDisabled={disabled}
+            error={error}
+            renderOption={(e) => (
+                <div>
+                    <strong>{e.full_name}</strong>
+                    <div style={{ fontSize: '0.8em', color: '#666' }}>{e.jobTitle?.name}</div>
+                    <div style={{ fontSize: '0.8em', color: '#666' }}>{e.national_number}</div>
                 </div>
-
-                <div className="search-container">
-                    <div className="input-group">
-                        <input
-                            type="text"
-                            placeholder="ابحث باسم الموظف..."
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            className="form-control"
-                        />
-                        <div className="input-group-append">
-                            <span className="input-group-text">
-                                <i className="fas fa-search"></i>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                {loading ? (
-                    <div className="loading-container">
-                        <i className="fas fa-spinner fa-spin fa-2x"></i>
-                        <p>جاري التحميل...</p>
-                    </div>
-                ) : (
-                    <div className="table-responsive">
-                        <table className="table table-hover">
-                            <thead className="thead-light">
-                            <tr>
-                                <th>الاسم</th>
-                                <th>المسمى الوظيفي</th>
-                                <th>العمليات</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            {data.map(emp => (
-                                <tr key={emp.id}>
-                                    <td>{emp.name}</td>
-                                    <td>{emp.position}</td>
-                                    <td>
-                                        <button
-                                            className="btn btn-sm btn-outline-primary"
-                                            onClick={() => handleSelect(emp)}
-                                        >
-                                            <i className="fas fa-check"></i> اختيار
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
-
-                <div className="pagination d-flex justify-content-between align-items-center">
-                    <button
-                        className="btn btn-outline-secondary"
-                        disabled={pagination.currentPage === 1}
-                        onClick={() => dispatch(setPage(pagination.currentPage - 1))}
-                    >
-                        <i className="fas fa-chevron-right"></i> السابق
-                    </button>
-                    <span>صفحة {pagination.currentPage} من {pagination.totalPages}</span>
-                    <button
-                        className="btn btn-outline-secondary"
-                        disabled={pagination.currentPage >= pagination.totalPages}
-                        onClick={() => dispatch(setPage(pagination.currentPage + 1))}
-                    >
-                        التالي <i className="fas fa-chevron-left"></i>
-                    </button>
-                </div>
-
-                <div className="modal-footer">
-                    <button onClick={onClose} className="btn btn-secondary">
-                        <i className="fas fa-times"></i> إغلاق
-                    </button>
-                </div>
-            </div>
-        </div>
-    ), document.body);
+            )}
+            noOptionsMessage={({ inputValue }) =>
+                inputValue ? 'لم يتم العثور على موظفين' : 'ابدأ بالكتابة للبحث'
+            }
+        />
+    );
 };
 
-export default EmployeeSelectModal;
+export default EmployeeSelect;

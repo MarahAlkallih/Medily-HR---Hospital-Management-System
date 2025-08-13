@@ -1,134 +1,119 @@
-// src/pages/loans/CreateAdvancedLoanPage.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import PageHeader from '../../../components/common/page-header/PageHeader';
+import { useDispatch } from 'react-redux';
+import { createAdvancedLoan } from '../../../features/loan/crud/LoanSlice.js';
+import useToast from "../../../components/hooks/useToast.jsx";
+import EmployeeSelect from "../../../components/employee/EmployeeSelectModal.jsx";
+import './CreateAdvancedLoanPage.css';
+import { getErrorMessage } from "../../../components/utils/errorMessage.js";
 
 const CreateAdvancedLoanPage = () => {
-    const navigate = useNavigate();
-    const [formData, setFormData] = useState({
-        employee: '',
-        amount: '',
-        reason: '',
-        disbursementDate: '',
-        repaymentDate: ''
-    });
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { notifySuccess, notifyError, notifyInfo } = useToast();
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-    };
+  const [loading, setLoading] = useState(false);
+  const [formErrors, setFormErrors] = useState({});
+  const [formData, setFormData] = useState({
+    employee_id: '',
+    employee_name: ''
+  });
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log('تم إرسال بيانات السلفة:', formData);
-        navigate('/loans');
-    };
+  const handleEmployeeSelect = (employee) => {
+    setFormData(prev => ({
+      ...prev,
+      employee_id: employee.id,
+      employee_name: employee.full_name
+    }));
+  };
 
-    return (
-        <div className="app-container">
-            <div className="loan-main-content">
-                <PageHeader
-                    title="إضافة سلفة جديدة"
-                    icon="fas fa-file-invoice-dollar"
-                    actions={
-                        <button
-                            className="btn btn-outline"
-                            onClick={() => navigate('/loans')}
-                        >
-                            <i className="fas fa-arrow-left"></i> العودة
-                        </button>
-                    }
-                />
+  const validateForm = () => {
+    const errors = {};
+    if (!formData.employee_id) {
+      errors.employee_id = 'يجب اختيار موظف';
+    }
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
 
-                <div className="content-body">
-                    <form onSubmit={handleSubmit} className="loan-form">
-                        <div className="form-row">
-                            <div className="form-group">
-                                <label className="form-label">الموظف</label>
-                                <select
-                                    className="form-control"
-                                    name="employee"
-                                    value={formData.employee}
-                                    onChange={handleChange}
-                                    required
-                                >
-                                    <option value="">اختر الموظف</option>
-                                    <option value="1">محمد أحمد</option>
-                                    <option value="2">سارة خالد</option>
-                                    <option value="3">علي حسن</option>
-                                </select>
-                            </div>
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-                            <div className="form-group">
-                                <label className="form-label">المبلغ (ليرة سورية)</label>
-                                <input
-                                    type="number"
-                                    className="form-control"
-                                    placeholder="أدخل المبلغ"
-                                    name="amount"
-                                    value={formData.amount}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-                        </div>
+    if (!validateForm()) {
+      notifyInfo('يرجى اختيار موظف');
+      return;
+    }
 
-                        <div className="form-group">
-                            <label className="form-label">سبب السلفة</label>
-                            <textarea
-                                className="form-control"
-                                rows="3"
-                                placeholder="وصف الغرض من السلفة"
-                                name="reason"
-                                value={formData.reason}
-                                onChange={handleChange}
-                                required
-                            ></textarea>
-                        </div>
+    setLoading(true);
 
-                        <div className="form-row">
-                            <div className="form-group">
-                                <label className="form-label">تاريخ الصرف المتوقع</label>
-                                <input
-                                    type="date"
-                                    className="form-control"
-                                    name="disbursementDate"
-                                    value={formData.disbursementDate}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
+    try {
+      await dispatch(createAdvancedLoan({ employee_id: formData.employee_id })).unwrap();
+      notifySuccess('تم إنشاء السلفة بنجاح');
+      navigate('/loans');
+    } catch (error) {
+      // عرض تفاصيل الخطأ للمستخدم
+      notifyError(getErrorMessage(error) || 'حدث خطأ أثناء إنشاء السلفة');
+      console.error("تفاصيل الخطأ:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-                            <div className="form-group">
-                                <label className="form-label">تاريخ الاسترداد المتوقع</label>
-                                <input
-                                    type="date"
-                                    className="form-control"
-                                    name="repaymentDate"
-                                    value={formData.repaymentDate}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-                        </div>
-
-                        <div className="form-footer">
-                            <button
-                                type="button"
-                                className="btn btn-outline"
-                                onClick={() => navigate('/loans')}
-                            >
-                                إلغاء
-                            </button>
-                            <button type="submit" className="btn btn-primary">
-                                <i className="fas fa-save"></i> حفظ السلفة
-                            </button>
-                        </div>
-                    </form>
+  return (
+    <div className="advanced-loan-container">
+      <div className="advanced-loan-form-container">
+        <form onSubmit={handleSubmit} className="advanced-loan-form">
+          <div className="advanced-loan-section">
+            <h3 className="advanced-loan-section-title">تفاصيل الموظف</h3>
+            <div className="advanced-loan-group">
+              <label className="advanced-loan-label">الموظف</label>
+              <EmployeeSelect
+                onSelect={handleEmployeeSelect}
+                disabled={loading}
+                error={formErrors.employee_id}
+              />
+              {formErrors.employee_id && (
+                <div className="advanced-loan-error">{formErrors.employee_id}</div>
+              )}
+              {formData.employee_name && (
+                <div className="advanced-loan-selected-employee">
+                  <span>تم اختيار: </span>
+                  <strong>{formData.employee_name}</strong>
                 </div>
+              )}
             </div>
-        </div>
-    );
-};
+          </div>
+
+          <div className="advanced-loan-actions">
+            <button
+              type="button"
+              className="advanced-loan-btn advanced-loan-btn-secondary"
+              onClick={() => navigate('/loans')}
+              disabled={loading}
+            >
+              إلغاء
+            </button>
+            <button
+              type="submit"
+              className="advanced-loan-btn advanced-loan-btn-primary"
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <span className="advanced-loan-spinner"></span>
+                  جاري إنشاء السلفة...
+                </>
+              ) : (
+                <>
+                  <i className="fas fa-file-invoice-dollar"></i> إنشاء السلفة
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};  
 
 export default CreateAdvancedLoanPage;

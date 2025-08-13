@@ -43,6 +43,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import CreatePersonalLoanPage from "./scenes/loan/personal-loan/PersonalLoanModal.jsx";
 import CreateAdvancedLoanPage from "./scenes/loan/advanced-loan/CreateAdvancedLoan.jsx";
 import GetLoan from "./scenes/loan/one-loan/getLoan.jsx";
+import { OneAdmin } from './scenes/Admins/OneAdmin/OneAdmin.jsx';
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -111,7 +112,7 @@ function App() {
                     <Route path="edit/:id" element={<EditSalaryMod modType="allowance" />} />
                     <Route path="view/:id" element={<SalaryModView modType="allowance" />} />
                 </Route>
-                //---penalties
+                {/*//---penalties*/}
 
                              <Route path="penalties">
                     <Route index element={<Navigate to="list" />} />
@@ -135,7 +136,7 @@ function App() {
                 <Route path="procedures">
                     <Route index element={<Navigate to={"job-titles"} />} />
                     <Route path="job-titles" element={<JobTitlesPage />} />
-                    <Route path="roles" element={<RolesPage />} />
+
                     <Route path={"classes"} element={<ClassesPage />} />
                     <Route path={"academic-qualification"} element={<QualificationsPage />} />
                 </Route>
@@ -145,6 +146,8 @@ function App() {
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<ViewAdmins />} />
                     <Route path="add" element={<AddAdmins />} />
+                    <Route path="roles" element={<RolesPage />} />
+                    <Route path="list/view/:id" element={<OneAdmin />} />
                 </Route>
 
 

@@ -24,20 +24,20 @@ const handleSubmit = (e) => {
     dispatch(createPen(penaltyForm));
 };
 
-useEffect(() => {
-    if (success) {
-        toast.success("تمت الإضافة بنجاح");
-        dispatch(resetStatus());
-        setPenaltyForm({
-            type:"",
-            value:null
-        })
-    }
-    if (error) {
-        toast.error(error);
-        dispatch(resetStatus());
-    }
-}, [success, error, dispatch]);
+// useEffect(() => {
+//     if (success) {
+//         toast.success("تمت الإضافة بنجاح");
+//         dispatch(resetStatus());
+//         setPenaltyForm({
+//             type:"",
+//             value:null
+//         })
+//     }
+//     if (error) {
+//         toast.error(error);
+//         dispatch(resetStatus());
+//     }
+// }, [success, error, dispatch]);
 
 
     return (

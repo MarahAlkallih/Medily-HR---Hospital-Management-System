@@ -232,7 +232,7 @@ export default function EmployeeSalaryCalculation() {
                                                     <div className="employee-name">{emp.first_name} {emp.last_name}</div>
                                                     <div className="employee-details">
                                                         <span className="employee-number">
-                                                            <i className="fas fa-id-card"></i> رقم الموظف: {emp.employee_number || 'غير محدد'}
+                                                            <i className="fas fa-id-card"></i> رقم الموظف: {emp.id || 'غير محدد'}
                                                         </span>
                                                         {emp.job_title && (
                                                             <span className="employee-job">

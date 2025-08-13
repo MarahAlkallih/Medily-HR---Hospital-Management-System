@@ -41,12 +41,7 @@ const PersonalDetails = ({ details }) => {
 };
 
 const numericFields = [ "current_gross_salary", "ce_id", "class_id", "job_title_id", "subs_id"];
-useEffect(() => {
-  if (success) {
-    toast.success("تم تعديل البيانات بنجاح");
-     dispatch(resetSuccess());
-  }
-}, [success,dispatch]);
+
 const handleSave = (label, newValue) => {
   const field = fieldMap[label];
 
@@ -67,6 +62,7 @@ const handleSave = (label, newValue) => {
     .unwrap()
     .then(() => {
         dispatch(fetchByID(details.id));
+      toast.success("تم تعديل البيانات بنجاح");
       handleModalClose();
     })
     .catch((error) => {

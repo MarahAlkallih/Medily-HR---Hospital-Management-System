@@ -1,10 +1,11 @@
-.modal-overlay {
+.add-mod-modal-overlay {
   position: fixed;
   top: 0;
   right: 0;
   left: 0;
   bottom: 0;
   background-color: rgba(0, 0, 0, 0.5);
+
   z-index: 9999;
   display: flex;
   justify-content: center;
@@ -12,25 +13,32 @@
 
 }
 
-.modal-content {
+.add-mod-modal-overlay-closed{
+  display: none;
+}
+
+.add-mod-modal-content {
+  background: var('white');
   margin-right: 12px;
   border-radius: 12px;
   width: 400px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  justify-content: center;
+  text-align: center;
 }
 
-.modal-content h3 {
+.add-mod-modal-content h3 {
   margin-bottom: 16px;
 }
 
-.modal-content form>div {
+.add-mod-modal-content form>div {
   margin-bottom: 12px;
   margin-right: 12px;
 }
 
 
 
-.modal-content .modal-content select {
+.add-mod-modal-content .add-mod-modal-content select {
   width: 100%;
 
   border-radius: 6px;
@@ -38,11 +46,13 @@
   font-family: 'Cairo', sans-serif;
 }
 
-.modal-actions {
+.add-mod-modal-actions {
   display: flex;
   gap: 10px;
+  justify-content: center;
 }
-.modal-actions .butn{
+
+.add-mod-modal-actions .add-mod-butn{
   background-color: #E38EE9;
   font-family:  'Cairo', sans-serif;
   border-radius : 10px ;

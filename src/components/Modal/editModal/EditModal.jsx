@@ -11,8 +11,8 @@ const EditModal = ({ field, value, onClose, onSave }) => {
   };
 
   return (
-    <div className="modal-backdrop">
-      <div className="modal-content">
+    <div className="edit-emp-modal-backdrop">
+      <div className="edit-emp-modal-content">
         <h3>تعديل {field}</h3>
         <form onSubmit={handleSubmit}>
           <input
@@ -20,9 +20,9 @@ const EditModal = ({ field, value, onClose, onSave }) => {
             value={newValue}
             onChange={(e) => setNewValue(e.target.value)}
           />
-          <div className="modal-buttons">
-            <button type="submit" className="text">حفظ</button>
-            <button type="button" className="text" onClick={onClose}>إلغاء</button>
+          <div className="edit-emp-modal-buttons">
+            <button type="submit" className="edit-emp-button">حفظ</button>
+            <button type="button" className="edit-emp-button-cancel" onClick={onClose}>إلغاء</button>
           </div>
         </form>
       </div>

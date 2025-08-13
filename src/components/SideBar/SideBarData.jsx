@@ -47,11 +47,11 @@ export const getSideBarData = () => {
       icon: <img src={proceduresIcon} height={30} width={30} alt="الإجراءات" />,
       link: "/procedures",
     },
-      {
-      title: "العقوبات",
-      icon: <Ban height={20} width={20} alt="العقوبات" />,
-      link: "/penalties",
-    },
+    //   {
+    //   title: "العقوبات",
+    //   icon: <Ban height={20} width={20} alt="العقوبات" />,
+    //   link: "/penalties",
+    // },
 
   ];
 

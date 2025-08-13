@@ -39,10 +39,10 @@ const DisplayDetails = () => {
             <div className="employee-details-content">
               <SalaryModsDetails />
             </div>
-          );
-        case 'benefits':
-          return (
-            <div className="content">
+        );
+      case 'benefits':
+        return (
+            <div className="employee-details-content">
               <p>محتوى المستحقات الخاصة</p>
             </div>
         );

@@ -15,10 +15,12 @@
 }
 .filtered{
   margin: 10px;
+  
 }
 .filtered input{
   margin: 20px;
   height: 40px;
   padding: 5px;
   border-radius: 5px;
+  direction: rtl;
 }

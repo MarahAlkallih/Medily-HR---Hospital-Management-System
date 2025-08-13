@@ -7,6 +7,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import ConfirmModal from "../../components/global/ConfirmModal";
 import EditPen from "../../components/Modal/EditPen";
+import "./PenaltiesList.css";
 const PenaltiesList = () => {
     const dispatch = useDispatch();
     const { penalties, loading, error, success } = useSelector(state => state.penalties);
@@ -23,19 +24,19 @@ const PenaltiesList = () => {
         pen.type.toLowerCase().includes(filterText.toLowerCase()) &&
         (filterValue === "" || pen.value.toString().includes(filterValue))
     );
-    useEffect(() => {
-        dispatch(fetchAllPen());
-    }, [dispatch]);
+    // useEffect(() => {
+    //     dispatch(fetchAllPen());
+    // }, [dispatch]);
 
-    useEffect(() => {
-        if (success) {
-            toast.success("تم التحميل بنجاح");
-            dispatch(resetStatus());
-        } else if (error) {
-            toast.error(error);
-            dispatch(resetStatus());
-        }
-    }, [success, error, dispatch]);
+    // useEffect(() => {
+    //     if (success) {
+    //         toast.success("تم التحميل بنجاح");
+    //         dispatch(resetStatus());
+    //     } else if (error) {
+    //         toast.error(error);
+    //         dispatch(resetStatus());
+    //     }
+    // }, [success, error, dispatch]);
   const handleDelet = async ({ penaltyID }) => {
     try {
         const result = await dispatch(deletePen(penaltyID));

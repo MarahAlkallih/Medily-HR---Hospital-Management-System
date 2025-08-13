@@ -75,7 +75,6 @@ useEffect(() => {
       </h4>
       {loading && <p style={{ alignItems: "center", fontFamily: "Cairo, sans-serif;" }}>جاري التحميل</p>}
       {error && <h2 style={{ color: "red" }}>{error}</h2>}
-      {addMod && <AddModModal empId={id} onClose={() => setAddMod(false)} />}
       {success && (
         <div>
           {combienedMods.length === 0 ? (<p>لا يوجد بينات لعرضها</p>) :
@@ -252,6 +251,8 @@ useEffect(() => {
       onConfirm={() => handleDelet(modToDelete)}
       onCancel={() => setModToDelete(null)}
     />
+      <AddModModal isOpen={addMod} empId={id} onClose={() => setAddMod(false)} />
+
 
 
     </div>

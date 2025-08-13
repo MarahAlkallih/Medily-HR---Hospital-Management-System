@@ -7,7 +7,7 @@ import { addMods,getAllMods,resetStatus } from "../../../features/employees/Sala
 import { useParams } from "react-router-dom";
 
 import { toast } from "react-toastify";
-const AddModModal = ({ onClose,empId }) => {
+const AddModModal = ({ onClose,empId,isOpen }) => {
   const dispatch = useDispatch();
   const [modType, setModType] = useState(""); 
   const [selectedMod, setSelectedMod] = useState(""); 
@@ -50,8 +50,8 @@ useEffect(() => {
 
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
+    <div className={isOpen?"add-mod-modal-overlay":"add-mod-modal-overlay-closed"}>
+      <div className="add-mod-modal-content" style={{background:"white"}}>
         <h3>إضافة محدد جديد</h3>
         <form>
           <SelectorField
@@ -72,9 +72,9 @@ useEffect(() => {
             options={modOptions}
           />
 
-          <div className="modal-actions">
-            <button type="submit" className="butn" onClick={handleSubmit}>حفظ</button>
-            <button type="button" className ="butn"
+          <div className="add-mod-modal-actions">
+            <button type="submit" className="add-mod-butn" onClick={handleSubmit}>حفظ</button>
+            <button type="button" className ="add-mod-butn"
             onClick={onClose}>
               إلغاء
             </button>

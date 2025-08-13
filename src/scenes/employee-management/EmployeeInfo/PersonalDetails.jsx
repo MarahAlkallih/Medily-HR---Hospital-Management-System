@@ -61,12 +61,10 @@ useEffect(() => {
 }, [dispatch]);
 
 
-useEffect(() => {
-  if (success) {
-    toast.success("تم تعديل البيانات بنجاح");
-    dispatch(resetSuccess());
-  }
-}, [success, dispatch]);
+const numericFields = [ "current_gross_salary", "ce_id", "class_id", "job_title_id", "subs_id"];
+
+const handleSave = (label, newValue) => {
+  const field = fieldMap[label];
 
   const handleEditClick = (label, value) => {
     let actualValue = value;
@@ -83,10 +81,18 @@ useEffect(() => {
     setEditingValue(actualValue);
   };
 
-const handleModalClose = () => {
-  setEditingField(null);
-  setEditingValue("");
-  dispatch(resetSuccess()); 
+  console.log("البيانات المرسلة:", data);
+
+  dispatch(editEmp({ id: details.id, data }))
+    .unwrap()
+    .then(() => {
+        dispatch(fetchByID(details.id));
+      toast.success("تم تعديل البيانات بنجاح");
+      handleModalClose();
+    })
+    .catch((error) => {
+      console.error("خطأ أثناء التعديل:", error);
+    });
 };
 
 

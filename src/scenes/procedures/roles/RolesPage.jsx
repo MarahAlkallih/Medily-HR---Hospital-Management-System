@@ -11,7 +11,6 @@ import {
 
 export default function RolesPage() {
   const handlePermissions = (role) => {
-    // سيتم التعامل مع هذا في المكون العام
   };
 
   return (

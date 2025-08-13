@@ -1,31 +1,66 @@
 // src/components/LoansTable.jsx
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
     fetchAllLoans,
     selectAllLoans,
     selectLoansStatus,
-    selectLoansError
+    selectLoansError,
+    selectHasMore,
+    selectCurrentPage,
+    resetLoans
 } from '../../../features/loan/crud/LoanSlice';
 import { useNavigate } from "react-router-dom";
-import {getErrorMessage} from "../../utils/errorMessage.js";
+import { getErrorMessage } from "../../utils/errorMessage.js";
+import { FaSpinner, FaExclamationCircle } from 'react-icons/fa';
 
 const LoansTable = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const isFetching = useRef(false);
 
     const loans = useSelector(selectAllLoans);
     const status = useSelector(selectLoansStatus);
     const error = useSelector(selectLoansError);
-
+    const hasMore = useSelector(selectHasMore);
+    const currentPage = useSelector(selectCurrentPage);
 
     const displayedLoans = Array.isArray(loans) ? loans : [];
 
-    useEffect(() => {
-        if (status === 'idle') {
-            dispatch(fetchAllLoans());
+    // دالة جلب البيانات
+    const fetchData = useCallback((page = 1) => {
+        if (isFetching.current) return;
+        isFetching.current = true;
+        dispatch(fetchAllLoans(page))
+            .finally(() => {
+                isFetching.current = false;
+            });
+    }, [dispatch]);
+
+    // معالج التمرير
+    const handleScroll = useCallback(() => {
+        if (isFetching.current || !hasMore || status === 'loading') return;
+
+        const scrollPosition = window.innerHeight + window.scrollY;
+        const documentHeight = document.documentElement.offsetHeight;
+        const threshold = 500;
+
+        if (scrollPosition >= documentHeight - threshold) {
+            fetchData(currentPage + 1);
         }
-    }, [dispatch, status]);
+    }, [hasMore, currentPage, status, fetchData]);
+
+    // تحميل البيانات الأولية
+    useEffect(() => {
+        dispatch(resetLoans());
+        fetchData(1);
+    }, [dispatch, fetchData]);
+
+    // إضافة مستمع التمرير
+    useEffect(() => {
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, [handleScroll]);
 
     const getStatusStyle = (status) => {
         switch (status) {
@@ -44,7 +79,8 @@ const LoansTable = () => {
         navigate(`/loans/view/${id}`);
     };
 
-    if (status === 'loading') {
+    // عرض حالة التحميل الأولي
+    if (status === 'loading' && currentPage === 1) {
         return (
             <div className="loading-container">
                 <p>جاري تحميل القروض...</p>
@@ -52,13 +88,13 @@ const LoansTable = () => {
         );
     }
 
-    if (status === 'failed') {
+    if (status === 'failed' && currentPage === 1) {
         return (
             <div className="error-container">
                 <h3>حدث خطأ في تحميل البيانات</h3>
                 <p>{getErrorMessage(error)  || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
                 <button
-                    onClick={() => dispatch(fetchAllLoans())}
+                    onClick={() => fetchData(1)}
                     className="retry-button"
                 >
                     إعادة المحاولة
@@ -71,6 +107,12 @@ const LoansTable = () => {
         return (
             <div className="empty-state">
                 <p>لا توجد قروض مسجلة حالياً.</p>
+                 <button
+                    onClick={() => fetchData(1)}
+                    className="retry-button"
+                >
+                    إعادة المحاولة
+                </button>
             </div>
         );
     }
@@ -96,7 +138,7 @@ const LoansTable = () => {
                     return (
                         <tr key={loan.id}>
                             <td>{loan.id}</td>
-                            <td>{loan.employee_id}</td>
+                            <td>{loan.employee.full_name}</td>
                             <td>
                                     <span className={`loan-type ${loan.type === 'personal' ? 'loan-personal' : 'loan-advanced'}`}>
                                         {loan.type === 'personal' ? 'قرض شخصي' : 'سلفة'}
@@ -121,6 +163,33 @@ const LoansTable = () => {
                 })}
                 </tbody>
             </table>
+
+            {/* عناصر التحميل والرسائل */}
+            {status === 'loading' && currentPage > 1 && (
+                <div className="loading-more">
+                    <FaSpinner className="spinner" />
+                    جاري تحميل المزيد من القروض...
+                </div>
+            )}
+
+            {!hasMore && displayedLoans.length > 0 && (
+                <div className="no-more-data">
+                    تم عرض جميع القروض المتاحة
+                </div>
+            )}
+
+            {status === 'failed' && currentPage > 1 && (
+                <div className="error-more">
+                    <FaExclamationCircle />
+                    <p>{getErrorMessage(error) || 'حدث خطأ أثناء جلب البيانات'}</p>
+                    <button
+                        onClick={() => fetchData(currentPage)}
+                        className="retry-button"
+                    >
+                        إعادة المحاولة
+                    </button>
+                </div>
+            )}
         </div>
     );
 };

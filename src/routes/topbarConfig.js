@@ -262,6 +262,18 @@ const topbarConfig = {
             { label: "إضافة مشرف", path: "/admins/add" },
         ],
     },
+
+
+    "/admins/list/view/:id": {
+        sectionTitle: "إضافة مشرف",
+        paths: ["المشرفين","إضافة مشرف"],
+        tabs: [
+            { label: "عرض الشرفين", path: "/admins/list" },
+            { label: "إضافة مشرف", path: "/admins/add" },
+        ],
+    },
+
+
       // ================== penalties ==================
         "/penalties/list": {
         sectionTitle: "عرض العقوبات",

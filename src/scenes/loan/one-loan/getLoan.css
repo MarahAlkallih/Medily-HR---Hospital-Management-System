@@ -431,3 +431,142 @@
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
+
+.payments-table-container {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.payments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.payments-table th {
+  background-color: #f0f0ff;
+  padding: 12px 15px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--purble);
+}
+
+.payments-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e0e0ff;
+  text-align: center;
+}
+
+.payments-table tr:hover {
+  background-color: #f8f9ff;
+}
+
+.payments-table .important {
+  color: var(--purble);
+  font-weight: 600;
+}
+
+.payments-table .status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.9em;
+}
+
+.payments-table .status-paid {
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #27ae60;
+}
+
+.payments-table .no-payments {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+}
+
+
+.timeline-steps {
+  justify-content: space-around;
+}
+
+.timeline-step {
+  width: 33%;
+}
+
+
+.status-pending {
+  background-color: rgba(52, 152, 219, 0.15);
+  color: #2980b9;
+}
+
+/* src/components/getLoan.css */
+/* ... الأكواد السابقة ... */
+
+/* تحسين تنسيق الأرقام */
+.info-value.important {
+  font-weight: 700;
+  color: var(--purble);
+}
+
+/* تحسين تنسيق جدول المدفوعات */
+.payments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 0.95em;
+}
+
+.payments-table th, 
+.payments-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0ff;
+}
+
+.payments-table th {
+  background-color: #f0f0ff;
+  font-weight: 600;
+  color: var(--purble);
+}
+
+.payments-table tr:hover {
+  background-color: #f8f9ff;
+}
+
+.payments-table .no-payments {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+}
+
+
+.status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.status-pending {
+  background-color: rgba(52, 152, 219, 0.15);
+  color: #2980b9;
+}
+
+.status-paid {
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #27ae60;
+}
+
+
+.info-grid {
+  gap: 15px;
+}
+
+
+.step-date, .info-value {
+  font-size: 0.9em;
+}

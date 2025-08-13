@@ -43,6 +43,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import CreatePersonalLoanPage from "./scenes/loan/personal-loan/PersonalLoanModal.jsx";
 import CreateAdvancedLoanPage from "./scenes/loan/advanced-loan/CreateAdvancedLoan.jsx";
 import GetLoan from "./scenes/loan/one-loan/getLoan.jsx";
+import { OneAdmin } from './scenes/Admins/OneAdmin/OneAdmin.jsx';
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -145,6 +146,7 @@ function App() {
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<ViewAdmins />} />
                     <Route path="add" element={<AddAdmins />} />
+                    <Route path="list/view/:id" element={<OneAdmin />} />
                 </Route>
 
 

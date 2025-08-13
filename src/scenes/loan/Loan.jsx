@@ -10,18 +10,9 @@ const Loan = () => {
     const [showPersonalModal, setShowPersonalModal] = useState(false);
     const [showAdvancedModal, setShowAdvancedModal] = useState(false);
 
-
-
     return (
         <div className="app-container">
             <div className="loan-main-content">
-                {/*<div className="content-header">*/}
-                {/*    <h1 className="header-title">*/}
-                {/*        <i className="fas fa-hand-holding-usd"></i> نظام إدارة القروض*/}
-                {/*    </h1>*/}
-
-                {/*</div>*/}
-
                 <div className="content-body">
                     <div className="dashboard-cards">
                         <StatCard
@@ -72,8 +63,7 @@ const Loan = () => {
                     </div>
                 </div>
             </div>
-
-           </div>
+        </div>
     );
 };
 

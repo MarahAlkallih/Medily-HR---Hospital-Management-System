@@ -192,22 +192,13 @@ const topbarConfig = {
 
 
     // ================== procedure ==================
-    "/procedures/roles": {
-        sectionTitle: "إدارة ادوار المشرفين",
-        paths: ["الإجراءات", "اداور المشرفين"],
-        tabs: [
-            { label: "فئات الموظفين", path: "/procedures/classes" },
-            { label: "ادوار المشرفين", path: "/procedures/roles" },
-            { label: "وظائف العمل", path: "/procedures/job-titles" },
-            { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
-        ],
-    },
+
     "/procedures/classes": {
         sectionTitle: "إدارة فئات الموظفين",
         paths: ["الإجراءات", "فئات الموظفين"],
         tabs: [
             { label: "فئات الموظفين", path: "/procedures/classes" },
-            { label: "ادوار المشرفين", path: "/procedures/roles" },
+            // { label: "ادوار المشرفين", path: "/procedures/roles" },
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
         ],
@@ -219,7 +210,7 @@ const topbarConfig = {
         paths: ["الإجراءات", "وظائف العمل"],
         tabs: [
             { label: "فئات الموظفين", path: "/procedures/classes" },
-            { label: "ادوار المشرفين", path: "/procedures/roles" },
+            // { label: "ادوار المشرفين", path: "/procedures/roles" },
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
         ],
@@ -230,7 +221,7 @@ const topbarConfig = {
         paths: ["الإجراءات", "المؤهلات الوظيفية"],
         tabs: [
             { label: "فئات الموظفين", path: "/procedures/classes" },
-            { label: "ادوار المشرفين", path: "/procedures/roles" },
+            // { label: "ادوار المشرفين", path: "/procedures/roles" },
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
         ],
@@ -251,6 +242,7 @@ const topbarConfig = {
         tabs: [
             { label: "عرض الشرفين", path: "/admins/list" },
             { label: "إضافة مشرف", path: "/admins/add" },
+            { label: "ادوار المشرفين", path: "/admins/roles" },
         ],
     },
 
@@ -260,6 +252,21 @@ const topbarConfig = {
         tabs: [
             { label: "عرض الشرفين", path: "/admins/list" },
             { label: "إضافة مشرف", path: "/admins/add" },
+            { label: "ادوار المشرفين", path: "/admins/roles" },
+        ],
+    },
+
+    "/admins/roles": {
+        sectionTitle: "إدارة ادوار المشرفين",
+        paths: ["الإجراءات", "اداور المشرفين"],
+        tabs: [
+            // { label: "فئات الموظفين", path: "/procedures/classes" },
+            // { label: "ادوار المشرفين", path: "/procedures/roles" },
+            // { label: "وظائف العمل", path: "/procedures/job-titles" },
+            // { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+            { label: "عرض الشرفين", path: "/admins/list" },
+            { label: "إضافة مشرف", path: "/admins/add" },
+            { label: "ادوار المشرفين", path: "/admins/roles" },
         ],
     },
 
@@ -284,14 +291,14 @@ const topbarConfig = {
         ],
     },
 
-    "/penalties/add": {
-        sectionTitle: "إضافة عقوبة",
-        paths: ["العقوبات","إضافة عقوبة"],
-        tabs: [
-            { label: "عرض العقوبات", path: "/penalties/list" },
-            { label: "إضافة عقوبة", path: "/penalties/add" },
-        ],
-    },
+    // "/penalties/add": {
+    //     sectionTitle: "إضافة عقوبة",
+    //     paths: ["العقوبات","إضافة عقوبة"],
+    //     tabs: [
+    //         { label: "عرض العقوبات", path: "/penalties/list" },
+    //         { label: "إضافة عقوبة", path: "/penalties/add" },
+    //     ],
+    // },
 
 };
 

@@ -56,7 +56,6 @@ const handleSave = (label, newValue) => {
     [field]: formattedValue,
   };
 
-  console.log("البيانات المرسلة:", data);
 
   dispatch(editEmp({ id: details.id, data }))
     .unwrap()

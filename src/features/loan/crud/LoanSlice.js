@@ -17,25 +17,29 @@
 
         payments: [],            
         paymentsStatus: 'idle', 
-        paymentsError: null 
+        paymentsError: null ,
+
+        statistic:{},
+        statisticStatus: 'idle',
+        statisticsError: null,
     };
 
 
-   export const fetchAllLoans = createAsyncThunk(
-    'loan/fetchAllLoans',
-    async (page = 1, { rejectWithValue }) => {
-        try {
-            const response = await api.get(`/loans?page=${page}`);
-            return {
-                data: response.data?.data ?? response.data ?? [],
-                currentPage: page,
-                totalPages: response.data?.totalPages ?? 1
-            };
-        } catch (error) {
-            return rejectWithValue(handleApiError(error));
+    export const fetchAllLoans = createAsyncThunk(
+        'loan/fetchAllLoans',
+        async (page = 1, { rejectWithValue }) => {
+            try {
+                const response = await api.get(`/loans?page=${page}`);
+                return {
+                    data: response.data?.data ?? response.data ?? [],
+                    currentPage: page,
+                    totalPages: response.data?.totalPages ?? 1
+                };
+            } catch (error) {
+                return rejectWithValue(handleApiError(error));
+            }
         }
-    }
-);
+    );
 
 
     export const fetchLoanById = createAsyncThunk(
@@ -53,23 +57,40 @@
 
     export const createPersonalLoan = createAsyncThunk(
         'loan/createPersonalLoan',
-        async (loanData, { rejectWithValue }) => {
+        async (loanData, { rejectWithValue, getState }) => {
             try {
                 const response = await api.post('/loans/addPersonalLoan', loanData);
-                return response.data;
+
+                // get employee info from state
+                const state = getState();
+                const employee = state.employees.employees.find(e => e.id === loanData.employee_id);
+
+                // merge data
+                return {
+                    ...response.data,
+                    employee: employee ? { full_name: employee.full_name } : { full_name: 'غير محدد' }
+                };
             } catch (error) {
                 return rejectWithValue(handleApiError(error));
             }
         }
     );
 
+    //same thing : get employee info from state and merge
 
     export const createAdvancedLoan = createAsyncThunk(
         'loan/createAdvancedLoan',
-        async (loanData, { rejectWithValue }) => {
+        async (loanData, { rejectWithValue, getState }) => {
             try {
                 const response = await api.post('/loans/addAdvancedLoan', loanData);
-                return response.data;
+
+                const state = getState();
+                const employee = state.employees.employees.find(e => e.id === loanData.employee_id);
+
+                return {
+                    ...response.data,
+                    employee: employee ? { full_name: employee.full_name } : { full_name: 'غير محدد' }
+                };
             } catch (error) {
                 return rejectWithValue(handleApiError(error));
             }
@@ -104,6 +125,30 @@
         }
     );
 
+    export const getStatistic = createAsyncThunk('loans/statistic',
+        async (_, thunkAPI)=> {
+        try {
+            const response = await api.get(`/loans/statistics`);
+            return response.data;
+        }
+        catch (error) {
+            thunkAPI.rejectWithValue(handleApiError(error));
+        }
+
+        })
+
+    export const addPayment = createAsyncThunk(
+        'loan/addPayment',
+        async ({ loan_id, value }, { rejectWithValue }) => {
+            try {
+                const response = await api.post(`/loans/addPayment`, { loan_id, value });
+                return response.data;
+            } catch (error) {
+                return rejectWithValue(handleApiError(error));
+            }
+        }
+    );
+
 
 
     const loanSlice = createSlice({
@@ -127,24 +172,30 @@
             },
             resetCurrentLoan: (state) => {
                 state.currentLoan = null;
+            },
+
+            resetStatistic: (state) => {
+                state.statistic = {};
             }
         },
 
 
         extraReducers: (builder) => {
             builder
-
                 .addCase(fetchAllLoans.pending, (state) => {
                     state.status = 'loading';
                     state.error = null;
                 })
                 .addCase(fetchAllLoans.fulfilled, (state, action) => {
                     state.status = 'succeeded';
-                    
 
                     const newLoans = action.payload.data;
-                    state.loans = [...state.loans, ...newLoans];
-                    
+                    const existingIds = new Set(state.loans.map(loan => loan.id));
+
+                    const uniqueNewLoans = newLoans.filter(loan => !existingIds.has(loan.id));
+
+                    state.loans = [...state.loans, ...uniqueNewLoans];
+
                     state.currentPage = action.payload.currentPage;
                     state.totalPages = action.payload.totalPages;
                     state.hasMore = action.payload.currentPage < action.payload.totalPages;
@@ -179,7 +230,9 @@
                 .addCase(createPersonalLoan.fulfilled, (state, action) => {
                     state.operationStatus = 'succeeded';
                     if (!Array.isArray(state.loans)) state.loans = [];
-                    state.loans.push(action.payload);
+
+
+                    state.loans = [action.payload, ...state.loans];
                 })
                 .addCase(createPersonalLoan.rejected, (state, action) => {
                     state.operationStatus = 'failed';
@@ -195,7 +248,9 @@
                 .addCase(createAdvancedLoan.fulfilled, (state, action) => {
                     state.operationStatus = 'succeeded';
                     if (!Array.isArray(state.loans)) state.loans = [];
-                    state.loans.push(action.payload);
+
+
+                    state.loans = [action.payload, ...state.loans];
                 })
                 .addCase(createAdvancedLoan.rejected, (state, action) => {
                     state.operationStatus = 'failed';
@@ -239,6 +294,64 @@
                     state.paymentsError = action.payload;
                 })
 
+            //statistic
+                .addCase(getStatistic.pending, (state) => {
+                    state.statisticStatus = 'loading';
+                    state.statisticsError = null;
+                })
+                .addCase(getStatistic.fulfilled, (state, action) => {
+                    state.statisticStatus = 'succeeded';
+                    state.statistic = action.payload;
+                })
+                .addCase(getStatistic.rejected, (state, action) => {
+                    state.statisticStatus = 'failed';
+                    state.statisticsError = action.payload;
+                })
+
+            //add payment
+                .addCase(addPayment.pending, (state) => {
+                    state.operationStatus = 'loading';
+                    state.operationError = null;
+                })
+                .addCase(addPayment.fulfilled, (state, action) => {
+                    state.operationStatus = 'succeeded';
+
+                    // add payment
+                    if (!Array.isArray(state.payments)) state.payments = [];
+                    state.payments = [action.payload, ...state.payments];
+
+                    if (state.currentLoan && state.currentLoan.id === action.payload.loan_id) {
+                        // update  remaining_balance
+                        const paymentAmount = parseFloat(action.payload.value);
+                        state.currentLoan.remaining_balance = parseFloat(state.currentLoan.remaining_balance) - paymentAmount;
+
+                        // update status
+                        if (state.currentLoan.remaining_balance <= 0) {
+                            state.currentLoan.status = 'paid';
+                            state.currentLoan.last_payment_date = new Date().toISOString();
+                        }
+
+                        // update payments table
+                        if (state.currentLoan.payment_schedule) {
+                            const nextPayment = state.currentLoan.payment_schedule.find(
+                                payment => payment.status === 'pending'
+                            );
+
+                            if (nextPayment) {
+                                nextPayment.paid_amount = (nextPayment.paid_amount || 0) + paymentAmount;
+                                if (nextPayment.paid_amount >= nextPayment.due_amount) {
+                                    nextPayment.status = 'paid';
+                                }
+                            }
+                        }
+                    }
+                })
+                .addCase(addPayment.rejected, (state, action) => {
+                    state.operationStatus = 'failed';
+                    state.operationError = action.payload;
+                })
+
+
         }
     });
 
@@ -247,7 +360,8 @@
         resetOperationStatus,
         resetError,
         resetCurrentLoan,
-        resetLoans
+        resetLoans,
+        resetStatistic
     } = loanSlice.actions;
 
 

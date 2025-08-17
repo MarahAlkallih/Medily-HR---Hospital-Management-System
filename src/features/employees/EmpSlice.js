@@ -2,9 +2,9 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import * as EmpService from "./EmpService";
 
 export const fetchEmp = createAsyncThunk("employees/fetch",
-    async ({ page = 1, limit = 10 }, thunkAPI) => {
+    async ({ page = 1, limit = 10 ,name}, thunkAPI) => {
         try {
-            return await EmpService.FetchEmpService(page, limit);
+            return await EmpService.FetchEmpService(page, limit,name);
         } catch (error) {
             return thunkAPI.rejectWithValue(error.response?.data?.message ||
                 error.response?.data?.error ||

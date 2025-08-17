@@ -49,13 +49,16 @@ const CreateAdvancedLoanPage = () => {
     try {
       await dispatch(createAdvancedLoan({ employee_id: formData.employee_id })).unwrap();
       notifySuccess('تم إنشاء السلفة بنجاح');
-      navigate('/loans');
     } catch (error) {
-      // عرض تفاصيل الخطأ للمستخدم
+
       notifyError(getErrorMessage(error) || 'حدث خطأ أثناء إنشاء السلفة');
       console.error("تفاصيل الخطأ:", error);
     } finally {
       setLoading(false);
+      setFormData({
+        employee_id: '',
+        employee_name: ''
+      })
     }
   };
 

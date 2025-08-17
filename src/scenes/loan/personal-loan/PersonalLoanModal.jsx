@@ -6,6 +6,7 @@ import { createPersonalLoan, selectOperationStatus, selectOperationError } from 
 import useToast from '../../../components/hooks/useToast';
 import EmployeeSelect from '../../../components/employee/EmployeeSelectModal.jsx';
 import './personalLoan.css';
+import {getErrorMessage} from "../../../components/utils/errorMessage.js";
 
 const CreatePersonalLoanPage = () => {
     const dispatch = useDispatch();
@@ -67,24 +68,28 @@ const CreatePersonalLoanPage = () => {
             value: Number(formData.value),
             payment_months: Number(formData.payment_months),
         };
+        try {
 
-        setLoading(true);
-        notifyInfo('جاري الإرسال...');
+            setLoading(true);
+            notifyInfo('جاري الإرسال...');
 
-        dispatch(createPersonalLoan(loanData));
+            dispatch(createPersonalLoan(loanData));
+            notifySuccess('تمت إضافة القرض بنجاح');
+        }
+        catch (error) {
+            notifyError(getErrorMessage(error))
+        }
+        finally {
+            setLoading(false)
+            setFormData({
+                employee_id: '',
+                value: '',
+                payment_months: ''
+            })
+        }
+
     };
 
-    useEffect(() => {
-        if (operationStatus === 'succeeded') {
-            notifySuccess('تمت إضافة القرض بنجاح');
-            setTimeout(() => navigate('/loans'), 1500);
-        }
-
-        if (operationStatus === 'failed') {
-            notifyError(operationError || 'فشل في إنشاء القرض');
-            setLoading(false);
-        }
-    }, [operationStatus, operationError, notifySuccess, notifyError, navigate]);
 
     const calculateInstallment = () => {
         const { value, payment_months } = formData;

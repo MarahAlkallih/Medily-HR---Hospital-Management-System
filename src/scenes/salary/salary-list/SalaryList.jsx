@@ -6,7 +6,7 @@ import {
     GridToolbarFilterButton,
     GridToolbarExport
 } from '@mui/x-data-grid';
-import { getSalaries } from '../../../features/salary/salarySlice.js';
+import {getSalaries, setFilters} from '../../../features/salary/salarySlice.js';
 import './SalaryList.css';
 import { useNavigate } from "react-router-dom";
 import { getClasses } from "../../../features/classes/ClassSlice.js";
@@ -30,6 +30,17 @@ export default function SalaryList() {
         class_id: '',
         job_title_id: ''
     });
+
+
+    const currentMonth = filters.month
+        ? parseInt(filters.month.split('-')[1], 10)
+        : new Date().getMonth() + 1;
+
+    const handleMonthChange = (e) => {
+        const monthValue = e.target.value;
+        // Dispatch filter change with month number (will be converted to YYYY-MM in reducer)
+        dispatch(setFilters({ month: monthValue }));
+    };
 
     const [filteredList, setFilteredList] = useState([]);
     const [validatedRows, setValidatedRows] = useState([]);
@@ -230,6 +241,23 @@ export default function SalaryList() {
 
                                 <option key={`job-${job.id}`} value={job.id}>
                                      {job.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="filter-item">
+                        <label htmlFor="month-filter">الشهر:</label>
+                        <select
+                            id="month-filter"
+                            name="month"
+                            value={currentMonth}
+                            onChange={handleMonthChange}
+                        >
+                            <option value="">جميع الأشهر</option>
+                            {Array.from({ length: 12 }, (_, i) => i + 1).map(month => (
+                                <option key={month} value={month}>
+                                    {month}
                                 </option>
                             ))}
                         </select>

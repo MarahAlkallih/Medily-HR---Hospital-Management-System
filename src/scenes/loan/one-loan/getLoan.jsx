@@ -1,34 +1,29 @@
-// src/components/GetLoan.jsx
-import React, { useEffect } from 'react';
-import { 
-  FaFileInvoiceDollar, FaInfoCircle, FaUserTie, FaChartLine, 
-  FaHistory, FaClock, FaMoneyCheck, FaFlagCheckered, 
-  FaCalendarAlt, FaTag, FaTasks, FaMoneyBillWave, FaCoins, 
-  FaBalanceScale, FaCalendarCheck, FaIdCard, FaPhone, 
-  FaMapMarkerAlt, FaBuilding, FaMoneyBill, 
-  FaCalendarDay, FaPercent, FaListOl, FaSpinner, 
-  FaExclamationTriangle, FaCheck, 
-  FaFile
+import React, {useEffect, useState} from 'react';
+import {
+  FaFileInvoiceDollar, FaUserTie, FaCalendarAlt,
+  FaMoneyBillWave, FaCoins, FaBalanceScale,
+  FaCalendarCheck, FaIdCard, FaBuilding,
+  FaListOl, FaPercent, FaSpinner,
+  FaExclamationTriangle, FaFile, FaPlus,
+  FaClock
 } from 'react-icons/fa';
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from 'react-redux';
-import { 
-  fetchLoanById, 
-  resetCurrentLoan, 
+import {
+  fetchLoanById,
+  resetCurrentLoan,
   getAllPayments,
-  resetOperationStatus
+  resetOperationStatus, addPayment
 } from '../../../features/loan/crud/LoanSlice';
 import './getLoan.css';
 import { LoanInfoCard } from '../../../components/laon/oneLoan/LoanInfoCard';
 import { EmployeeInfoCard } from '../../../components/laon/oneLoan/EmployeeInfoCard';
 import { PaymentScheduleCard } from '../../../components/laon/oneLoan/PaymentScheduleCard';
 import { PaymentHistoryCard } from '../../../components/laon/oneLoan/PaymentHistoryCard';
-
-
-const toArabicNumbers = (num) => {
-  const arabicNumbers = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  return num.toString().replace(/\d/g, (digit) => arabicNumbers[digit]);
-};
+import useToast from "../../../components/hooks/useToast.jsx";
+import {getErrorMessage} from "../../../components/utils/errorMessage.js";
+import { printLoanReport } from '../../../components/laon/report/LoanReport.jsx';
+import { toArabicNumbers, formatDate } from '../../../components/utils/formatters.js';
 
 const GetLoan = () => {
   const { id } = useParams();
@@ -37,19 +32,42 @@ const GetLoan = () => {
   const {
     currentLoan: loanData,
     status: loanStatus,
-    error: loanError,
     payments,
     paymentsStatus,
-    paymentsError
   } = useSelector((state) => state.loan);
 
-  const formatDate = (dateString) => {
-    if (!dateString) return '-';
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString('ar-EG', options);
+  const [paymentValue, setPaymentValue] = useState('');
+  const [loadingPayment, setLoadingPayment] = useState(false);
+  const {notifySuccess, notifyError} = useToast();
+
+  const handleAddPayment = async () => {
+    if (!paymentValue || isNaN(paymentValue)) {
+      return notifyError("الرجاء إدخال مبلغ صالح");
+    }
+
+    setLoadingPayment(true);
+    try {
+      await dispatch(addPayment({
+        loan_id: loanData.id,
+        value: Number(paymentValue)
+      })).unwrap();
+      setPaymentValue('');
+      dispatch(getAllPayments(loanData.id));
+      notifySuccess('تم اضافة دفعة للقرض بنجاح');
+    } catch (error) {
+      notifyError("فشل إضافة الدفعة: " + getErrorMessage(error));
+    } finally {
+      setLoadingPayment(false);
+    }
   };
 
- 
+  const handlePrint = () => {
+    if (loanData && payments) {
+      printLoanReport(loanData, payments);
+    } else {
+      notifyError("لا توجد بيانات متاحة للطباعة");
+    }
+  };
 
   useEffect(() => {
     if (id) {
@@ -64,71 +82,91 @@ const GetLoan = () => {
   }, [id, dispatch]);
 
   const isLoading = loanStatus === 'loading' || paymentsStatus === 'loading';
-  const errorMessage = loanError || paymentsError || 'حدث خطأ غير معروف';
 
   if (isLoading) {
     return (
-      <div className="loading-container">
-        <div className="loading-content">
-          <FaSpinner className="spinner-icon" />
-          <h2>جاري تحميل بيانات القرض...</h2>
+        <div className="loading-container">
+          <div className="loading-content">
+            <FaSpinner className="spinner-icon" />
+            <h2>جاري تحميل بيانات القرض...</h2>
+          </div>
         </div>
-      </div>
     );
   }
-
 
   if (!loanData) {
     return (
-      <div className="no-data-container">
-        <div className="no-data-content">
-          <FaExclamationTriangle className="no-data-icon" />
-          <h2>لم يتم العثور على بيانات القرض</h2>
-          <p>الرجاء التحقق من رقم القرض والمحاولة مرة أخرى</p>
+        <div className="no-data-container">
+          <div className="no-data-content">
+            <FaExclamationTriangle className="no-data-icon" />
+            <h2>لم يتم العثور على بيانات القرض</h2>
+            <p>الرجاء التحقق من رقم القرض والمحاولة مرة أخرى</p>
+          </div>
         </div>
-      </div>
     );
   }
 
-  
-  const getLoanStatus = () => {
-    switch (loanData.status) {
-      case 'pending':
-        return { text: 'قيد الدفع', class: 'status-pending' };
-      case 'paid':
-        return { text: 'مسدد بالكامل', class: 'status-paid' };
-      default:
-        return { text: loanData.status, class: 'status-pending' };
-    }
-  };
-
-  const statusInfo = getLoanStatus();
-
-
   return (
-    <div className="one-loan-container">
-      <div className="loan-header">
-        <div className="header-title">
-          <div className="header-icon">
-            <FaFileInvoiceDollar />
+      <div className="one-loan-container">
+        <div className="loan-header">
+          <div className="header-title">
+            <div className="header-icon">
+              <FaFileInvoiceDollar />
+            </div>
+            <h1>تفاصيل القرض {loanData.id ? `#${toArabicNumbers(loanData.id)}` : ''}</h1>
           </div>
-          <h1>تفاصيل القرض {loanData.id ? `#${toArabicNumbers(loanData.id)}` : ''}</h1>
+
+          <button
+              className="btn btn-primary"
+              onClick={handlePrint}
+              disabled={!loanData || !payments}
+          >
+            <FaFile /> طباعة التقرير
+          </button>
+        </div>
+
+        <div className="loan-details-content">
+          <div className="loan-main-section">
+            <LoanInfoCard loanData={loanData} />
+            <EmployeeInfoCard loanData={loanData} />
+          </div>
+
+          <div className="loan-payment-section">
+            <div className="payment-action-card">
+              <h3 className="payment-action-title">
+                <FaMoneyBillWave /> إضافة دفعة جديدة
+              </h3>
+              <div className="payment-action-form">
+                <input
+                    type="number"
+                    placeholder="أدخل مبلغ الدفعة"
+                    value={paymentValue}
+                    onChange={(e) => setPaymentValue(e.target.value)}
+                    disabled={loadingPayment}
+                    className="loan-payment-input"
+                />
+                <button
+                    className="btn btn-primary"
+                    onClick={handleAddPayment}
+                    disabled={loadingPayment}
+                >
+                  {loadingPayment ? <FaSpinner className="spinner-icon" /> : <FaPlus />}
+                  إضافة دفعة
+                </button>
+              </div>
+            </div>
+
+            <PaymentScheduleCard loanData={loanData} payments={payments} />
+            <PaymentHistoryCard payments={payments} />
+          </div>
+        </div>
+
+        <div className="loan-footer">
+          <div className="timestamp">
+            <FaClock /> تم التحديث: {formatDate(new Date().toISOString())} الساعة {new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}
+          </div>
         </div>
       </div>
-
-      <div className="loan-details-content">
-        <LoanInfoCard loanData={loanData} />
-        <EmployeeInfoCard loanData={loanData} />
-        <PaymentScheduleCard loanData={loanData} payments={payments} />
-        <PaymentHistoryCard payments={payments} />
-      </div>
-
-      <div className="loan-footer">
-        <div className="timestamp">
-          <FaClock /> تم التحديث: {formatDate(new Date().toISOString())} الساعة {new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}
-        </div>
-      </div>
-    </div>
   );
 };
 

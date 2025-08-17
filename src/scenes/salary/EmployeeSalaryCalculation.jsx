@@ -1,13 +1,14 @@
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { calculateSalariesByEmployees } from '../../features/salary/salarySlice.js';
-import { fetchEmp, setPage, setItemsPerPage } from '../../features/employees/EmpSlice.js';
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
+import {calculateSalariesByEmployees} from '../../features/salary/salarySlice.js';
+import {fetchEmp, setItemsPerPage, setPage} from '../../features/employees/EmpSlice.js';
 import useToast from '../../components/hooks/useToast.jsx';
 import './EmployeeSalaryCalculation.css';
 
 export default function EmployeeSalaryCalculation() {
     const dispatch = useDispatch();
-    const { notifySuccess, notifyError, notifyInfo } = useToast();
+    const {notifySuccess, notifyError, notifyInfo} = useToast();
+    const [recalculate, setRecalculate] = useState(false);
 
     const {
         data: allEmployeesData,
@@ -22,10 +23,10 @@ export default function EmployeeSalaryCalculation() {
 
     const {
         list = [],
-            status,
-            error,
-            salaryCount,
-            totalSalaries
+        status,
+        error,
+        salaryCount,
+        totalSalaries
     } = useSelector(state => state.salary);
 
     const [selectedEmployees, setSelectedEmployees] = useState([]);
@@ -35,7 +36,7 @@ export default function EmployeeSalaryCalculation() {
     const [isFetchingAll, setIsFetchingAll] = useState(false);
 
     useEffect(() => {
-        dispatch(fetchEmp({ page: currentPage, limit: itemsPerPage }));
+        dispatch(fetchEmp({page: currentPage, limit: itemsPerPage}));
     }, [dispatch, currentPage, itemsPerPage]);
 
     const filteredEmployees = useMemo(() => {
@@ -53,7 +54,7 @@ export default function EmployeeSalaryCalculation() {
         dispatch(setPage(1));
     }, [dispatch, searchTerm]);
 
-    const handleEmployeeSelection = useCallback((employeeId) => {
+    const handleEmployeeSelection = useCallback(( employeeId ) => {
         if (isCalculating) return;
         setSelectedEmployees(prev =>
             prev.includes(employeeId)
@@ -83,7 +84,10 @@ export default function EmployeeSalaryCalculation() {
         notifyInfo('جاري احتساب الرواتب، الرجاء الانتظار...');
 
         try {
-            await dispatch(calculateSalariesByEmployees(selectedEmployees));
+            await dispatch(calculateSalariesByEmployees({
+                ids: selectedEmployees,
+                recalculate: recalculate
+            }));
             notifySuccess('تم احتساب الرواتب بنجاح!');
         } catch (err) {
             const errorMsg = err.message || 'يرجى المحاولة مرة أخرى';
@@ -108,7 +112,7 @@ export default function EmployeeSalaryCalculation() {
     //     return list.reduce((sum, item) => sum + (item.final_value || 0), 0);
     // }, [list]);
 
-    const formatNumber = useCallback((num) => {
+    const formatNumber = useCallback(( num ) => {
         if (typeof num !== 'number' || isNaN(num)) return '0';
         return num.toLocaleString('ar-SY');
     }, []);
@@ -140,13 +144,13 @@ export default function EmployeeSalaryCalculation() {
         return pages;
     }, [currentPage, totalPages, isCalculating, dispatch]);
 
-    const handlePageChange = (newPage) => {
+    const handlePageChange = ( newPage ) => {
         if (!isCalculating && !isFetchingAll) {
             dispatch(setPage(newPage));
         }
     };
 
-    const handleItemsPerPageChange = (e) => {
+    const handleItemsPerPageChange = ( e ) => {
         const newLimit = Number(e.target.value);
         dispatch(setItemsPerPage(newLimit));
         dispatch(setPage(1));
@@ -169,7 +173,7 @@ export default function EmployeeSalaryCalculation() {
                                 type="text"
                                 placeholder="البحث عن موظف بالاسم أو الرقم..."
                                 value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
+                                onChange={( e ) => setSearchTerm(e.target.value)}
                                 className="employee-search-input"
                                 disabled={isCalculating || isFetchingAll}
                             />
@@ -229,7 +233,8 @@ export default function EmployeeSalaryCalculation() {
                                                     />
                                                 </div>
                                                 <div className="employee-info">
-                                                    <div className="employee-name">{emp.first_name} {emp.last_name}</div>
+                                                    <div
+                                                        className="employee-name">{emp.first_name} {emp.last_name}</div>
                                                     <div className="employee-details">
                                                         <span className="employee-number">
                                                             <i className="fas fa-id-card"></i> رقم الموظف: {emp.id || 'غير محدد'}
@@ -247,39 +252,39 @@ export default function EmployeeSalaryCalculation() {
                                 </div>
 
 
-                                    <div className="pagination-controls">
-                                        <button
-                                            className="pagination-btn"
-                                            onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
-                                            disabled={currentPage === 1 || isCalculating || isFetchingAll}
+                                <div className="pagination-controls">
+                                    <button
+                                        className="pagination-btn"
+                                        onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+                                        disabled={currentPage === 1 || isCalculating || isFetchingAll}
+                                    >
+                                        <i className="fas fa-chevron-right"></i> السابق
+                                    </button>
+
+                                    <div className="page-numbers">{renderPageNumbers}</div>
+
+                                    <button
+                                        className="pagination-btn"
+                                        onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+                                        disabled={currentPage === totalPages || isCalculating || isFetchingAll}
+                                    >
+                                        التالي <i className="fas fa-chevron-left"></i>
+                                    </button>
+
+                                    <div className="page-size-selector">
+                                        <label>عدد العناصر:</label>
+                                        <select
+                                            value={itemsPerPage}
+                                            onChange={handleItemsPerPageChange}
+                                            disabled={isCalculating || isFetchingAll}
                                         >
-                                            <i className="fas fa-chevron-right"></i> السابق
-                                        </button>
-
-                                        <div className="page-numbers">{renderPageNumbers}</div>
-
-                                        <button
-                                            className="pagination-btn"
-                                            onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
-                                            disabled={currentPage === totalPages || isCalculating || isFetchingAll}
-                                        >
-                                            التالي <i className="fas fa-chevron-left"></i>
-                                        </button>
-
-                                        <div className="page-size-selector">
-                                            <label>عدد العناصر:</label>
-                                            <select
-                                                value={itemsPerPage}
-                                                onChange={handleItemsPerPageChange}
-                                                disabled={isCalculating || isFetchingAll}
-                                            >
-                                                <option value={5}>5</option>
-                                                <option value={10}>10</option>
-                                                <option value={20}>20</option>
-                                                <option value={50}>50</option>
-                                            </select>
-                                        </div>
+                                            <option value={5}>5</option>
+                                            <option value={10}>10</option>
+                                            <option value={20}>20</option>
+                                            <option value={50}>50</option>
+                                        </select>
                                     </div>
+                                </div>
 
                             </>
                         )}
@@ -301,6 +306,24 @@ export default function EmployeeSalaryCalculation() {
 
                 <div className="calculation-section">
                     <div className="calculation-actions">
+                        <div className={`recalculate-toggle ${isCalculating ? 'disabled' : ''}`}>
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    checked={recalculate}
+                                    onChange={( e ) => setRecalculate(e.target.checked)}
+                                    disabled={isCalculating}
+                                />
+                                <span>إعادة احتساب الرواتب</span>
+                            </label>
+                            <span
+                                className="tooltip-icon"
+                                title="عند التفعيل، سيتم إعادة احتساب الرواتب حتى لو كانت محسوبة مسبقاً"
+                            >
+        <i className="fas fa-info-circle"></i>
+      </span>
+                        </div>
+
                         <button
                             className="calculate-btn"
                             onClick={handleCalculate}

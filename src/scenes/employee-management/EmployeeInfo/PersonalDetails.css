@@ -1,40 +1,51 @@
-.details-container {
-  margin: 20px;
-  background-color: #fff;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  direction: rtl;
-  font-family: "Cairo", sans-serif;
-  width: 100% ;
+.details-sections {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.details-table {
-  width: 100%;
-  border-collapse: collapse;
+.details-section {
+  flex: 1;
+  min-width: 300px;
 }
 
-.details-table th,
-.details-table td {
-  padding: 12px 16px;
-  text-align: right;
-  border-bottom: 1px solid #eee;
+.section-title {
+  margin-bottom: 10px;
+  font-weight: bold;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
 }
 
-.details-table th {
-  background-color: #f7f7f7;
-  color: #333;
+.section-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* عمود واحد في الموبايل */
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  .section-grid {
+    grid-template-columns: 1fr 1fr; /* عمودين على الشاشات الكبيرة */
+  }
+}
+
+.detail-card {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.icon {
+  font-size: 24px;
+  color: #555;
+}
+
+.info .label {
   font-weight: bold;
 }
 
-.value-cell {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.edit-icon {
-  cursor: pointer;
-  color: var(--lelac-color);
-  margin-right: 8px;
+.info .value {
+  margin-top: 2px;
 }

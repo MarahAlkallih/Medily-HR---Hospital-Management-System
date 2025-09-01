@@ -3,6 +3,11 @@ export const CreatePenalty = async (data) => {
     const req = await api.post("/penalties",data);
     return req.data;
 }
+
+export const EmployeePenalties = async (empId)=>{
+    const res=await api.get(`/penalties/employee/${empId}`);
+    return res.data;
+}
 export const GetAllPenalties=async()=>{
     const res=await api.get("/penalties");
     return res.data;
@@ -13,7 +18,15 @@ export const GetById=async(id)=>{
 
 }
 export const PatchPenalties=async (id,data)=>{
-    const res=await api.patch(`/penalties/${id}`,data);
+    const res=await api.patch(`/penalties/updatePenalties/${id}`,data);
+    return res.data;
+}
+export const PatchVerify=async (data)=>{
+    const res=await api.patch("/penalties/verify",data);
+    return res.data;
+}
+export const PatchPleat=async (data)=>{
+    const res=await api.patch("/penalties/pleat",data);
     return res.data;
 }
 export const DeletePenalties=async (id)=>{

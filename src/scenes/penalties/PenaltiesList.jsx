@@ -1,174 +1,170 @@
-// import "./PenaltiesList.css";
-// import { fetchAllPen, resetStatus, updatePen, deletePen } from "../../features/penalties/PenaltiesSlice";
-// import { useEffect, useState } from "react";
-// import { useSelector, useDispatch } from "react-redux";
-// import { toast } from "react-toastify";
-// import DeleteIcon from '@mui/icons-material/Delete';
-// import EditIcon from '@mui/icons-material/Edit';
-// import ConfirmModal from "../../components/global/ConfirmModal";
-// import EditPen from "../../components/Modal/EditPen";
-// import './PenaltiesList.css'
-
-
+import "./PenaltiesList.css";
+import { fetchAllPen, resetStatus, verifyPen, platePen } from "../../features/penalties/PenaltiesSlice";
+import { useEffect, useMemo, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { toast } from "react-toastify";
+import { DataGrid } from "@mui/x-data-grid";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CancelIcon from "@mui/icons-material/Cancel";
+import ConfirmModal from "../../components/global/ConfirmModal";
+import BookmarkRemoveIcon from '@mui/icons-material/BookmarkRemove';
 const PenaltiesList = () => {
-    const dispatch = useDispatch();
-    const { penalties, loading, error, success } = useSelector(state => state.penalties);
-    const [filterText, setFilterText] = useState("");
-    const [filterValue, setFilterValue] = useState("");
-    const [modToDelete, setModToDelete] = useState(null);
+  const dispatch = useDispatch();
+  const { penalties, loading, error, success,verfySuccess,plateSuccess } = useSelector((state) => state.penalties);
 
-    const [isEditOpen, setIsEditOpen] = useState(false);
-    const [editType, setEditType] = useState("");
-    const [editValue, setEditValue] = useState("");
-    const [editId, setEditId] = useState(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
+  const [actionType, setActionType] = useState(null); 
 
-    const filteredPenalties = penalties.filter((pen) =>
-        pen.type.toLowerCase().includes(filterText.toLowerCase()) &&
-        (filterValue === "" || pen.value.toString().includes(filterValue))
-    );
-    useEffect(() => {
-        dispatch(fetchAllPen());
-    }, [dispatch]);
+  useEffect(() => {
+    dispatch(fetchAllPen());
+  }, [dispatch]);
 
-    useEffect(() => {
-        if (success) {
-            toast.success("تم التحميل بنجاح");
-            dispatch(resetStatus());
-        } else if (error) {
-            toast.error(error);
-            dispatch(resetStatus());
-        }
-    }, [success, error, dispatch]);
-  const handleDelet = async ({ penaltyID }) => {
-    try {
-        const result = await dispatch(deletePen(penaltyID));
-        setModToDelete(null);
-        if (deletePen.fulfilled.match(result)) {
-            toast.success("تم الحذف بنجاح");
-            dispatch(fetchAllPen());
-        } else {
-            toast.error("فشل الحذف");
-        }
-    } catch (err) {
-        toast.error("حدث خطأ أثناء الحذف");
-    } finally {
-        dispatch(resetStatus());
+  useEffect(() => {
+  if (verfySuccess) {
+    toast.success("✅ تم تأكيد العقوبة بنجاح");
+    dispatch(resetStatus()); // تفريغ بعد إظهار toast
+  }
+}, [verfySuccess, dispatch]);
+
+useEffect(() => {
+  if (plateSuccess) {
+    toast.success("📌 تم طي العقوبة بنجاح");
+    dispatch(resetStatus());
+  }
+}, [plateSuccess, dispatch]);
+
+useEffect(() => {
+  if (error) {
+    toast.error(error);
+    dispatch(resetStatus());
+  }
+}, [error, dispatch]);
+
+  const rowsSource = useMemo(() => {
+    if (Array.isArray(penalties)) return penalties;
+    if (Array.isArray(penalties?.data)) return penalties.data;
+    return [];
+  }, [penalties]);
+
+  const handleOpenConfirm = (id, type) => {
+    setSelectedId(id);
+    setActionType(type);
+    setConfirmOpen(true);
+  };
+
+  const handleConfirm = () => {
+    if (!selectedId || !actionType) return;
+
+    if (actionType === "verify") {
+      dispatch(verifyPen({  "penalty_id": selectedId }));
+    } else if (actionType === "plate") {
+      dispatch(platePen({  "penalty_id": selectedId }));
     }
-};
 
-const handleEditSubmit = async () => {
-    try {
-        const result = await dispatch(updatePen({
-            id: editId,
-            data: {
-                type: editType,
-                value: Number(editValue),
-            }
-        }));
-        if (updatePen.fulfilled.match(result)) {
-            toast.success("تم التعديل بنجاح");
-            dispatch(fetchAllPen());
-        } else {
-            toast.error("فشل التعديل");
-        }
-    } catch (err) {
-        toast.error("خطأ أثناء التعديل");
-    } finally {
-        setIsEditOpen(false);
-        dispatch(resetStatus());
-    }
-};
+    setConfirmOpen(false);
+    setSelectedId(null);
+    setActionType(null);
+  };
 
-    return (
-        <div className="penlties-list">
-            <h2>العقوبات</h2>
-            {/*{loading && <p>جاري التحميل...</p>}*/}
+  const handleCancel = () => {
+    setConfirmOpen(false);
+    setSelectedId(null);
+    setActionType(null);
+  };
 
-            {/*{!loading && (*/}
-            {/*    <>*/}
-            {/*        {penalties.length === 0 ? (*/}
-            {/*            <h3>لا يوجد عقوبات لعرضها</h3>*/}
-            {/*        ) : (*/}
-
-            {/*            <div>*/}
-            {/*                <div className="filtered">*/}
-            {/*                    <input*/}
-            {/*                        type="text"*/}
-            {/*                        placeholder="ابحث حسب نوع العقوبة..."*/}
-            {/*                        value={filterText}*/}
-            {/*                        onChange={(e) => setFilterText(e.target.value)}*/}
-            {/*                        className="filter-input"*/}
-            {/*                    />*/}
-            {/*                    <input*/}
-            {/*                        type="number"*/}
-            {/*                        placeholder="ابحث حسب الغرامة..."*/}
-            {/*                        value={filterValue}*/}
-            {/*                        onChange={(e) => setFilterValue(e.target.value)}*/}
-            {/*                        className="filter-input"*/}
-            {/*                    />*/}
-            {/*                </div>*/}
-            {/*                <table className="table">*/}
-            {/*                    <thead>*/}
-            {/*                        <tr>*/}
-            {/*                            <th>نوع العقوبة</th>*/}
-            {/*                            <th>الغرامة</th>*/}
-            {/*                            <th>الإجراءات</th>*/}
-            {/*                        </tr>*/}
-            {/*                    </thead>*/}
-            {/*                    <tbody>*/}
-            {/*                        {filteredPenalties.map((penalty) => (*/}
-            {/*                            <tr key={penalty.id}>*/}
-            {/*                                <td>{penalty.type}</td>*/}
-            {/*                                <td>{penalty.value}</td>*/}
-            {/*                                <td>*/}
-            {/*                                    <DeleteIcon*/}
-            {/*                                        onClick={() => setModToDelete({ penaltyID: penalty.id, name: penalty.type })}*/}
-            {/*                                        style={{*/}
-
-            {/*                                            cursor: "pointer",*/}
-            {/*                                            color: "red",*/}
-            {/*                                            margin: "8px"*/}
-            {/*                                        }} />*/}
-            {/*                                    <EditIcon*/}
-            {/*                                       onClick={() => {*/}
-            {/*                                            setEditType(penalty.type);*/}
-            {/*                                            setEditValue(penalty.value);*/}
-            {/*                                            setEditId(penalty.id);*/}
-            {/*                                            setIsEditOpen(true);*/}
-            {/*                                        }}*/}
-            {/*                                        style={{*/}
-            {/*                                            cursor: "pointer",*/}
-            {/*                                            color: "#E38EE9",*/}
-            {/*                                            margin: "8px"*/}
-            {/*                                        }} />*/}
-
-            {/*                                </td>*/}
-            {/*                            </tr>*/}
-            {/*                        ))}*/}
-            {/*                    </tbody>*/}
-            {/*                </table>*/}
-            {/*            </div>*/}
-            {/*        )}*/}
-            {/*    </>*/}
-            {/*)}*/}
-            {/*<ConfirmModal*/}
-            {/*    isOpen={!!modToDelete}*/}
-            {/*    title="تأكيد الحذف"*/}
-            {/*    message={`هل تريد حذف ${modToDelete?.name}؟`}*/}
-            {/*    onConfirm={() => handleDelet(modToDelete)}*/}
-            {/*    onCancel={() => setModToDelete(null)}*/}
-            {/*/>*/}
-            {/*       <EditPen*/}
-            {/*    open={isEditOpen}*/}
-            {/*    onClose={() => setIsEditOpen(false)}*/}
-            {/*    onSubmit={handleEditSubmit}*/}
-            {/*    type={editType}*/}
-            {/*    setType={setEditType}*/}
-            {/*    value={editValue}*/}
-            {/*    setValue={setEditValue}*/}
-            {/*/>*/}
+  const columns = [
+    { field: "full_name", headerName: "اسم الموظف", flex: 1, minWidth: 150 },
+    { field: "title", headerName: "العنوان", flex: 1, minWidth: 120 },
+    { field: "pay_status", headerName: "حالة الدفع", flex: 0.8, minWidth: 110 },
+    {
+      field: "pleated",
+      headerName: "مطوية",
+      flex: 0.6,
+      minWidth: 90,
+      renderCell: (params) => (params.value ? "مطوية" : "غير مطوية"),
+    },
+    { field: "add_date", headerName: "تاريخ الإضافة", flex: 0.9, minWidth: 120 },
+    { field: "value", headerName: "القيمة", flex: 0.7, minWidth: 100 },
+    { field: "start_month", headerName: "بداية الشهر", flex: 0.9, minWidth: 120 },
+    { field: "months", headerName: "عدد الأشهر", flex: 0.6, minWidth: 90 },
+    {
+      field: "actions",
+      headerName: "الإجراءات",
+      sortable: false,
+      flex: 1,
+      renderCell: (params) => (
+        <div style={{ display: "flex", gap: 10, margin: "20px" }}>
+          <CheckCircleIcon
+            style={{ cursor: "pointer",color:"#E38EE9" }}
+            titleAccess="تأكيد العقوبة"
+            onClick={() => handleOpenConfirm(params.row.id, "verify")}
+          />
+          <BookmarkRemoveIcon
+            style={{ cursor: "pointer",color:"#8C80BF" }}
+            titleAccess="طي العقوبة"
+            onClick={() => handleOpenConfirm(params.row.id, "plate")}
+          />
         </div>
-    );
+      ),
+    },
+  ];
+
+  const rows = useMemo(
+    () =>
+      rowsSource.map((pen) => ({
+        id: pen.id,
+        full_name: pen.employee?.full_name || "",
+        title: pen.title ?? "",
+        pay_status: pen.pay_status ?? "",
+        pleated: Boolean(pen.pleated),
+        add_date: pen.add_date ? new Date(pen.add_date).toLocaleDateString("ar-EG") : "",
+        value: pen.value ?? "",
+        start_month: pen.start_month ? new Date(pen.start_month).toLocaleDateString("ar-EG") : "",
+        months: pen.months ?? "",
+      })),
+    [rowsSource]
+  );
+
+  return (
+    <div className="penlties-list" style={{ height: 520, width: "100%" }}>
+      <h2 >العقوبات</h2>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        loading={loading}
+        disableRowSelectionOnClick
+        pageSizeOptions={[5, 10, 25]}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 10, page: 0 } },
+        }}
+        localeText={{
+          noRowsLabel: "لا توجد بيانات",
+          footerRowSelected: (count) => `${count} صفوف محددة`,
+        }}
+        sx={{
+          direction: "rtl",
+          fontFamily: "'Cairo', sans-serif",
+          "& .MuiDataGrid-cell": { textAlign: "right" },
+          "& .MuiDataGrid-columnHeaderTitle": { textAlign: "right", fontWeight: "bold" },
+          "& .MuiDataGrid-columnHeaders": { backgroundColor: "#f5f5f5" },
+          "& .MuiDataGrid-row": { minHeight: 40 },
+        }}
+      />
+
+      <ConfirmModal
+        isOpen={confirmOpen}
+        title={actionType === "verify" ? "تأكيد العقوبة" : "طي العقوبة"}
+        message={
+          actionType === "verify"
+            ? "هل أنت متأكد أنك تريد تأكيد هذه العقوبة؟"
+            : "هل أنت متأكد أنك تريد طي هذه العقوبة؟"
+        }
+        onConfirm={handleConfirm}
+        onCancel={handleCancel}
+      />
+    </div>
+  );
 };
 
 export default PenaltiesList;

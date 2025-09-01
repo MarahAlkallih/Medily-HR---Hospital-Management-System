@@ -1,29 +1,34 @@
+// EditModal.jsx
 import React, { useState } from "react";
 import ReactDOM from "react-dom";
-import "./EditModal.css"; 
+import "./EditModal.css";
+import DynamicField from "../../FormField/DynamicField";
 
-const EditModal = ({ field, value, onClose, onSave, selectOptions }) => {
+const EditModal = ({ field, type = "text", value, onClose, onSave, options = [] }) => {
   const [newValue, setNewValue] = useState(value);
 
-  const handleChange = (e) => {
-    setNewValue(e.target.value);
-  };
+  const handleChange = (e) => setNewValue(e.target.value);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     onSave(field, newValue);
+    onClose();
   };
 
-  return (
-    <div className="edit-emp-modal-backdrop">
-      <div className="edit-emp-modal-content">
+  return ReactDOM.createPortal(
+    <div className="edit-emp-modal-backdrop" onClick={onClose}>
+      <div className="edit-emp-modal-content" onClick={(e) => e.stopPropagation()}>
         <h3>تعديل {field}</h3>
         <form onSubmit={handleSubmit}>
-          <input
-            type="text"
+          <DynamicField
+            label={field}
+            type={type}         // نص، رقم، تاريخ، select
             value={newValue}
-            onChange={(e) => setNewValue(e.target.value)}
+            name={field}
+            onChange={handleChange}
+            options={options}   // إذا الحقل select
           />
+
           <div className="edit-emp-modal-buttons">
             <button type="submit" className="edit-emp-button">حفظ</button>
             <button type="button" className="edit-emp-button-cancel" onClick={onClose}>إلغاء</button>

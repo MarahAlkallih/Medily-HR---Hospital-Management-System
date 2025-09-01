@@ -13,7 +13,7 @@
 
 .add-pen {
   font-family: 'Cairo', sans-serif;
-  background-color: #e74c3c; 
+  background-color: var(--purble); 
   color: white;
   border: none;
   padding: 10px 16px;
@@ -25,5 +25,27 @@
 }
 
 .add-pen:hover {
-  background-color: #c0392b; 
+  background-color: var(--lelac-color); 
+}
+
+.MuiDataGrid-root {
+  font-family: 'Cairo', sans-serif;
+  direction: rtl; 
+}
+
+
+.MuiDataGrid-columnHeaders {
+  background-color: #f5f5f5;
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+}
+
+.MuiDataGrid-cell {
+  font-size: 13px;
+  color: #555;
+}
+
+.MuiDataGrid-row {
+  min-height: 40px;
 }

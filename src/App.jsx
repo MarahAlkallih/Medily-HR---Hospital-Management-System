@@ -117,7 +117,7 @@ function App() {
                              <Route path="penalties">
                     <Route index element={<Navigate to="list" />} />
                     <Route path="list" element={<PenaltiesList />} />
-                    <Route path="add" element={<AddPenalties />} />
+                    {/* <Route path="add" element={<AddPenalties />} /> */}
 
                 </Route>
 

@@ -1,5 +1,6 @@
-// src/components/StatCard.jsx
+
 import React from 'react';
+import './statCard.css'
 
 const StatCard = ({ title, value, icon, info, color, delay }) => {
     return (

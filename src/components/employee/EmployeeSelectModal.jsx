@@ -11,7 +11,11 @@ const EmployeeSelect = ({ onSelect, disabled, error }) => {
     const loadEmployees = async (inputValue = '', page = 1) => {
         try {
             const limit = 10;
-            const action = await dispatch(fetchEmp({ search: inputValue, page, limit }));
+            const action = await dispatch(fetchEmp({
+                page,
+                limit,
+                name: inputValue  // Pass search parameter
+            }));
             const result = action.payload;
 
             return {
@@ -44,6 +48,7 @@ const EmployeeSelect = ({ onSelect, disabled, error }) => {
             placeholder="اختر موظفاً..."
             isDisabled={disabled}
             error={error}
+            debounceTimeout={300} // Set debounce to 300ms
             renderOption={(e) => (
                 <div>
                     <strong>{e.full_name}</strong>

@@ -1,19 +1,23 @@
 import api from "../../app/Api";
 
-export const FetchEmpService = async (page = 1, limit = 10) => {
+
+export const FetchEmpService = async (page = 1, limit = 10, name = '') => {
     try {
-        const response = await api.get('/employees', {
-            params: {
-                page,
-                limit
-            }
-        });
+        const params = {
+            page,
+            limit
+        };
+
+         if (name) {
+            params.name = name;
+        }
+
+        const response = await api.get('/employees', { params });
         return response.data;
     } catch(error) {
         throw error.response?.data || {message: "خطأ غير متوقع أثناء جلب البيانات"}
     }
 }
-
 
 export const GetByIDSevice=async (id)=>{
   try{

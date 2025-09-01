@@ -1,5 +1,5 @@
 // components/common/select/AsyncSelectPaginate.jsx
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { AsyncPaginate } from 'react-select-async-paginate';
 import { components } from 'react-select';
 import PropTypes from 'prop-types';
@@ -12,10 +12,31 @@ const AsyncSelectPaginate = ({
                                  placeholder = 'اختر...',
                                  isDisabled = false,
                                  error = '',
-                                 debounceTimeout = 500,
+                                 debounceTimeout = 300,
                                  noOptionsMessage,
                                  renderOption,
                              }) => {
+    const [inputValue, setInputValue] = useState('');
+    const [debouncedInputValue, setDebouncedInputValue] = useState('');
+    const timeoutRef = useRef(null);
+
+
+    useEffect(() => {
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+        }
+
+        timeoutRef.current = setTimeout(() => {
+            setDebouncedInputValue(inputValue);
+        }, debounceTimeout);
+
+        return () => {
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+        };
+    }, [inputValue, debounceTimeout]);
+
     const customComponents = {
         Option: ({ data, ...props }) => (
             <components.Option {...props}>
@@ -29,8 +50,8 @@ const AsyncSelectPaginate = ({
         ),
     };
 
-    const loadOptionsHandler = async (inputValue, loadedOptions, { page }) => {
-        const response = await loadOptions(inputValue, page);
+    const loadOptionsHandler = async (searchValue, loadedOptions, { page }) => {
+        const response = await loadOptions(debouncedInputValue, page);
         return {
             options: response.data,
             hasMore: response.hasMore,
@@ -40,16 +61,21 @@ const AsyncSelectPaginate = ({
         };
     };
 
+    const handleInputChange = (newValue) => {
+        setInputValue(newValue);
+    };
+
     return (
         <div className="async-select-wrapper">
             <AsyncPaginate
                 value={value}
                 onChange={onChange}
+                onInputChange={handleInputChange}
                 loadOptions={loadOptionsHandler}
                 additional={{ page: 1 }}
                 placeholder={placeholder}
                 isDisabled={isDisabled}
-                debounceTimeout={debounceTimeout}
+                debounceTimeout={0}
                 noOptionsMessage={noOptionsMessage}
                 components={customComponents}
             />

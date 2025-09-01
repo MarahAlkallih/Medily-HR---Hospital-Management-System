@@ -5,6 +5,7 @@
     height: 100vh;
     direction: rtl;
     overflow: visible;
+    scroll-behavior: smooth;
 }
 
 .loan-main-content {
@@ -498,4 +499,33 @@ textarea.form-control {
     padding: 20px;
     text-align: center;
     color: #e74c3c;
+}
+
+
+.load-more-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.load-more-button {
+    background-color:var(--purble);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s;
+}
+
+.load-more-button:hover {
+    background-color: #7f47ef;
+}
+
+.load-more-button:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
 }

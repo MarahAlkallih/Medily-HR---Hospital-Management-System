@@ -1,13 +1,12 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { fetchAllPayments, fetchPaymentById } from './LoanPaymentServices';
+import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
+import {fetchAllPayments, fetchPaymentById} from './LoanPaymentServices';
 
 
 export const getAllPayments = createAsyncThunk(
     'loanPayment/fetchAllPayments',
     async (loanId, { rejectWithValue }) => {
         try {
-            const response = await fetchAllPayments(loanId);
-            return response;
+            return await fetchAllPayments(loanId);
         } catch (error) {
             return rejectWithValue(error.response.data);
         }
@@ -18,8 +17,7 @@ export const getPaymentById = createAsyncThunk(
     'loanPayment/fetchPaymentById',
     async (paymentId, { rejectWithValue }) => {
         try {
-            const response = await fetchPaymentById(paymentId);
-            return response;
+            return await fetchPaymentById(paymentId);
         } catch (error) {
             return rejectWithValue(error.response.data);
         }

@@ -283,10 +283,14 @@
     padding: 25px;
     position: sticky;
     top: 20px;
+
 }
 
 .calculation-actions {
     margin-bottom: 25px;
+    display: flex;
+    flex-direction: column !important;
+    gap: 15px;
 }
 
 .calculate-btn {
@@ -646,5 +650,79 @@
 
     .page-size-selector {
         margin-left: 0;
+    }
+}
+
+/* Add to EmployeeSalaryCalculation.css */
+/* Recalculate toggle styles */
+.recalculate-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background-color: #f8f9ff;
+    border-radius: 10px;
+    border: 1px solid #d0d0ff;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.recalculate-toggle:hover {
+    background-color: #f0f0ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(140, 128, 191, 0.1);
+}
+
+.recalculate-toggle label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #2c3e50;
+    flex: 1;
+    margin: 0;
+}
+
+.recalculate-toggle input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #8C80BF;
+    cursor: pointer;
+}
+
+.tooltip-icon {
+    color: #8C80BF;
+    cursor: help;
+    font-size: 16px;
+}
+
+/* Disabled state */
+.recalculate-toggle.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.recalculate-toggle.disabled label,
+.recalculate-toggle.disabled input {
+    cursor: not-allowed;
+}
+
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+    .calculation-actions {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .recalculate-toggle {
+        margin-bottom: 0;
+        margin-right: 15px;
+        flex: 1;
+    }
+
+    .calculate-btn {
+        flex: 2;
     }
 }

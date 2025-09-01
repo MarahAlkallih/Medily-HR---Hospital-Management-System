@@ -78,11 +78,11 @@ export const calculateSalariesByJobTitle = createAsyncThunk(
 
 export const calculateSalariesByEmployees = createAsyncThunk(
     'salary/calculateByEmployees',
-    async (employeeIds, { rejectWithValue }) => {
+    async ({ids,recalculate}, { rejectWithValue }) => {
         try {
 
 
-            return await calculateByEmployees(employeeIds);
+            return await calculateByEmployees({ids,recalculate});
 
 
         } catch (error) {
@@ -115,7 +115,17 @@ const salarySlice = createSlice({
     initialState,
     reducers: {
         setFilters: (state, action) => {
-            state.filters = { ...state.filters, ...action.payload };
+            // Handle month conversion when setting filters
+            const newFilters = { ...action.payload };
+
+            if (newFilters.month) {
+                // Convert month number to YYYY-MM format
+                const year = new Date().getFullYear();
+                const month = newFilters.month.toString().padStart(2, '0');
+                newFilters.month = `${year}-${month}`;
+            }
+
+            state.filters = {  ...newFilters };
         },
         resetSalaryState: (state) => {
             state.list = [];

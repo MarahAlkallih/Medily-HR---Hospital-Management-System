@@ -367,12 +367,9 @@
 
     export const selectHasMore = state => state.loan.hasMore;
     export const selectCurrentPage = state => state.loan.currentPage;
-    export const selectTotalPages = state => state.loan.totalPages;
 
 
     export const selectAllLoans = state => state.loan.loans;
-    export const selectLoanById = (state, loanId) => state.loan.loans.find(loan => loan.id === loanId);
-    export const selectCurrentLoan = state => state.loan.currentLoan;
     export const selectLoansStatus = state => state.loan.status;
     export const selectLoansError = state => state.loan.error;
     export const selectOperationStatus = state => state.loan.operationStatus;

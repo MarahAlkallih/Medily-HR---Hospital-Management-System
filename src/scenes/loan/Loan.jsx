@@ -14,6 +14,7 @@ import {
 } from "../../features/loan/crud/LoanSlice.js";
 import {throttle} from "lodash";
 import {useNavigate} from "react-router-dom";
+import EmployeeSelect from "../../components/employee/EmployeeSelectModal.jsx";
 
 
 const formatNumber = (num) => {
@@ -42,6 +43,7 @@ const Loan = () => {
     const dispatch = useDispatch();
     const { statistic, statisticStatus } = useSelector(state => state.loan);
     const [loading, setLoading] = useState(true);
+    const [employeeData,setEmployeeData ]=useState([]);
 
     // table status
     const loans = useSelector(selectAllLoans);
@@ -69,6 +71,13 @@ const Loan = () => {
     }, [dispatch]);
 
 
+    const handleEmployeeSelect = (employee) => {
+        setEmployeeData(prev => ({
+            ...prev,
+            employee_id: employee.id,
+            employee_name: employee.full_name
+        }));
+    };
 
 
     const handleLoadMore = () => {
@@ -140,9 +149,7 @@ const Loan = () => {
                             <h2 className="section-title">
                                 <i className="fas fa-list"></i> سجل القروض والسلف
                             </h2>
-                            <div className="search-box">
-                                <input type="text" className="form-control" placeholder="ابحث عن قرض أو موظف..." />
-                            </div>
+                            <EmployeeSelect onSelect={handleEmployeeSelect}/>
                         </div>
 
                         <LoansTable

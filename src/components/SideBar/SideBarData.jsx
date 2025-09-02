@@ -5,7 +5,7 @@ import rightsIcon from '../../assets/sidebar/Get-Cash.svg';
 import decisionsIcon from '../../assets/sidebar/Project-Management.svg';
 import proceduresIcon from '../../assets/sidebar/Services.svg';
 import { AdminPanelSettingsOutlined } from '@mui/icons-material';
-import ReportProblemIcon from '@mui/icons-material/ReportProblem';
+import GavelIcon from '@mui/icons-material/Gavel';
 import { Ban } from "lucide-react";
 export const getSideBarData = () => {
   const role = localStorage.getItem('role');
@@ -47,11 +47,11 @@ export const getSideBarData = () => {
       icon: <img src={proceduresIcon} height={30} width={30} alt="الإجراءات" />,
       link: "/procedures",
     },
-    //   {
-    //   title: "العقوبات",
-    //   icon: <Ban height={20} width={20} alt="العقوبات" />,
-    //   link: "/penalties",
-    // },
+      {
+      title: "العقوبات",
+      icon: <GavelIcon height={20} width={20} alt="العقوبات" />,
+      link: "/penalties",
+    },
 
   ];
 

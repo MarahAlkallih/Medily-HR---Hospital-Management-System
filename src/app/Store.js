@@ -16,6 +16,7 @@ import  salaryReducer from "../features/salary/salarySlice.js"
 import EmpSalaryModsSlice from "../features/SalaryMods/SalaryModsSlice.js";
 import loanSlice from "../features/loan/crud/LoanSlice.js";
 import penaltiesSlice from "../features/penalties/PenaltiesSlice.js";
+
  const store= configureStore({
  reducer:{
      topbar:topbarReducer,

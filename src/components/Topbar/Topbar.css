@@ -83,7 +83,7 @@
 }
 
 .tab-button.active {
-    background: linear-gradient(90deg, #E38EE9, #8C80BF);
+    background: linear-gradient(90deg, #a58ee9, #8C80BF);
     color: white;
     border: none;
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);

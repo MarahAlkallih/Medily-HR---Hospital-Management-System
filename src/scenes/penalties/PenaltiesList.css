@@ -1,8 +1,9 @@
 .penalties-list{
-    direction: rtl;
+    
     margin: 20px;
     
 }
+
 .penalties-table{
   width: 100%;
   border-collapse: collapse;
@@ -15,10 +16,12 @@
 }
 .penalties-filtered{
   margin: 10px;
+  
 }
 .penalties-filtered input{
   margin: 20px;
   height: 40px;
   padding: 5px;
   border-radius: 5px;
+  direction: rtl;
 }

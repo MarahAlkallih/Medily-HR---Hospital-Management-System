@@ -1,0 +1,33 @@
+/* AddpenMod.css */
+.pen-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pen-modal-overlay-closed {
+  display: none;
+}
+
+.card-container {
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+.btnmod{
+  width: 100px;
+  margin: 20px;
+  height: 40px;
+  font-family: 'Cairo', sans-serif;
+  border-radius: 5px;
+}

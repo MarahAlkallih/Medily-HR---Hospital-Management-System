@@ -6,7 +6,7 @@ import './EmployeeDetails.css';
 import EditModal from "../../components/Modal/editModal/EditModal.jsx";
 import PersonalDetails from "./EmployeeInfo/PersonalDetails";
 import SalaryModsDetails from "./EmployeeInfo/SalaryModsDetails";
-
+import EmpPenList from "./penalty/empPenalties.jsx";
 const DisplayDetails = () => {
   const [activeTab, setActiveTab] = useState('personal');
   const [editField, setEditField] = useState(null);
@@ -40,10 +40,10 @@ const DisplayDetails = () => {
               <SalaryModsDetails />
             </div>
         );
-      case 'benefits':
+      case 'penalties':
         return (
             <div className="employee-details-content">
-              <p>محتوى المستحقات الخاصة</p>
+             <EmpPenList/>
             </div>
         );
       default:
@@ -75,10 +75,10 @@ const DisplayDetails = () => {
             الحسميات والمستحقات
           </button>
           <button
-              className={activeTab === 'benefits' ? 'employee-details-tab-button active' : 'employee-details-tab-button'}
-              onClick={() => setActiveTab('benefits')}
+              className={activeTab === 'penalties' ? 'employee-details-tab-button active' : 'employee-details-tab-button'}
+              onClick={() => setActiveTab('penalties')}
           >
-            المستحقات الخاصة
+            العقوبات الخاصة
           </button>
         </div>
 

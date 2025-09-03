@@ -1,51 +1,60 @@
-.details-sections {
+.personal-emp-details-sections {
   display: flex;
-  gap: 20px;
+  gap: 30px;
   flex-wrap: wrap;
 }
 
-.details-section {
+.personal-emp-details-section {
   flex: 1;
   min-width: 300px;
 }
 
-.section-title {
+.personal-emp-section-title {
   margin-bottom: 10px;
   font-weight: bold;
   border-bottom: 1px solid #ccc;
   padding-bottom: 5px;
 }
 
-.section-grid {
+.personal-emp-section-grid {
   display: grid;
   grid-template-columns: 1fr; /* عمود واحد في الموبايل */
-  gap: 10px;
+  gap: 20px;
 }
 
 @media (min-width: 900px) {
-  .section-grid {
+  .personal-emp-section-grid {
     grid-template-columns: 1fr 1fr; /* عمودين على الشاشات الكبيرة */
   }
 }
 
-.detail-card {
+.personal-emp-detail-card {
   display: flex;
   gap: 10px;
   padding: 8px;
   border: 1px solid #ddd;
   border-radius: 8px;
   background: #fff;
+  border-right: 3px solid #E38EE9;
+  transition: all 0.3s ease;
 }
 
-.icon {
+.personal-emp-detail-card:hover {
+  cursor: pointer;
+  transform: translateY(-5px); 
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); 
+}
+
+
+.personal-emp-icon {
   font-size: 24px;
-  color: #555;
+  color: #b1afaf;
 }
 
-.info .label {
+.personal-emp-label {
   font-weight: bold;
 }
 
-.info .value {
+.personal-emp-value {
   margin-top: 2px;
 }

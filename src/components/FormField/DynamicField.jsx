@@ -1,4 +1,4 @@
-// DynamicField.jsx
+
 import "./InputField.css";
 import React from "react";
 
@@ -23,9 +23,9 @@ const DynamicField = ({ label, type, value, onChange, options = [], name, error 
         </select>
       ) : (
         <input
-          type={type} // هون ممكن يكون text أو number أو date
+          type={type}
           className="input-form"
-          value={value}
+          value={value || ""}
           name={name}
           onChange={onChange}
         />

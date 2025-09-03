@@ -56,7 +56,7 @@ export const resetPassword = createAsyncThunk(
     "auth/resetPassword",
     async ({ username, newPassword }, { rejectWithValue }) => {
         try {
-            const response = await api.patch('/auth/reset_password', {
+            const response = await api.post('/auth/reset_password', {
                 username,
                 newPassword
             });

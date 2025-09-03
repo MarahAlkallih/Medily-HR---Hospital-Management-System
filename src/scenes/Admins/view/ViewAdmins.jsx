@@ -15,8 +15,8 @@ import {
     Select,
     Skeleton,
 } from "@mui/material";
+import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
 import {
-    MoreVert,
     Edit,
     Delete,
     AdminPanelSettings,
@@ -29,13 +29,14 @@ import {
     getAllAdmins,
     removeAdmin,
      updateAdminRole,
-} from "../../features/admins/AdminSlice";
-import { getRoles } from "../../features/admins/roles/RoleSlice";
+} from "../../../features/admins/AdminSlice.js";
+import { getRoles } from "../../../features/admins/roles/RoleSlice.js";
 import { toast } from "react-toastify";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { arEG } from "@mui/material/locale";
-import {getSalaries} from "../../features/salary/salarySlice.js";
-const ConfirmModal = React.lazy(() => import( "../../components/global/ConfirmModal.jsx") );
+import {getSalaries} from "../../../features/salary/salarySlice.js";
+import {useNavigate} from "react-router-dom";
+const ConfirmModal = React.lazy(() => import( "../../../components/global/ConfirmModal.jsx") );
 
 const rtlTheme = createTheme(
     {
@@ -51,6 +52,7 @@ const ViewAdmins = () => {
     const dispatch = useDispatch();
     const { errors,admins, loading } = useSelector((state) => state.admins);
     const { roles } = useSelector((state) => state.roles);
+    const navigate = useNavigate();
 
     const [anchorEl, setAnchorEl] = useState(null);
     const [selectedAdmin, setSelectedAdmin] = useState({});
@@ -147,13 +149,19 @@ const ViewAdmins = () => {
                 }
             },
             {
+
                 field: "actions",
-                headerName: "الإجراءات",
+                headerName: "التفاصيل",
                 sortable: false,
                 width: 80,
                 renderCell: ( params ) => (
-                    <IconButton onClick={( e ) => handleOpenMenu(e, params.row)}>
-                        <MoreVert/>
+                    <IconButton onClick={() => {
+                        console.log(params.row.id);
+                        navigate(`/admins/list/view/${params.row.id}`)
+                    }}
+                                sx={{ color: '#E38EE9', marginRight:'30px' }}
+                    >
+                        <ArrowCircleLeftIcon/>
                     </IconButton>
                 ),
             },

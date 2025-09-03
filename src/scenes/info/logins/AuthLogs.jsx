@@ -1,11 +1,17 @@
-import React from 'react';
+import LogsListPage from "../../../components/listLogs/LogsListPage.jsx";
+import { fetchAllLoginLogs, setPage, setItemsPerPage } from "../../../features/info/logins/AuthLogsSlice.js";
 
-const AuthLogs = () => {
+const LoginLogsPage = () => {
     return (
-        <div>
-            auth logs
-        </div>
+        <LogsListPage
+            title="سجلات الدخول"
+            sliceSelector={(state) => state.loginLogs}
+            fetchAction={fetchAllLoginLogs}
+            setPage={setPage}
+            setItemsPerPage={setItemsPerPage}
+            withPagination={false}
+        />
     );
 };
 
-export default AuthLogs;
+export default LoginLogsPage;

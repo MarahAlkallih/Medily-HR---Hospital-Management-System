@@ -21,7 +21,7 @@ export default function RolesPage() {
       editAction={editRole}
       deleteAction={deleteRole}
       resetStatusAction={resetStatus}
-      selectData={(state) => state.roles.roles}
+      selectData={(state) => state.roles.roles.filter((r) => r.name !== 'super')}
       selectLoading={(state) => state.roles.loading}
       selectError={(state) => state.roles.error}
       selectSuccess={(state) => state.roles.success}

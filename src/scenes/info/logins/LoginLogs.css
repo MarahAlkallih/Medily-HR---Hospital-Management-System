@@ -1,0 +1,332 @@
+.login-logs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Cairo', 'Noto Kufi Arabic', sans-serif;
+}
+
+.login-logs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--purble, #8C80BF);
+    animation: fadeIn 0.8s ease;
+}
+
+.login-logs-header h1 {
+    font-weight: 700;
+    color: var(--purble, #8C80BF);
+    font-size: 2rem;
+}
+
+.log-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.limit-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.limit-selector select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: white;
+    font-family: inherit;
+}
+
+.logs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.log-item {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: slideIn 0.5s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+    border-left: 4px solid var(--lelac-color, #E38EE9);
+}
+
+.log-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.log-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    font-size: 2rem;
+    color: var(--purble, #8C80BF);
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 700;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.user-username {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.log-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.log-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.log-action {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.log-method, .log-url {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.method-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.85em;
+    text-transform: uppercase;
+}
+
+.log-url {
+    background-color: #f5f5f5;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.log-status {
+    display: flex;
+    align-items: center;
+}
+
+.status-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-code {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.loading-container, .loading-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    gap: 15px;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--purble, #8C80BF);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.no-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: #888;
+    gap: 15px;
+}
+
+.no-data i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.pagination-controls button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--button-color, linear-gradient(45deg, #E38EE9, #8C80BF));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+}
+
+.pagination-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-info {
+    font-weight: 600;
+    color: var(--purble, #8C80BF);
+}
+
+.error-container {
+    background-color: #ffebee;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.error-container h3 {
+    color: #c62828;
+    margin-bottom: 10px;
+    justify-content: center;
+}
+
+.retry-button {
+    padding: 10px 20px;
+    background-color: var(--purble, #8C80BF);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .login-logs-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .log-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .log-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .status-info {
+        align-items: flex-start;
+    }
+
+    .pagination-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Delay animations for each item */
+.log-item:nth-child(1) { animation-delay: 0.1s; }
+.log-item:nth-child(2) { animation-delay: 0.2s; }
+.log-item:nth-child(3) { animation-delay: 0.3s; }
+.log-item:nth-child(4) { animation-delay: 0.4s; }
+.log-item:nth-child(5) { animation-delay: 0.5s; }
+.log-item:nth-child(6) { animation-delay: 0.6s; }
+.log-item:nth-child(7) { animation-delay: 0.7s; }
+.log-item:nth-child(8) { animation-delay: 0.8s; }
+.log-item:nth-child(9) { animation-delay: 0.9s; }
+.log-item:nth-child(10) { animation-delay: 1.0s; }

@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
-import {addAdmin, resetStatus} from '../../features/admins/AdminSlice';
-import { getRoles } from '../../features/admins/roles/RoleSlice';
+import {addAdmin, resetStatus} from '../../../features/admins/AdminSlice.js';
+import { getRoles } from '../../../features/admins/roles/RoleSlice.js';
 import './AddAdmin.css';
-import useToast from '../../components/hooks/useToast.jsx'
+import useToast from '../../../components/hooks/useToast.jsx'
 
 const AddAdmin = () => {
     const dispatch = useDispatch();

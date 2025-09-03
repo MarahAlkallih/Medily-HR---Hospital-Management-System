@@ -12,8 +12,8 @@ import AddEmployee from "./scenes/employee-management/AddEmployee.jsx";
 import DisplayEmployees from "./scenes/employee-management/DisplayEmployees.jsx";
 import DisplayDeductions from "./scenes/deduction/DisplayDeductions.jsx";
 import DisplayRights from "./scenes/rights/DisplayRights.jsx";
-import AddAdmins from "./scenes/Admins/AddAdmins.jsx";
-import ViewAdmins from "./scenes/Admins/ViewAdmins.jsx";
+import AddAdmins from "./scenes/Admins/addAdmin/AddAdmins.jsx";
+import ViewAdmins from "./scenes/Admins/view/ViewAdmins.jsx";
 import DisplayDetails from './scenes/employee-management/DisplayEmployeeDetails.jsx';
 import EditEmployee from './scenes/employee-management/EditEmployee.jsx';
 import JobTitlesPage from './scenes/procedures/jobTitles-mangement/JobTitlesPage.jsx'
@@ -40,7 +40,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import CreatePersonalLoanPage from "./scenes/loan/personal-loan/PersonalLoanModal.jsx";
 import CreateAdvancedLoanPage from "./scenes/loan/advanced-loan/CreateAdvancedLoan.jsx";
 import GetLoan from "./scenes/loan/one-loan/getLoan.jsx";
-import {OneAdmin} from './scenes/Admins/OneAdmin/OneAdmin.jsx';
+import {OneAdmin} from './scenes/Admins/manage/OneAdmin.jsx';
 import Statistic from "./scenes/info/statistics/Statistic.jsx";
 import AuthLogs from "./scenes/info/logins/AuthLogs.jsx";
 import Logs from "./scenes/info/InfoLogs/Logs.jsx";
@@ -135,11 +135,11 @@ function App() {
                     {/* procedures */}
 
                     <Route path="procedures">
-                        <Route index element={<Navigate to={"job-titles"}/>}/>
-                        <Route path="job-titles" element={<JobTitlesPage/>}/>
-
-                        <Route path={"classes"} element={<ClassesPage/>}/>
-                        <Route path={"academic-qualification"} element={<QualificationsPage/>}/>
+                        <Route index element={<Navigate to={"job-titles"}/>} />
+                        <Route path="job-titles" element={<JobTitlesPage/>} />
+                        <Route path={"classes"} element={<ClassesPage/>} />
+                        <Route path={"academic-qualification"} element={<QualificationsPage/>} />
+                        <Route path={"statistic"} element={<Statistic/>} />
                     </Route>
 
                     {/* admins */}
@@ -149,16 +149,14 @@ function App() {
                         <Route path="add" element={<AddAdmins/>}/>
                         <Route path="roles" element={<RolesPage/>}/>
                         <Route path="list/view/:id" element={<OneAdmin/>}/>
+                        <Route path={"info"}>
+                            <Route path={"logs"} element={<Logs/>} />
+                            <Route path={"logins"} element={<AuthLogs/>} />
+                        </Route>
                     </Route>
 
                     {/* info */}
 
-                    <Route path={"info"}>
-                        <Route index element={<Navigate to="statistic" />}/>
-                        <Route path={"statistic"} element={<Statistic/>} />
-                        <Route path={"logs"} element={<Logs/>} />
-                        <Route path={"logins"} element={<AuthLogs/>} />
-                    </Route>
 
                     <Route index element={<Navigate to="/employees/list" replace/>}/>
                     <Route path={'profile'} element={<ProfilePage/>}/>

@@ -12,7 +12,7 @@ import {
 } from "@mui/material";
 import { styled } from '@mui/system';
 
-// أنماط مخصصة
+
 const StyledDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiPaper-root': {
     borderRadius: '10px',

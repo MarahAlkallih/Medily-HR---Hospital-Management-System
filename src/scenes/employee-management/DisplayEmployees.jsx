@@ -54,15 +54,15 @@ const DisplayEmployees = () => {
         }));
     }, [dispatch, pagination.currentPage, pagination.itemsPerPage]);
 
-    useEffect(() => {
-        if (success) {
-            notifySuccess("تم حذف الموظف");
-            dispatch(fetchEmp({
-                page: pagination.currentPage,
-                limit: pagination.itemsPerPage
-            }));
-        }
-    }, [success]);
+    // useEffect(() => {
+    //     if (success) {
+    //         notifySuccess("تم حذف الموظف");
+    //         dispatch(fetchEmp({
+    //             page: pagination.currentPage,
+    //             limit: pagination.itemsPerPage
+    //         }));
+    //     }
+    // }, [success]);
 
     const formatDate = (dateString) => {
         if (!dateString) return "";

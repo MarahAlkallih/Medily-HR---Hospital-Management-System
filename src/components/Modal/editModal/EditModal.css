@@ -52,13 +52,10 @@
   padding: 5px;
   cursor: pointer;
   transition: all 0.3s ease;
-
+   width: 80px;
 }
 
-.edit-emp-modal-buttons .edit-emp-button:hover{
-  background-color: #6a23f8;
 
-}
 
 .edit-emp-modal-buttons .edit-emp-button-cancel{
   font-family: "Cairo", sans-serif;
@@ -68,7 +65,7 @@
   border-radius: 5px;
   cursor: pointer;
   transition: all 0.3s ease;
-
+  width: 80px;
 }
 
 .edit-emp-modal-buttons .edit-emp-button-cancel:hover {

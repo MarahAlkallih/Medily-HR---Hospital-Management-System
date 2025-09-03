@@ -1,5 +1,5 @@
 .input-form {
-  border-radius: 40px;
+  border-radius: 20px;
   border: 1px solid gray; 
   width: 220px;
   height: 46px;
@@ -25,6 +25,7 @@
   background-position: right 10px center;
   background-size: 16px;
   font-family: 'Cairo', sans-serif;
+  direction: rtl;
 
 }
 

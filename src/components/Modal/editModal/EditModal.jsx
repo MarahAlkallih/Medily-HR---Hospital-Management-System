@@ -5,13 +5,13 @@ import "./EditModal.css";
 import DynamicField from "../../FormField/DynamicField";
 
 const EditModal = ({ field, type = "text", value, onClose, onSave, options = [] }) => {
-  const [newValue, setNewValue] = useState(value);
+  const [newValue, setNewValue] = useState(value || "");
 
   const handleChange = (e) => setNewValue(e.target.value);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave(field, newValue);
+    onSave(field, newValue); 
     onClose();
   };
 
@@ -22,16 +22,17 @@ const EditModal = ({ field, type = "text", value, onClose, onSave, options = [] 
         <form onSubmit={handleSubmit}>
           <DynamicField
             label={field}
-            type={type}         // نص، رقم، تاريخ، select
+            type={type}
             value={newValue}
             name={field}
             onChange={handleChange}
-            options={options}   // إذا الحقل select
+            options={options}
           />
 
           <div className="edit-emp-modal-buttons">
-            <button type="submit" className="edit-emp-button">حفظ</button>
+          
             <button type="button" className="edit-emp-button-cancel" onClick={onClose}>إلغاء</button>
+              <button type="submit" className="edit-emp-button">حفظ</button>
           </div>
         </form>
       </div>

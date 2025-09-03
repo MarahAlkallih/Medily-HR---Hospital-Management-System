@@ -48,6 +48,7 @@
   font-size: 18px;
   color: #555;
   padding: 20px;
+  direction: rtl;
 }
 
 .employee-details-edit-icon {

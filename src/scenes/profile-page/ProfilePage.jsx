@@ -3,6 +3,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import { changePassword, resetPasswordChangeState } from '../../features/auth/authSlice';
 import useToast from '../../components/hooks/useToast.jsx';
 import { getErrorMessage } from "../../components/utils/errorMessage.js";
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import './ProfilePage.css';
 
 const ProfilePage = () => {
@@ -18,6 +20,11 @@ const ProfilePage = () => {
         confirmPassword: ""
     });
     const [passwordErrors, setPasswordErrors] = useState({});
+    const [showPasswords, setShowPasswords] = useState({
+        oldPassword: false,
+        newPassword: false,
+        confirmPassword: false
+    });
 
     const handlePasswordChange = (e) => {
         const { name, value } = e.target;
@@ -26,13 +33,19 @@ const ProfilePage = () => {
             [name]: value
         }));
 
-
         if (passwordErrors[name]) {
             setPasswordErrors(prev => ({
                 ...prev,
                 [name]: ""
             }));
         }
+    };
+
+    const togglePasswordVisibility = (field) => {
+        setShowPasswords(prev => ({
+            ...prev,
+            [field]: !prev[field]
+        }));
     };
 
     const validatePasswordForm = () => {
@@ -74,7 +87,11 @@ const ProfilePage = () => {
                 newPassword: "",
                 confirmPassword: ""
             });
-
+            setShowPasswords({
+                oldPassword: false,
+                newPassword: false,
+                confirmPassword: false
+            });
 
             setTimeout(() => {
                 dispatch(resetPasswordChangeState());
@@ -93,6 +110,11 @@ const ProfilePage = () => {
             confirmPassword: ""
         });
         setPasswordErrors({});
+        setShowPasswords({
+            oldPassword: false,
+            newPassword: false,
+            confirmPassword: false
+        });
         dispatch(resetPasswordChangeState());
     };
 
@@ -141,7 +163,7 @@ const ProfilePage = () => {
                             </div>
                         </div>
 
-                        {/* قسم تغيير كلمة المرور */}
+
                         <div className="personal-profile-password-section">
                             {!showChangePassword ? (
                                 <button
@@ -160,13 +182,21 @@ const ProfilePage = () => {
 
                                     <div className="personal-profile-form-group">
                                         <label>كلمة المرور الحالية</label>
-                                        <input
-                                            type="password"
-                                            name="oldPassword"
-                                            value={passwordForm.oldPassword}
-                                            onChange={handlePasswordChange}
-                                            className={passwordErrors.oldPassword ? "error" : ""}
-                                        />
+                                        <div className="password-input-wrapper">
+                                            <input
+                                                type={showPasswords.oldPassword ? "text" : "password"}
+                                                name="oldPassword"
+                                                value={passwordForm.oldPassword}
+                                                onChange={handlePasswordChange}
+                                                className={passwordErrors.oldPassword ? "error" : ""}
+                                            />
+                                            <span
+                                                className="password-toggle"
+                                                onClick={() => togglePasswordVisibility('oldPassword')}
+                                            >
+                                                {showPasswords.oldPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                                            </span>
+                                        </div>
                                         {passwordErrors.oldPassword && (
                                             <span className="personal-profile-error">{passwordErrors.oldPassword}</span>
                                         )}
@@ -174,13 +204,21 @@ const ProfilePage = () => {
 
                                     <div className="personal-profile-form-group">
                                         <label>كلمة المرور الجديدة</label>
-                                        <input
-                                            type="password"
-                                            name="newPassword"
-                                            value={passwordForm.newPassword}
-                                            onChange={handlePasswordChange}
-                                            className={passwordErrors.newPassword ? "error" : ""}
-                                        />
+                                        <div className="password-input-wrapper">
+                                            <input
+                                                type={showPasswords.newPassword ? "text" : "password"}
+                                                name="newPassword"
+                                                value={passwordForm.newPassword}
+                                                onChange={handlePasswordChange}
+                                                className={passwordErrors.newPassword ? "error" : ""}
+                                            />
+                                            <span
+                                                className="password-toggle"
+                                                onClick={() => togglePasswordVisibility('newPassword')}
+                                            >
+                                                {showPasswords.newPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                                            </span>
+                                        </div>
                                         {passwordErrors.newPassword && (
                                             <span className="personal-profile-error">{passwordErrors.newPassword}</span>
                                         )}
@@ -188,13 +226,21 @@ const ProfilePage = () => {
 
                                     <div className="personal-profile-form-group">
                                         <label>تأكيد كلمة المرور</label>
-                                        <input
-                                            type="password"
-                                            name="confirmPassword"
-                                            value={passwordForm.confirmPassword}
-                                            onChange={handlePasswordChange}
-                                            className={passwordErrors.confirmPassword ? "error" : ""}
-                                        />
+                                        <div className="password-input-wrapper">
+                                            <input
+                                                type={showPasswords.confirmPassword ? "text" : "password"}
+                                                name="confirmPassword"
+                                                value={passwordForm.confirmPassword}
+                                                onChange={handlePasswordChange}
+                                                className={passwordErrors.confirmPassword ? "error" : ""}
+                                            />
+                                            <span
+                                                className="password-toggle"
+                                                onClick={() => togglePasswordVisibility('confirmPassword')}
+                                            >
+                                                {showPasswords.confirmPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                                            </span>
+                                        </div>
                                         {passwordErrors.confirmPassword && (
                                             <span className="personal-profile-error">{passwordErrors.confirmPassword}</span>
                                         )}

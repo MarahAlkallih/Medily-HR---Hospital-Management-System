@@ -426,6 +426,48 @@
 
 
 
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+    color: var(--lelac-color, #E38EE9);
+}
+
+
+
+@media (max-width: 768px) {
+    .password-toggle {
+        right: 8px;
+    }
+
+    .password-input-wrapper input {
+        padding-right: 40px;
+    }
+}
+
+
+
 @media (max-width: 768px) {
     .personal-profile-password-actions {
         flex-direction: column;

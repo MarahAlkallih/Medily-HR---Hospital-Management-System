@@ -291,6 +291,50 @@ const topbarConfig = {
         ],
     },
 
+// ================== info ==================
+    "/info/statistic": {
+        sectionTitle: "المعلومات و الاحصاءات",
+        paths: ["المعلومات و الاحصاءات"],
+        tabs: [
+            {label: "سجل النشاطات", path: "/info/logs"},
+            {label: "سجل الدخول", path: "/info/logins"},
+            {label: "المعلومات و الاحصاءات", path: "/info/statistic"},
+
+        ],
+    },
+
+    "/info/logs": {
+        sectionTitle: "المعلومات و الاحصاءات",
+        paths: ["المعلومات", "سجل النشاطات"],
+        tabs: [
+            {label: "سجل النشاطات", path: "/info/logs"},
+            {label: "سجل الدخول", path: "/info/logins"},
+            {label: "المعلومات و الاحصاءات", path: "/info/statistic"},
+
+        ],
+    },
+
+    "/info/logins": {
+        sectionTitle: "المعلومات و الاحصاءات",
+        paths: ["المعلومات", "سجل الدخول"],
+        tabs: [
+            {label: "سجل النشاطات", path: "/info/logs"},
+            {label: "سجل الدخول", path: "/info/logins"},
+            {label: "المعلومات و الاحصاءات", path: "/info/statistic"},
+
+        ],
+    },
+
+
+    // ======================= profile =======================
+    "/profile":{
+        sectionTitle: "معلومات الملف الشخصي",
+        paths: ['الملف الشخصي'],
+        tabs: []
+    }
+
+
+
     // "/penalties/add": {
     //     sectionTitle: "إضافة عقوبة",
     //     paths: ["العقوبات","إضافة عقوبة"],

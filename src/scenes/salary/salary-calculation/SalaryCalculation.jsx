@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
     calculateSalariesByClass,
@@ -7,11 +7,11 @@ import {
     calculateSalariesByAcademicQualifications
 } from '../../../features/salary/salarySlice.js';
 import './SalaryCalculation.css';
-import {getClasses} from "../../../features/classes/ClassSlice.js";
-import {getJobs} from "../../../features/job title/jobTitlesSlice.js";
-import {getAcademicModsByMod} from "../../../features/salary-modifications/relation/SalaryModRelationSlice.js";
-import {getAQ} from "../../../features/academic qualifications/aqSlice.js";
-import {fetchEmp} from "../../../features/employees/EmpSlice.js";
+import { getClasses } from "../../../features/classes/ClassSlice.js";
+import { getJobs } from "../../../features/job title/jobTitlesSlice.js";
+import { getAcademicModsByMod } from "../../../features/salary-modifications/relation/SalaryModRelationSlice.js";
+import { getAQ } from "../../../features/academic qualifications/aqSlice.js";
+import { fetchEmp } from "../../../features/employees/EmpSlice.js";
 import useToast from '../../../components/hooks/useToast.jsx';
 
 export default function SalaryCalculation() {
@@ -24,10 +24,10 @@ export default function SalaryCalculation() {
     const { data: employees } = useSelector(state => state.employees);
     const {
         list = [],
-            status,
-            error,
-            salaryCount,
-            totalSalaries
+        status,
+        error,
+        salaryCount,
+        totalSalaries
     } = useSelector(state => state.salary);
 
     const [selectedClasses, setSelectedClasses] = useState([]);
@@ -35,6 +35,7 @@ export default function SalaryCalculation() {
     const [selectedQualifications, setSelectedQualifications] = useState([]);
     const [selectedEmployees, setSelectedEmployees] = useState([]);
     const [calculationType, setCalculationType] = useState('classes');
+    const [recalculate, setRecalculate] = useState(false); // حالة إعادة الاحتساب
 
     useEffect(() => {
         dispatch(getClasses());
@@ -94,19 +95,31 @@ export default function SalaryCalculation() {
         try {
             switch (calculationType) {
                 case 'classes':
-                    await dispatch(calculateSalariesByClass(selectedClasses));
+                    await dispatch(calculateSalariesByClass({
+                        classIds: selectedClasses,
+                        recalculate
+                    }));
                     break;
 
                 case 'jobs':
-                    await dispatch(calculateSalariesByJobTitle(selectedJobTitles));
+                    await dispatch(calculateSalariesByJobTitle({
+                        jobTitleIds: selectedJobTitles,
+                        recalculate
+                    }));
                     break;
 
                 case 'aqs':
-                    await dispatch(calculateSalariesByAcademicQualifications(selectedQualifications));
+                    await dispatch(calculateSalariesByAcademicQualifications({
+                        aqIds: selectedQualifications,
+                        recalculate
+                    }));
                     break;
 
                 case 'employees':
-                    await dispatch(calculateSalariesByEmployees(selectedEmployees));
+                    await dispatch(calculateSalariesByEmployees({
+                        ids: selectedEmployees,
+                        recalculate
+                    }));
                     break;
 
                 default:
@@ -118,10 +131,6 @@ export default function SalaryCalculation() {
             notifyError(`حدث خطأ أثناء الاحتساب: ${err.message || 'يرجى المحاولة مرة أخرى'}`);
         }
     };
-
-    // const totalSalaries = useMemo(() => {
-    //     return Array.isArray(list) ? list.reduce((sum, i) => sum + (i.final_value || 0), 0) : 0;
-    // }, [list]);
 
     const formatNumber = (num) => {
         if (typeof num !== 'number' || isNaN(num)) {
@@ -292,6 +301,22 @@ export default function SalaryCalculation() {
                 )}
             </div>
 
+
+            <div className="salary-calc-recalculate-option">
+                <label className="salary-calc-recalculate-label">
+                    <input
+                        type="checkbox"
+                        checked={recalculate}
+                        onChange={(e) => setRecalculate(e.target.checked)}
+                        className="salary-calc-recalculate-checkbox"
+                    />
+                    <span>إعادة احتساب الرواتب المحتسبة مسبقاً</span>
+                </label>
+                <p className="salary-calc-recalculate-hint">
+                    عند تفعيل هذا الخيار، سيتم إعادة احتساب جميع الرواتب حتى لو كانت محتسبة مسبقاً
+                </p>
+            </div>
+
             <div className="salary-calc-action-bar">
                 <button
                     className="salary-calc-calculate-btn"
@@ -307,25 +332,22 @@ export default function SalaryCalculation() {
                         'احتساب الرواتب'
                     )}
                 </button>
-
             </div>
 
             <div className="salary-calc-results-summary">
                 <div className="salary-calc-summary-item">
                     <span className="salary-calc-summary-label">عدد الموظفين المحتسبة رواتبهم:</span>
                     <span className="salary-calc-summary-value">
-            {formatNumber(salaryCount)}
-        </span>
+                        {formatNumber(salaryCount)}
+                    </span>
                 </div>
                 <div className="salary-calc-summary-item">
                     <span className="salary-calc-summary-label">إجمالي الرواتب:</span>
                     <span className="salary-calc-summary-value">
-            {formatNumber(totalSalaries)} SYP
-        </span>
+                        {formatNumber(totalSalaries)} SYP
+                    </span>
                 </div>
             </div>
-
-
         </div>
     );
 }

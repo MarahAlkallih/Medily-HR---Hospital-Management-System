@@ -50,9 +50,9 @@ export const getSalaryDetails = createAsyncThunk(
 
 export const calculateSalariesByClass = createAsyncThunk(
     'salary/calculateByClass',
-    async (classIds, { rejectWithValue }) => {
+    async ( {classIds,recalculate}, { rejectWithValue }) => {
         try {
-            return await calculateByClasses(classIds);
+            return await calculateByClasses(classIds,recalculate);
         } catch (error) {
             return rejectWithValue(error.response?.data?.message ||
                 error.response?.data?.error ||
@@ -64,9 +64,9 @@ export const calculateSalariesByClass = createAsyncThunk(
 
 export const calculateSalariesByJobTitle = createAsyncThunk(
     'salary/calculateByJobTitle',
-    async (jobTitleIds, { rejectWithValue }) => {
+    async ( {jobTitleIds,recalculate}, { rejectWithValue }) => {
         try {
-            return await calculateByJobTitles(jobTitleIds);
+            return await calculateByJobTitles(jobTitleIds,recalculate);
         } catch (error) {
             return rejectWithValue(error.response?.data?.message ||
                 error.response?.data?.error ||
@@ -82,7 +82,7 @@ export const calculateSalariesByEmployees = createAsyncThunk(
         try {
 
 
-            return await calculateByEmployees({ids,recalculate});
+            return await calculateByEmployees(ids,recalculate);
 
 
         } catch (error) {
@@ -99,9 +99,9 @@ export const calculateSalariesByEmployees = createAsyncThunk(
 
 export const calculateSalariesByAcademicQualifications = createAsyncThunk(
     'salary/calculateByAcademicQualifications',
-    async (aqIds, { rejectWithValue }) => {
+    async ({aqIds,recalculate}, { rejectWithValue }) => {
         try {
-            return await calculateByAcademicQualifications(aqIds);
+            return await calculateByAcademicQualifications(aqIds,recalculate);
         } catch (error) {
             return rejectWithValue(error.response?.data?.message ||
                 error.response?.data?.error ||

@@ -1,61 +1,73 @@
-import React from 'react';
-import employeeIcon from '../../assets/sidebar/organization-chart.png';
-import deductionsIcon from '../../assets/sidebar/Low-Price.svg';
-import rightsIcon from '../../assets/sidebar/Get-Cash.svg';
-import decisionsIcon from '../../assets/sidebar/Project-Management.svg';
-import proceduresIcon from '../../assets/sidebar/Services.svg';
-import { AdminPanelSettingsOutlined } from '@mui/icons-material';
-import GavelIcon from '@mui/icons-material/Gavel';
-import { Ban } from "lucide-react";
+import {
+  People,
+  MoneyOff,
+  MonetizationOn,
+  AccountBalance,
+  RequestQuote,
+  ListAlt,
+  Gavel,
+  Info,
+  AdminPanelSettings
+} from '@mui/icons-material';
+
 export const getSideBarData = () => {
   const role = localStorage.getItem('role');
 
-  const adminItem = {
+  const superItem = {
     title: "المشرفين",
-    icon: <AdminPanelSettingsOutlined style={{ fontSize: 20 }} />,
+    icon: <AdminPanelSettings fontSize="small" />,
     link: "/admins",
+  };
+
+  const adminItem = {
+    title: "الاحصاءات والمعلومات",
+    icon: <Info fontSize="small" />,
+    link: "/info",
   };
 
   const baseItems = [
     {
       title: "إدارة الموظفين",
-      icon: <img src={employeeIcon} height={30} width={30} alt="الموظفين" />,
+      icon: <People fontSize="small" />,
       link: "/employees",
     },
     {
       title: "إدارة الخصومات",
-      icon: <img src={deductionsIcon} height={30} width={30} alt="الخصومات" />,
+      icon: <MoneyOff fontSize="small" />,
       link: "/deductions/list",
     },
     {
       title: "إدارة المستحقات",
-      icon: <img src={rightsIcon} height={30} width={30} alt="المستحقات" />,
+      icon: <MonetizationOn fontSize="small" />,
       link: "/allowances/list",
     },
     {
-      title: "قسم المحاسبة",
-      icon: <img src={decisionsIcon} height={30} width={30} alt="الرواتب" />,
+      title: "القسم المالي (الرواتب)",
+      icon: <AccountBalance fontSize="small" />,
       link: "/salaries",
     },
     {
-      title: "القسم قروض",
-      icon: <img src={decisionsIcon} height={30} width={30} alt="القروض" />,
+      title: "القروض",
+      icon: <RequestQuote fontSize="small" />,
       link: "/loans",
     },
     {
       title: "الإجراءات",
-      icon: <img src={proceduresIcon} height={30} width={30} alt="الإجراءات" />,
+      icon: <ListAlt fontSize="small" />,
       link: "/procedures",
     },
-      {
+    {
       title: "العقوبات",
-      icon: <GavelIcon height={20} width={20} alt="العقوبات" />,
+      icon: <Gavel fontSize="small" />,
       link: "/penalties",
     },
-
   ];
 
-   if (role === 'super') {
+  if (role === 'super') {
+    return [superItem, adminItem, ...baseItems];
+  }
+
+  if (role === 'admin') {
     return [adminItem, ...baseItems];
   }
 

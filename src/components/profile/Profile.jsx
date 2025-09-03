@@ -40,8 +40,8 @@ const Profile = () => {
     };
 
     const handleAccountClick = () => {
-        setShowDetails(true);
         setMenuOpen(false);
+        navigate('/profile');
     };
 
     const confirmLogout = () => {
@@ -117,9 +117,7 @@ const Profile = () => {
                 onConfirm={confirmLogout}
             />
 
-            {showDetails && (
-                <AdminDetailsPopup onClose={() => setShowDetails(false)} />
-            )}
+
         </div>
     );
 };

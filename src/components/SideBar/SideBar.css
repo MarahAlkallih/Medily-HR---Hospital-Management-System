@@ -87,15 +87,20 @@
 .sidebar-item.selected {
     width: 90%;
     background: linear-gradient(45deg, #E38EE9, #8C80BF);
-    color: white;
+    color: white !important;
     font-weight: 600;
     border-top-left-radius: 25px;
     border-bottom-left-radius: 25px;
 }
 
-.sidebar-item.selected .icon img {
-    filter: brightness(0) invert(1);
-    transition: filter 0.3s ease;
+.sidebar-item.selected .icon svg {
+    color: white;
+    fill: white;
+}
+
+.sidebar-item.not .icon svg {
+    color: var(--text-main-color);
+    fill: var(--text-main-color);
 }
 
 .sidebar-link {

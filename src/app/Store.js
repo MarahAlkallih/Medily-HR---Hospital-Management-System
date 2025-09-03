@@ -15,7 +15,8 @@ import salaryModRelationSlice from "../features/salary-modifications/relation/Sa
 import  salaryReducer from "../features/salary/salarySlice.js"
 import EmpSalaryModsSlice from "../features/SalaryMods/SalaryModsSlice.js";
 import loanSlice from "../features/loan/crud/LoanSlice.js";
-import penaltiesSlice from "../features/penalties/PenaltiesSlice.js";
+import penaltiesSlice from "../features/penalties/PenaltiesSlice.js"
+import infoLogsSlice from "../features/info/InfoLogs/InfoLogs.js"
 
  const store= configureStore({
  reducer:{
@@ -36,6 +37,7 @@ import penaltiesSlice from "../features/penalties/PenaltiesSlice.js";
      empSalaryModsSlice:EmpSalaryModsSlice,
      loan:loanSlice,
      penalties:penaltiesSlice,
+     infoLogs:infoLogsSlice,
 
  }
 });

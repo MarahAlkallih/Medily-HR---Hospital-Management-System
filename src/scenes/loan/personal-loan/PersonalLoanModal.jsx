@@ -71,7 +71,6 @@ const CreatePersonalLoanPage = () => {
         try {
 
             setLoading(true);
-            notifyInfo('جاري الإرسال...');
 
             dispatch(createPersonalLoan(loanData));
             notifySuccess('تمت إضافة القرض بنجاح');

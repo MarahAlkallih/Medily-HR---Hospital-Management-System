@@ -52,6 +52,7 @@ const GetLoan = () => {
         value: Number(paymentValue)
       })).unwrap();
       setPaymentValue('');
+      dispatch(fetchLoanById(Number(id)));
       dispatch(getAllPayments(loanData.id));
       notifySuccess('تم اضافة دفعة للقرض بنجاح');
     } catch (error) {

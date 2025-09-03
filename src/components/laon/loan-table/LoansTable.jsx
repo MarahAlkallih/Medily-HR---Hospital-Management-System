@@ -50,18 +50,6 @@ const LoansTable = ( {
         );
     }
 
-    if (status === 'failed' && currentPage === 1) {
-        return (
-            <div className="error-container">
-                <FaExclamationCircle className="error-icon"/>
-                <h3>حدث خطأ في تحميل البيانات</h3>
-                <p>{getErrorMessage(error) || 'يرجى المحاولة مرة أخرى لاحقًا'}</p>
-                <button onClick={onRetry} className="retry-button">
-                    إعادة المحاولة
-                </button>
-            </div>
-        );
-    }
 
     if (displayedLoans.length === 0) {
         return (

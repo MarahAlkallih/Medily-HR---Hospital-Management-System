@@ -1,16 +1,15 @@
 // App.jsx
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import './App.css';
-import { Routes, Route, Navigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { checkAuth } from "./features/auth/AuthSlice.js";
+import {Navigate, Route, Routes} from "react-router-dom";
+import {useDispatch, useSelector} from "react-redux";
+import {checkAuth} from "./features/auth/AuthSlice.js";
 import SplashScreen from "./scenes/splash/SplashScreen.jsx";
 import Layout from "./layout/Layout.jsx";
 import Login from "./scenes/login/Login.jsx";
 import ProtectedRoute from "./components/ProtectedRouter.jsx";
 import AddEmployee from "./scenes/employee-management/AddEmployee.jsx";
 import DisplayEmployees from "./scenes/employee-management/DisplayEmployees.jsx";
-import AddDecision from "./scenes/decision/AddDecision.jsx";
 import DisplayDeductions from "./scenes/deduction/DisplayDeductions.jsx";
 import DisplayRights from "./scenes/rights/DisplayRights.jsx";
 import AddAdmins from "./scenes/Admins/AddAdmins.jsx";
@@ -22,14 +21,12 @@ import {ToastContainer} from "react-toastify";
 import QualificationsPage from "./scenes/procedures/qualifications/QualificationsPage.jsx";
 import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
 import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
-import SalaryModForm from "./scenes/salaryMod/SalaryModForm.jsx";
 // import SalaryModView from "./scenes/salaryMod/SalaryModView.jsx";
 // import AddSalaryMod from "./scenes/salaryMod/AddSalaryMod.jsx";
 // import EditSalaryMod from "./scenes/salaryMod/EditSalaryMod.jsx";
 // import SalaryList from "./scenes/salary/SalaryList.jsx";
 // import SalaryDetails from "./scenes/salary/SalaryDetails.jsx"
 // import SalaryCalculation from "./scenes/salary/SalaryCalculation.jsx";
-import AddPenalties from './scenes/penalties/AddPenalties.jsx';
 import PenaltiesList from './scenes/penalties/PenaltiesList.jsx';
 import SalaryModView from "./scenes/salaryMod/salary-mod-view/SalaryModView.jsx";
 import AddSalaryMod from "./scenes/salaryMod/add-salary-mod/AddSalaryMod.jsx";
@@ -43,13 +40,17 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import CreatePersonalLoanPage from "./scenes/loan/personal-loan/PersonalLoanModal.jsx";
 import CreateAdvancedLoanPage from "./scenes/loan/advanced-loan/CreateAdvancedLoan.jsx";
 import GetLoan from "./scenes/loan/one-loan/getLoan.jsx";
-import { OneAdmin } from './scenes/Admins/OneAdmin/OneAdmin.jsx';
+import {OneAdmin} from './scenes/Admins/OneAdmin/OneAdmin.jsx';
+import Statistic from "./scenes/info/statistics/Statistic.jsx";
+import AuthLogs from "./scenes/info/logins/AuthLogs.jsx";
+import Logs from "./scenes/info/InfoLogs/Logs.jsx";
+import ProfilePage from "./scenes/profile-page/ProfilePage.jsx";
 
 function App() {
     const [splash, setSplash] = useState(true);
     const [showConnectionMessage, setShowConnectionMessage] = useState(false);
     const dispatch = useDispatch();
-    const { loading } = useSelector((state) => state.auth);
+    const {loading} = useSelector(( state ) => state.auth);
 
     useEffect(() => {
         dispatch(checkAuth());
@@ -65,7 +66,7 @@ function App() {
         return (
             <SplashScreen onFinish={() => setSplash(false)}>
                 {showConnectionMessage && (
-                    <div style={{ color: "white", marginTop: "20px", fontSize: "1.2rem" }}>
+                    <div style={{color: "white", marginTop: "20px", fontSize: "1.2rem"}}>
                         جارٍ التحقق من الاتصال...
                     </div>
                 )}
@@ -76,88 +77,99 @@ function App() {
     return (
         <>
             <Routes>
-            <Route path="/login" element={<Login />} />
+                <Route path="/login" element={<Login/>}/>
 
-            <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-                {/* employees */}
-                <Route path="employees">
-                    <Route index element={<Navigate to="list" />} />
-                    <Route path="list" element={<DisplayEmployees />} />
-                    <Route path="add" element={<AddEmployee />} />
-                    <Route path=":id" element={<DisplayDetails/>} />
-                    <Route path=":id/edit" element={<EditEmployee/>}/>
+                <Route path="/" element={<ProtectedRoute><Layout/></ProtectedRoute>}>
+                    {/* employees */}
+                    <Route path="employees">
+                        <Route index element={<Navigate to="list"/>}/>
+                        <Route path="list" element={<DisplayEmployees/>}/>
+                        <Route path="add" element={<AddEmployee/>}/>
+                        <Route path=":id" element={<DisplayDetails/>}/>
+                        <Route path=":id/edit" element={<EditEmployee/>}/>
+                    </Route>
+
+                    {/* salary */}
+                    <Route path="salaries">
+                        <Route index element={<Navigate to="list"/>}/>
+                        <Route path="list" element={<SalaryList/>}/>
+                        <Route path="add" element={<SalaryCalculation/>}/>
+                        <Route path={"add/employee"} element={<EmployeeSalaryCalculation/>}/>
+                        <Route path={"view/:id"} element={<SalaryDetails/>}/>
+                    </Route>
+
+                    <Route path="deductions">
+                        <Route index element={<Navigate to="list"/>}/>
+                        <Route path="list" element={<DisplayDeductions/>}/>
+                        <Route path="add" element={<AddSalaryMod modType="deduction"/>}/>
+                        <Route path="edit/:id" element={<EditSalaryMod modType="deduction"/>}/>
+                        <Route path="view/:id" element={<SalaryModView modType="deduction"/>}/>
+                    </Route>
+
+                    <Route path="allowances">
+                        <Route index element={<Navigate to="list"/>}/>
+                        <Route path="list" element={<DisplayRights/>}/>
+                        <Route path="add" element={<AddSalaryMod modType="allowance"/>}/>
+                        <Route path="edit/:id" element={<EditSalaryMod modType="allowance"/>}/>
+                        <Route path="view/:id" element={<SalaryModView modType="allowance"/>}/>
+                    </Route>
+                    {/*//---penalties*/}
+
+                    <Route path="penalties">
+                        <Route index element={<Navigate to="list"/>}/>
+                        <Route path="list" element={<PenaltiesList/>}/>
+                        {/* <Route path="add" element={<AddPenalties />} /> */}
+
+                    </Route>
+
+
+                    {/* loans */}
+                    <Route path="loans">
+                        <Route index element={<Loan/>}/>
+                        <Route path="create-personal" element={<CreatePersonalLoanPage/>}/>
+                        <Route path="create-advanced" element={<CreateAdvancedLoanPage/>}/>
+                        <Route path={"view/:id"} element={<GetLoan/>}/>
+                    </Route>
+
+
+                    {/* procedures */}
+
+                    <Route path="procedures">
+                        <Route index element={<Navigate to={"job-titles"}/>}/>
+                        <Route path="job-titles" element={<JobTitlesPage/>}/>
+
+                        <Route path={"classes"} element={<ClassesPage/>}/>
+                        <Route path={"academic-qualification"} element={<QualificationsPage/>}/>
+                    </Route>
+
+                    {/* admins */}
+                    <Route path={"admins"}>
+                        <Route index element={<Navigate to="list"/>}/>
+                        <Route path="list" element={<ViewAdmins/>}/>
+                        <Route path="add" element={<AddAdmins/>}/>
+                        <Route path="roles" element={<RolesPage/>}/>
+                        <Route path="list/view/:id" element={<OneAdmin/>}/>
+                    </Route>
+
+                    {/* info */}
+
+                    <Route path={"info"}>
+                        <Route index element={<Navigate to="statistic" />}/>
+                        <Route path={"statistic"} element={<Statistic/>} />
+                        <Route path={"logs"} element={<Logs/>} />
+                        <Route path={"logins"} element={<AuthLogs/>} />
+                    </Route>
+
+                    <Route index element={<Navigate to="/employees/list" replace/>}/>
+                    <Route path={'profile'} element={<ProfilePage/>}/>
+
                 </Route>
 
-                {/* salary */}
-                <Route path="salaries">
-                    <Route index element={<Navigate to="list" />} />
-                    <Route path="list" element={<SalaryList />} />
-                    <Route path="add" element={<SalaryCalculation />} />
-                    <Route path={"add/employee"} element={<EmployeeSalaryCalculation />} />
-                    <Route path={"view/:id"} element={<SalaryDetails />} />
-                </Route>
 
-                <Route path="deductions">
-                    <Route index element={<Navigate to="list" />} />
-                    <Route path="list" element={<DisplayDeductions />} />
-                    <Route path="add" element={<AddSalaryMod modType="deduction" />} />
-                    <Route path="edit/:id" element={<EditSalaryMod modType="deduction" />} />
-                    <Route path="view/:id" element={<SalaryModView modType="deduction" />} />
-                </Route>
-
-                <Route path="allowances">
-                    <Route index element={<Navigate to="list" />} />
-                    <Route path="list" element={<DisplayRights />} />
-                    <Route path="add" element={<AddSalaryMod modType="allowance" />} />
-                    <Route path="edit/:id" element={<EditSalaryMod modType="allowance" />} />
-                    <Route path="view/:id" element={<SalaryModView modType="allowance" />} />
-                </Route>
-                {/*//---penalties*/}
-
-                             <Route path="penalties">
-                    <Route index element={<Navigate to="list" />} />
-                    <Route path="list" element={<PenaltiesList />} />
-                    {/* <Route path="add" element={<AddPenalties />} /> */}
-
-                </Route>
-
-
-                {/* loans */}
-                <Route path="loans">
-                    <Route index element={<Loan />} />
-                    <Route path="create-personal" element={<CreatePersonalLoanPage />} />
-                    <Route path="create-advanced" element={<CreateAdvancedLoanPage />} />
-                    <Route path={"view/:id"} element={<GetLoan/>} />
-                </Route>
-
-
-                {/* procedures */}
-
-                <Route path="procedures">
-                    <Route index element={<Navigate to={"job-titles"} />} />
-                    <Route path="job-titles" element={<JobTitlesPage />} />
-
-                    <Route path={"classes"} element={<ClassesPage />} />
-                    <Route path={"academic-qualification"} element={<QualificationsPage />} />
-                </Route>
-
-                {/* admins */}
-                <Route path={"admins"}>
-                    <Route index element={<Navigate to="list" />} />
-                    <Route path="list" element={<ViewAdmins />} />
-                    <Route path="add" element={<AddAdmins />} />
-                    <Route path="roles" element={<RolesPage />} />
-                    <Route path="list/view/:id" element={<OneAdmin />} />
-                </Route>
-
-
-                <Route index element={<Navigate to="/employees/list" replace />} />
-            </Route>
-
-            <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-        <ToastContainer position="top-left" />
-    </>
+                <Route path="*" element={<Navigate to="/login" replace/>}/>
+            </Routes>
+            <ToastContainer position="top-left"/>
+        </>
     );
 }
 

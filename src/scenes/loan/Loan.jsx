@@ -44,6 +44,8 @@ const Loan = () => {
     const { statistic, statisticStatus } = useSelector(state => state.loan);
     const [loading, setLoading] = useState(true);
     const [employeeData,setEmployeeData ]=useState([]);
+    const [selectedEmployeeId, setSelectedEmployeeId] = useState(null);
+
 
     // table status
     const loans = useSelector(selectAllLoans);
@@ -72,19 +74,20 @@ const Loan = () => {
 
 
     const handleEmployeeSelect = (employee) => {
-        setEmployeeData(prev => ({
-            ...prev,
-            employee_id: employee.id,
-            employee_name: employee.full_name
-        }));
+        setSelectedEmployeeId(employee.id);
+        dispatch(resetLoans());
+        dispatch(fetchAllLoans(1, { employee_id: employee.id }));
+        lastPageRequested.current = 1;
     };
+
 
 
     const handleLoadMore = () => {
         if (hasMore && status !== 'loading') {
-            dispatch(fetchAllLoans(currentPage + 1));
+            dispatch(fetchAllLoans(currentPage + 1, { employee_id: selectedEmployeeId }));
         }
     };
+
 
 
     //card data

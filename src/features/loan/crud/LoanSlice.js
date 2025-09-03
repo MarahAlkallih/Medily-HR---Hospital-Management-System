@@ -26,17 +26,17 @@
 
 
     export const fetchAllLoans = createAsyncThunk(
-        'loan/fetchAllLoans',
-        async (page = 1, { rejectWithValue }) => {
+        'loan/fetchAll',
+        async ({ page = 1, filters = {} } = {}, { rejectWithValue }) => {
             try {
-                const response = await api.get(`/loans?page=${page}`);
-                return {
-                    data: response.data?.data ?? response.data ?? [],
-                    currentPage: page,
-                    totalPages: response.data?.totalPages ?? 1
-                };
+                const params = new URLSearchParams({ page: page.toString() });
+                if (filters.employee_id) {
+                    params.append('employee_id', filters.employee_id);
+                }
+                const response = await api.get(`/loans?${params.toString()}`);
+                return response.data;
             } catch (error) {
-                return rejectWithValue(handleApiError(error));
+                return rejectWithValue(error.response?.data?.message || error.message);
             }
         }
     );
@@ -85,11 +85,9 @@
                 const response = await api.post('/loans/addAdvancedLoan', loanData);
 
                 const state = getState();
-                const employee = state.employees.employees.find(e => e.id === loanData.employee_id);
 
                 return {
                     ...response.data,
-                    employee: employee ? { full_name: employee.full_name } : { full_name: 'غير محدد' }
                 };
             } catch (error) {
                 return rejectWithValue(handleApiError(error));

@@ -9,6 +9,7 @@ import ConfirmModal from "../../components/global/ConfirmModal";
 import { getSalaries } from "../../features/salary/salarySlice.js";
 import useToast from "../../components/hooks/useToast.jsx";
 import "./EmployeesList.css"
+import {getErrorMessage} from "../../components/utils/errorMessage.js";
 
 const DisplayEmployees = () => {
     const navigate = useNavigate();
@@ -25,6 +26,8 @@ const DisplayEmployees = () => {
 
     const [showConfirm, setShowConfirm] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
+    const [searchName, setSearchName] = useState("");
+
     const { notifySuccess, notifyError, notifyInfo } = useToast();
 
 
@@ -63,6 +66,19 @@ const DisplayEmployees = () => {
             }));
         }
     }, [success]);
+
+    const onSearch =() =>{
+        try {
+            dispatch(fetchEmp({
+                page: 1,
+                limit: pagination.itemsPerPage,
+                name: searchName
+            }));
+        }
+        catch (error) {
+            notifyError(getErrorMessage(error))
+        }
+    }
 
     const formatDate = (dateString) => {
         if (!dateString) return "";
@@ -152,7 +168,7 @@ const DisplayEmployees = () => {
             renderCell: (params) => {
                 return (
                     <>
-                      
+
                         <IconButton
                             onClick={() => navigate(`/employees/${params.row.id}`)}
                              sx={{ color: '#E38EE9', marginRight:'30px' }}
@@ -187,7 +203,27 @@ const DisplayEmployees = () => {
     return (
         <div className="employees-container">
             <div className="table-header">
-                <h2>قائمة الموظفين</h2>
+                <div>
+                    <input
+                        type="text"
+                        placeholder="ابحث باسم الموظف..."
+                        value={searchName}
+                        onChange={(e) => setSearchName(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                onSearch();
+                            }
+                        }}
+                        className="search-input"
+                    />
+                    <button
+                        className="search-button"
+                        onClick={onSearch}
+                    >
+                        بحث
+                    </button>
+                </div>
+
                 <div className="pagination-controls">
                     <div className="items-per-page">
                         <Typography variant="body2">عناصر في الصفحة:</Typography>

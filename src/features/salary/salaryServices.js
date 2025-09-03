@@ -12,8 +12,6 @@ export const fetchSalaries = async (filters) => {
    // use the query parameters in the request
     const response = await api.get(`/salaries?${params.toString()}`);
 
-    console.log("API Request:", `/salaries?${params.toString()}`);
-    console.log("API Response:", response.data);
 
     return response.data;
 };
@@ -24,13 +22,13 @@ export const fetchSalaryDetails = async (id) => {
     return response.data;
 };
 
-export const calculateByClasses = async (classIds,value) => {
-    const response = await api.post(`/salaries/classes`, { ids: classIds , recalculate:value});
+export const calculateByClasses = async (classIds,recalculate) => {
+    const response = await api.post(`/salaries/classes`, { ids: classIds , recalculate:recalculate});
     return response.data;
 };
 
-export const calculateByJobTitles = async (jobTitleIds,value) => {
-    const response = await api.post(`/salaries/job_titles`, { ids: jobTitleIds, recalculate:value });
+export const calculateByJobTitles = async ( {jobTitleIds, recalculate}) => {
+    const response = await api.post(`/salaries/job_titles`, { ids: jobTitleIds, recalculate:recalculate });
     return response.data;
 };
 

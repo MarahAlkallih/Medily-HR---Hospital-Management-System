@@ -14,7 +14,8 @@ import EditModal from "../../../components/Modal/editModal/EditModal";
 import { getClasses } from "../../../features/classes/ClassSlice.js";
 import { getJobs } from "../../../features/job title/jobTitlesSlice.js";
 import { getAQ } from "../../../features/academic qualifications/aqSlice.js";
-import { editEmp } from "../../../features/employees/EmpSlice";
+import { editEmp, fetchByID } from "../../../features/employees/EmpSlice";
+import { toast } from "react-toastify";
 
 const PersonalDetails = ({ details }) => {
   const [editingField, setEditingField] = useState(null);
@@ -28,7 +29,8 @@ const PersonalDetails = ({ details }) => {
     dispatch(getClasses());
     dispatch(getAQ());
     dispatch(getJobs());
-    console.log(classes,aq,jobTitles);
+    console.log(details.gender);
+    
   }, [dispatch]);
 
   if (!details) return <p>لا يوجد بيانات لعرضها</p>;
@@ -58,16 +60,17 @@ const PersonalDetails = ({ details }) => {
         { label: "الاسم الكامل", value: details.full_name, type: "text", icon: <User /> },
         { label: "تاريخ الميلاد", value: details.birth_date, type: "date", icon: <Calendar /> },
         { label: "مكان الميلاد", value: details.birthplace, type: "text", icon: <PlaceIcon /> },
-        {
-          label: "الجنس",
-          value: details.gender,
-          type: "select",
-          options: [
-            { label: "ذكر", value: "male" },
-            { label: "أنثى", value: "female" },
-          ],
-          icon: <FileText />,
-        },
+       {
+  label: "الجنس",
+  value: details.gender === "ذكر" ? "male" : details.gender === "أنثى" ? "female" : details.gender,
+  type: "select",
+  options: [
+    { label: "ذكر", value: "male" },
+    { label: "أنثى", value: "female" }
+  ],
+  icon: <FileText />,
+}
+,
         { label: "الرقم الوطني", value: details.national_number, type: "text", icon: <FileText /> },
         { label: "الجنسية", value: details.nationality, type: "text", icon: <PersonPinIcon /> },
       ],
@@ -138,7 +141,7 @@ const PersonalDetails = ({ details }) => {
     setEditingField(field);
   };
 
-const handleSave = async (field, newValue) => {
+const handleSave = async (field, newValue,setError) => {
   try {
     
    const fieldMap = {
@@ -168,10 +171,31 @@ const handleSave = async (field, newValue) => {
 
     let formattedValue = newValue;
 
-  
-    if (key === "gender") {
-      formattedValue = newValue === "ذكر" ? "male" : "female";
-    }
+ if (key === "phone_number") {
+  const regex = /^[0-9]+$/;
+
+  // التحقق من أرقام فقط
+  if (!regex.test(newValue)) {
+    setError(`${field} يجب أن يحتوي على أرقام فقط`);
+    return false;
+  }
+
+  // التحقق من الطول بين 10 و 15
+  if (newValue.length < 10 || newValue.length > 15) {
+    setError(`${field} يجب أن يكون بين 10 و 15 رقم`);
+    return false;
+  }
+}
+
+if (key === "national_number") {
+  const regex = /^[0-9]+$/;
+
+  if (!regex.test(newValue)) {
+    setError(`${field} يجب أن يحتوي على أرقام فقط`);
+    return false;
+  }
+}
+
 if (["job_title_id", "ce_id", "sp_id", "subs_id", "class_id"].includes(key)) {
   formattedValue = Number(newValue);
 }
@@ -186,21 +210,16 @@ if (["job_title_id", "ce_id", "sp_id", "subs_id", "class_id"].includes(key)) {
       data: { [key]: formattedValue },
     };
 
-    console.log("📤 Payload to API:", payload);
+
 
     await dispatch(editEmp(payload)).unwrap();
-
- 
-    await Promise.all([
-      dispatch(getClasses()),
-      dispatch(getAQ()),
-      dispatch(getJobs()),
-    ]);
-
-    setEditingField(null);
+    dispatch(fetchByID(details.id));
+    toast.success("تم التعديل بنجاح");
+    return true; // نجح التعديل
   } catch (error) {
     console.error(error);
     toast.error("فشل التعديل");
+    return false;
   }
 };
 

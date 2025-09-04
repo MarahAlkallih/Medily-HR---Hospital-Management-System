@@ -9,9 +9,9 @@ export const loginUser = createAsyncThunk(
     async (form, { rejectWithValue }) => {
         try {
             const response = await LoginService(form);
-            const { token, name, username, role } = response;
+            const { token, name, username, role , permissions} = response;
             setToken(token);
-            return { token, name, username, role };
+            return { token, name, username, role, permissions };
         } catch (error) {
             return rejectWithValue(error.response?.data?.message ||
                 error.response?.data?.error ||
@@ -78,6 +78,7 @@ const authSlice = createSlice({
         name: "",
         role: "",
         error: null,
+        permissions: [],
         isAuthenticated: false,
         passwordChange: {
             loading: false,
@@ -135,10 +136,12 @@ const authSlice = createSlice({
                 state.name = '';
                 state.username = '';
                 state.role = '';
+                state.permissions=[];
                 state.isAuthenticated = false;
             })
+
             .addCase(loginUser.fulfilled, (state, action) => {
-                const { token, name, username, role } = action.payload;
+                const { token, name, username, role, permissions } = action.payload;
 
                 state.loading = false;
                 state.token = token;
@@ -146,6 +149,7 @@ const authSlice = createSlice({
                 state.username = username;
                 state.role = role;
                 state.isAuthenticated = true;
+                state.permissions = [...permissions];
 
                 localStorage.setItem("token", token);
                 localStorage.setItem("name", name);
@@ -158,6 +162,7 @@ const authSlice = createSlice({
                 state.name = '';
                 state.username = '';
                 state.role = '';
+                state.permissions=[];
                 state.error = action.payload;
                 state.isAuthenticated = false;
             })

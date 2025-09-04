@@ -135,7 +135,7 @@ function App() {
                     {/* procedures */}
 
                     <Route path="procedures">
-                        <Route index element={<Navigate to={"job-titles"}/>} />
+                        <Route index element={<Navigate to={"statistic"}/>} />
                         <Route path="job-titles" element={<JobTitlesPage/>} />
                         <Route path={"classes"} element={<ClassesPage/>} />
                         <Route path={"academic-qualification"} element={<QualificationsPage/>} />

@@ -24,8 +24,6 @@ export const fetchByID = createAsyncThunk("employees/fetchbyid",
         }
     }
 );
-
-
 export const addEmp = createAsyncThunk("employee/add",
     async (data, thunkAPI) => {
         try {

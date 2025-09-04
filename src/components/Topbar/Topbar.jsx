@@ -23,6 +23,7 @@ const Topbar = () => {
 
 
     const getMatchedConfig = () => {
+        console.log()
         for (const key in topbarConfig) {
             const pattern = new RegExp("^" + key.replace(/:\w+/g, "[^/]+") + "$");
             if (pattern.test(path)) {

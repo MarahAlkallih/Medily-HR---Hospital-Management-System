@@ -9,9 +9,14 @@ import {
   Info,
   AdminPanelSettings
 } from '@mui/icons-material';
+import {useSelector} from "react-redux";
 
 export const getSideBarData = () => {
-  const role = localStorage.getItem('role');
+  const role = useSelector((state) => state.auth.role);
+  const permissions = useSelector((state) => state.auth.permissions);
+
+
+
 
   const superItem = {
     title: "المشرفين",
@@ -60,6 +65,7 @@ export const getSideBarData = () => {
   ];
 
   if (role === 'super') {
+
     return [superItem, adminItem, ...baseItems];
   }
 

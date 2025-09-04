@@ -1,5 +1,7 @@
 .async-select-wrapper {
     position: relative;
+    width: 35%;
+    direction: rtl;
 }
 
 .select-error-message {

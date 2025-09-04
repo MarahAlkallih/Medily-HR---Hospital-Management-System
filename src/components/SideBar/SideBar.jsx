@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import { Link, useLocation } from "react-router-dom";
 import './SideBar.css';
-import { getSideBarData } from "./SideBarData";
+import { getSideBarData } from "./SideBarData.jsx";
 import medly from '../../assets/sidebar/medly.svg';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {toggleSidebar} from "../../features/layout/sidebar/SidebarSlice.js";
@@ -12,6 +12,7 @@ function SideBar() {
     const collapsed = useSelector((state) => state.sidebar.collapsed);
     const dispatch = useDispatch();
     const SideBarData = getSideBarData()
+
     useEffect(() => {
         document.documentElement.style.setProperty('--sidebar-width', collapsed ? '70px' : '240px');
     }, [collapsed]);

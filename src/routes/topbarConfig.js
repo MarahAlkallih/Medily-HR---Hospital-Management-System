@@ -198,9 +198,10 @@ const topbarConfig = {
         paths: ["الإجراءات", "فئات الموظفين"],
         tabs: [
             { label: "فئات الموظفين", path: "/procedures/classes" },
-            // { label: "ادوار المشرفين", path: "/procedures/roles" },
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+            { label: "المعلومات و الاحصاءات", path: "/procedures/statistic"},
+
         ],
 
     },
@@ -210,9 +211,10 @@ const topbarConfig = {
         paths: ["الإجراءات", "وظائف العمل"],
         tabs: [
             { label: "فئات الموظفين", path: "/procedures/classes" },
-            // { label: "ادوار المشرفين", path: "/procedures/roles" },
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+            {label: "المعلومات و الاحصاءات", path: "/procedures/statistic"},
+
         ],
 
     },
@@ -221,11 +223,22 @@ const topbarConfig = {
         paths: ["الإجراءات", "المؤهلات الوظيفية"],
         tabs: [
             { label: "فئات الموظفين", path: "/procedures/classes" },
-            // { label: "ادوار المشرفين", path: "/procedures/roles" },
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+            {label: "المعلومات و الاحصاءات", path: "/procedures/statistic"},
         ],
 
+    },
+
+    "/procedures/statistic": {
+        sectionTitle: "المعلومات و الاحصاءات",
+        paths: ["المعلومات و الاحصاءات"],
+        tabs: [
+            { label: "فئات الموظفين", path: "/procedures/classes" },
+            { label: "وظائف العمل", path: "/procedures/job-titles" },
+            { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+            { label: "المعلومات و الاحصاءات", path: "/procedures/statistic"},
+        ],
     },
 
     // ================== login ==================
@@ -243,6 +256,9 @@ const topbarConfig = {
             { label: "عرض الشرفين", path: "/admins/list" },
             { label: "إضافة مشرف", path: "/admins/add" },
             { label: "ادوار المشرفين", path: "/admins/roles" },
+            { label: "سجل النشاطات", path: "/admins/info/logs"},
+            { label: "سجل الدخول", path: "/admins/info/logins"},
+
         ],
     },
 
@@ -253,22 +269,51 @@ const topbarConfig = {
             { label: "عرض الشرفين", path: "/admins/list" },
             { label: "إضافة مشرف", path: "/admins/add" },
             { label: "ادوار المشرفين", path: "/admins/roles" },
+            {label: "سجل النشاطات", path: "/admins/info/logs"},
+            {label: "سجل الدخول", path: "/admins/info/logins"},
         ],
     },
 
+
+
     "/admins/roles": {
         sectionTitle: "إدارة ادوار المشرفين",
-        paths: ["الإجراءات", "اداور المشرفين"],
+        paths: ["المشرفين", "اداور المشرفين"],
         tabs: [
-            // { label: "فئات الموظفين", path: "/procedures/classes" },
-            // { label: "ادوار المشرفين", path: "/procedures/roles" },
-            // { label: "وظائف العمل", path: "/procedures/job-titles" },
-            // { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+
             { label: "عرض الشرفين", path: "/admins/list" },
             { label: "إضافة مشرف", path: "/admins/add" },
             { label: "ادوار المشرفين", path: "/admins/roles" },
+            {label: "سجل النشاطات", path: "/admins/info/logs"},
+            {label: "سجل الدخول", path: "/admins/info/logins"},
         ],
     },
+
+    "/admins/info/logs": {
+        sectionTitle: "سجل النشاط",
+        paths: ["المشرفين", "المعلومات" , "سجل النشاطات"],
+        tabs: [
+            { label: "عرض الشرفين", path: "/admins/list" },
+            { label: "إضافة مشرف", path: "/admins/add" },
+            { label: "ادوار المشرفين", path: "/admins/roles" },
+            {label: "سجل النشاطات", path: "/admins/info/logs"},
+            {label: "سجل الدخول", path: "/admins/info/logins"},
+        ],
+    },
+
+    "/admins/info/logins": {
+        sectionTitle: "تسجيلات الدخول",
+        paths: ["المشرفين", "المعلومات" , "تسجيلات الدخول"],
+        tabs: [
+            { label: "عرض الشرفين", path: "/admins/list" },
+            { label: "إضافة مشرف", path: "/admins/add" },
+            { label: "ادوار المشرفين", path: "/admins/roles" },
+            {label: "سجل النشاطات", path: "/admins/info/logs"},
+            {label: "سجل الدخول", path: "/admins/info/logins"},
+
+        ],
+    },
+
 
 
     "/admins/list/view/:id": {
@@ -292,38 +337,8 @@ const topbarConfig = {
     },
 
 // ================== info ==================
-    "/info/statistic": {
-        sectionTitle: "المعلومات و الاحصاءات",
-        paths: ["المعلومات و الاحصاءات"],
-        tabs: [
-            {label: "سجل النشاطات", path: "/info/logs"},
-            {label: "سجل الدخول", path: "/info/logins"},
-            {label: "المعلومات و الاحصاءات", path: "/info/statistic"},
 
-        ],
-    },
 
-    "/info/logs": {
-        sectionTitle: "المعلومات و الاحصاءات",
-        paths: ["المعلومات", "سجل النشاطات"],
-        tabs: [
-            {label: "سجل النشاطات", path: "/info/logs"},
-            {label: "سجل الدخول", path: "/info/logins"},
-            {label: "المعلومات و الاحصاءات", path: "/info/statistic"},
-
-        ],
-    },
-
-    "/info/logins": {
-        sectionTitle: "المعلومات و الاحصاءات",
-        paths: ["المعلومات", "سجل الدخول"],
-        tabs: [
-            {label: "سجل النشاطات", path: "/info/logs"},
-            {label: "سجل الدخول", path: "/info/logins"},
-            {label: "المعلومات و الاحصاءات", path: "/info/statistic"},
-
-        ],
-    },
 
 
     // ======================= profile =======================

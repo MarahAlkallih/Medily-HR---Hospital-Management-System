@@ -19,10 +19,10 @@ export const getSideBarData = () => {
     link: "/admins",
   };
 
-  const adminItem = {
-    title: "الاحصاءات والمعلومات",
-    icon: <Info fontSize="small" />,
-    link: "/info",
+  const adminItem =  {
+    title: "الإجراءات",
+    icon: <ListAlt fontSize="small" />,
+    link: "/procedures",
   };
 
   const baseItems = [
@@ -51,11 +51,7 @@ export const getSideBarData = () => {
       icon: <RequestQuote fontSize="small" />,
       link: "/loans",
     },
-    {
-      title: "الإجراءات",
-      icon: <ListAlt fontSize="small" />,
-      link: "/procedures",
-    },
+
     {
       title: "العقوبات",
       icon: <Gavel fontSize="small" />,

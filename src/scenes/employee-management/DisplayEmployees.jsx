@@ -243,7 +243,6 @@ const DisplayEmployees = () => {
                         page={pagination.currentPage}
                         onChange={handlePageChange}
                         color={"purple"}
-
                         shape="rounded"
                     />
                 </div>
@@ -262,7 +261,7 @@ const DisplayEmployees = () => {
                     rowCount={pagination.totalItems}
                     paginationModel={{
                         page: pagination.currentPage - 1,
-                        pageSize: Math.min(pagination.itemsPerPage, 100), // ا
+                        pageSize: Math.min(pagination.itemsPerPage, 100),
                     }}
                     onPaginationModelChange={(model) => {
                         dispatch(setPage(model.page + 1));

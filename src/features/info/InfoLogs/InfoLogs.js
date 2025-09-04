@@ -1,11 +1,11 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import api from "../../../app/Api.js";
 
 export const fetchAllInfoLogs = createAsyncThunk("infoLogs/fetch",
-    async ({ page = 1, limit = 10 }, thunkAPI) => {
+    async ( {page = 1, limit = 10}, thunkAPI ) => {
         try {
-            const params = { page, limit };
-            const response = await api.get('/logs', { params });
+            const params = {page, limit};
+            const response = await api.get('/logs', {params});
 
             if (response.data && Array.isArray(response.data.data)) {
                 return response.data;
@@ -41,25 +41,25 @@ const infoLogsSlice = createSlice({
         error: null
     },
     reducers: {
-        resetSuccess: (state) => {
+        resetSuccess: ( state ) => {
             state.success = false;
             state.loading = false;
             state.error = null;
         },
-        setPage: (state, action) => {
+        setPage: ( state, action ) => {
             state.pagination.currentPage = action.payload;
         },
-        setItemsPerPage: (state, action) => {
+        setItemsPerPage: ( state, action ) => {
             state.pagination.itemsPerPage = action.payload;
         }
     },
-    extraReducers: (builder) => {
+    extraReducers: ( builder ) => {
         builder
-            .addCase(fetchAllInfoLogs.pending, (state) => {
+            .addCase(fetchAllInfoLogs.pending, ( state ) => {
                 state.loading = true;
                 state.error = null;
             })
-            .addCase(fetchAllInfoLogs.fulfilled, (state, action) => {
+            .addCase(fetchAllInfoLogs.fulfilled, ( state, action ) => {
                 state.loading = false;
 
                 if (action.payload.page === 1) {
@@ -68,7 +68,7 @@ const infoLogsSlice = createSlice({
                 } else {
 
                     const combined = [...state.data, ...action.payload.data];
-                    const unique = combined.reduce((acc, current) => {
+                    const unique = combined.reduce(( acc, current ) => {
                         const exists = acc.find(item => item.id === current.id);
                         if (!exists) acc.push(current);
                         return acc;
@@ -84,12 +84,12 @@ const infoLogsSlice = createSlice({
                 };
             })
 
-            .addCase(fetchAllInfoLogs.rejected, (state, action) => {
+            .addCase(fetchAllInfoLogs.rejected, ( state, action ) => {
                 state.loading = false;
                 state.error = action.payload;
             });
     }
 });
 
-export const { resetSuccess, setPage, setItemsPerPage } = infoLogsSlice.actions;
+export const {resetSuccess, setPage, setItemsPerPage} = infoLogsSlice.actions;
 export default infoLogsSlice.reducer;

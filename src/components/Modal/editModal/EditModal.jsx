@@ -6,13 +6,13 @@ import DynamicField from "../../FormField/DynamicField";
 
 const EditModal = ({ field, type = "text", value, onClose, onSave, options = [] }) => {
   const [newValue, setNewValue] = useState(value || "");
-
+  const [error, setError] = useState("");
   const handleChange = (e) => setNewValue(e.target.value);
 
-  const handleSubmit = (e) => {
+  const handleSubmit =async (e) => {
     e.preventDefault();
-    onSave(field, newValue); 
-    onClose();
+     const success = await onSave(field, newValue, setError); // نمرر setError
+    if (success) onClose();
   };
 
   return ReactDOM.createPortal(
@@ -27,6 +27,7 @@ const EditModal = ({ field, type = "text", value, onClose, onSave, options = [] 
             name={field}
             onChange={handleChange}
             options={options}
+            error={error}
           />
 
           <div className="edit-emp-modal-buttons">

@@ -3,7 +3,9 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSalaryDetails } from '../../../features/salary/salarySlice';
 import './SalaryDetails.css';
-import { CircularProgress } from '@mui/material';
+import { CircularProgress, LinearProgress } from '@mui/material';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 export default function SalaryDetails() {
     const { id } = useParams();
@@ -13,7 +15,16 @@ export default function SalaryDetails() {
     const salary = useSelector(state => state.salary.details);
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
-    const printRef = useRef();
+    const [downloading, setDownloading] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const reportRef = useRef();
+
+
+    const { employee_full_name, final_value, allowances, deductions, month, current_gross_salary, message } = salary;
+    const parsedAllowances = typeof allowances === 'string' ? JSON.parse(allowances) : allowances || {};
+    const parsedDeductions = typeof deductions === 'string' ? JSON.parse(deductions) : deductions || {};
+    const formattedMonth = formatMonth(month);
+
 
     useEffect(() => {
         if (isNaN(numericId)) {
@@ -33,178 +44,51 @@ export default function SalaryDetails() {
             });
     }, [dispatch, id]);
 
-    const handlePrint = () => {
-        const printWindow = window.open('', '_blank');
-        printWindow.document.write(`
-              <!DOCTYPE html>
-            <html>
-            <head>
-                <title>بيان راتب الموظف</title>
-                <style>
-                    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
-                    
-                    body {
-                        font-family: 'Cairo', sans-serif;
-                        direction: rtl;
-                        margin: 0;
-                        padding: 10px;
-                        color: #333;
-                        background-color: #fff;
-                        font-size: 14px;
-                    }
-                    
-                    .salary-details-container {
-                        max-width: 800px;
-                        margin: 0 auto;
-                        padding: 15px;
-                        border: 1px solid #ddd;
-                        border-radius: 4px;
-                    }
-                    
-                    .salary-details-title {
-                        font-size: 20px;
-                        margin-bottom: 15px;
-                        text-align: center;
-                        font-weight: bold;
-                        color: #2c3e50;
-                        border-bottom: 1px solid #eee;
-                        padding-bottom: 8px;
-                    }
-                    
-                    .salary-info {
-                        background-color: #f8f9fa;
-                        padding: 10px;
-                        border-radius: 4px;
-                        margin-bottom: 15px;
-                        display: grid;
-                        grid-template-columns: 1fr 1fr;
-                        gap: 8px;
-                        font-size: 13px;
-                    }
-                    
-                    .salary-info p {
-                        margin: 0;
-                        padding: 4px 0;
-                        border-bottom: 1px dashed #ddd;
-                    }
-                    
-                    .salary-section {
-                        margin-bottom: 15px;
-                    }
-                    
-                    .salary-section h3 {
-                        background-color: #5a4a9c;
-                        color: white;
-                        padding: 6px 10px;
-                        border-radius: 4px;
-                        margin: 0 0 8px 0;
-                        font-size: 15px;
-                    }
-                    
-                    .salary-row {
-                        display: flex;
-                        justify-content: space-between;
-                        padding: 4px 0;
-                        border-bottom: 1px solid #eee;
-                        font-size: 13px;
-                    }
-                    
-                    .salary-row:last-child {
-                        border-bottom: none;
-                    }
-                    
-                    .salary-total {
-                        text-align: center;
-                        margin-top: 15px;
-                        padding: 12px;
-                        background-color: #eaf3ff;
-                        border: 1px solid #5a4a9c;
-                        border-radius: 6px;
-                        font-size: 16px;
-                        font-weight: bold;
-                        color: #2c3e50;
-                    }
-                    
-                    .print-signature {
-                        margin-top: 30px;
-                        display: flex;
-                        justify-content: space-between;
-                        padding: 0 20px;
-                        font-size: 12px;
-                    }
-                    
-                    .signature-box {
-                        border-top: 1px solid #333;
-                        width: 150px;
-                        text-align: center;
-                        padding-top: 3px;
-                    }
-                    
-                    .company-stamp {
-                        text-align: center;
-                        margin-top: 20px;
-                        font-style: italic;
-                        color: #777;
-                        font-size: 12px;
-                    }
-                    
-                    .header-section {
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        margin-bottom: 15px;
-                        gap: 15px;
-                        padding-bottom: 10px;
-                        border-bottom: 1px solid #eee;
-                    }
-                    
-                    .company-logo {
-                        width: 60px;
-                        height: 60px;
-                        border: 1px dashed #5a4a9c;
-                        border-radius: 50%;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        background: #f8f7ff;
-                    }
-                    
-                    .logo-placeholder {
-                        color: #5a4a9c;
-                        font-weight: bold;
-                        font-size: 12px;
-                    }
-                    
-                    .header-text h1 {
-                        margin: 0;
-                        color: #2c3e50;
-                        font-size: 18px;
-                    }
-                    
-                    .header-text p {
-                        margin: 3px 0 0;
-                        color: #666;
-                        font-size: 12px;
-                    }
-                    
-                    .salary-sections {
-                        display: block;
-                    }
-                </style>
-            </head>
-            <body>
-                ${printRef.current.innerHTML}
-            </body>
-            </html>
-       
-        `);
-        printWindow.document.close();
-        printWindow.focus();
-        setTimeout(() => {
-            printWindow.print();
-            printWindow.close();
-        }, 500);
+    const handleDownloadPDF = () => {
+        const input = reportRef.current;
+        if (!input) return;
+
+        setDownloading(true);
+        setProgress(20);
+
+        html2canvas(input, { scale: 2 })
+            .then((canvas) => {
+                setProgress(60);
+
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const imgWidth = 210;
+                const pageHeight = 297;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                while (heightLeft > 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                setProgress(90);
+                pdf.save(`salary-report-${id}.pdf`);
+                setProgress(100);
+
+                setTimeout(() => {
+                    setDownloading(false);
+                    setProgress(0);
+                }, 1000);
+            })
+            .catch((err) => {
+                console.error("PDF generation failed:", err);
+                setDownloading(false);
+            });
     };
+
 
     const formatMonth = (dateString) => {
         if (!dateString) return '';
@@ -265,33 +149,26 @@ export default function SalaryDetails() {
         );
     }
 
-    const { employee_full_name, final_value, allowances, deductions, month, current_gross_salary } = salary;
-    const parsedAllowances = typeof allowances === 'string' ? JSON.parse(allowances) : allowances || {};
-    const parsedDeductions = typeof deductions === 'string' ? JSON.parse(deductions) : deductions || {};
-    const formattedMonth = formatMonth(month);
-
     return (
         <div className="salary-details-page">
             <div className="salary-details-actions">
                 <button onClick={() => navigate(-1)} className="back-button">
-                    &#8592; الرجوع
+                    الرجوع
                 </button>
-                <button onClick={handlePrint} className="print-button">
-                    🖨️ طباعة البيان
+
+                <button onClick={handleDownloadPDF} className="print-button">
+                     تحميل PDF
                 </button>
             </div>
 
-            <div className="salary-details-container" ref={printRef}>
-                {/*<div className="salary-details-header-section">*/}
-                {/*    <div className="company-logo">*/}
-                {/*        <div className="logo-placeholder">الشعار</div>*/}
-                {/*    </div>*/}
-                {/*    <div className="header-text">*/}
-                {/*        <h1>شركة التقنية الحديثة</h1>*/}
-                {/*        <p>السجل التجاري: 123456789 - هاتف: 011-1234567</p>*/}
-                {/*    </div>*/}
-                {/*</div>*/}
+            {downloading && (
+                <div className="download-progress">
+                    <LinearProgress variant="determinate" value={progress} />
+                    <p>جاري إنشاء ملف PDF... {progress}%</p>
+                </div>
+            )}
 
+            <div className="salary-details-container" ref={reportRef}>
                 <h2 className="salary-details-title">بيان راتب الموظف</h2>
 
                 <div className="salary-info">
@@ -302,6 +179,13 @@ export default function SalaryDetails() {
                     <p><strong>تاريخ الإصدار:</strong> {new Date().toLocaleDateString('ar-EG')}</p>
                     <p><strong>حالة الراتب:</strong> <span className="status-paid">مدفوع</span></p>
                 </div>
+
+                {message && (
+                    <div className="salary-message">
+                        <strong>ملاحظات:</strong>
+                        <p>{message}</p>
+                    </div>
+                )}
 
                 <div className="salary-sections">
                     <div className="salary-section">
@@ -330,15 +214,9 @@ export default function SalaryDetails() {
                 </div>
 
                 <div className="print-signature">
-                    <div className="signature-box">
-                        توقيع الموظف
-                    </div>
-                    <div className="signature-box">
-                        توقيع المحاسب
-                    </div>
-                    <div className="signature-box">
-                        توقيع المدير
-                    </div>
+                    <div className="signature-box">توقيع الموظف</div>
+                    <div className="signature-box">توقيع المحاسب</div>
+                    <div className="signature-box">توقيع المدير</div>
                 </div>
 
                 <div className="company-stamp">

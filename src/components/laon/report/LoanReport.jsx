@@ -1,6 +1,6 @@
-// src/utils/loanReportPrinter.js
 import { toArabicNumbers, formatDate } from '../../utils/formatters.js';
-
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 const formatNumber = (num) => {
     if (num === undefined || num === null) return '٠';
@@ -9,11 +9,9 @@ const formatNumber = (num) => {
     return Math.round(number * 100) / 100;
 };
 
-
 const getLoanType = (type) => {
     return type === 'advanced' ? 'سلفة' : 'شخصي';
 };
-
 
 const getLoanStatus = (status) => {
     switch (status) {
@@ -23,337 +21,194 @@ const getLoanStatus = (status) => {
     }
 };
 
-export const printLoanReport = (loanData, payments) => {
-    const printWindow = window.open('', '_blank', 'width=1000,height=600');
 
+const generateLoanReportHTML = (loanData, payments) => {
     const loanType = getLoanType(loanData.type);
     const statusInfo = getLoanStatus(loanData.status);
 
-    printWindow.document.write(`
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <title>تقرير القرض #${loanData.id}</title>
-        <style>
-         
-          body { 
-            font-family: 'Cairo', Tahoma, Geneva, Verdana, sans-serif; 
-            margin: 0; 
-            padding: 20px;
-            direction: rtl;
-            font-size: .5rem;
-          }
-          
-          .loan-report-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 20px;
-            color: #333;
-            background-color: white;
-          }
-          
-          .loan-report-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-          
-          }
-          
-          .loan-report-logo {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-          }
-          
-          .loan-report-logo h1 {
+    return `
+        <div id="loan-report-content" style="font-family: 'Cairo', Tahoma, Geneva, Verdana, sans-serif; direction: rtl; padding: 15px; max-width: 900px; margin: 0 auto; font-size: 12px;">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <h1 style="font-size: 16px; color: #050505; margin: 0;">تقرير القرض</h1>
+                </div>
+                <div style="text-align: left; color: #000000; font-size: 11px;">
+                    <div>تاريخ الطباعة: ${formatDate(new Date().toISOString())}</div>
+                    <div>المرجع: #${loanData.id ? toArabicNumbers(loanData.id) : ''}</div>
+                </div>
+            </header>
 
-            color: #050505;
-            margin: 0;
-          }
-          
-          .loan-report-meta {
-            text-align: left;
-
-            color: #000000;
-          }
-          
-          .loan-report-section {
-            margin-bottom: 30px;
-            page-break-inside: avoid;
-          }
-          
-          .loan-report-section-title {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-
-            color: #111111;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-          }
-          
-          .loan-report-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 7px;
-            margin-bottom: 20px;
-          }
-          
-          .loan-report-info-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 15px;
-            background-color: #f8f9ff;
-            border-radius: 8px;
-          }
-          
-          .loan-report-info-item span {
-            color: #0a0a0a;
-          }
-          
-          .loan-report-info-item strong {
-            color: #1c1a1a;
-          }
-          
-          .loan-report-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-
-          }
-          
-          .loan-report-table th {
-            background-color: #f0f0ff;
-            padding: 12px 15px;
-            text-align: right;
-            color: #6c5ce7;
-            border: 1px solid #ddd;
-          }
-          
-          .loan-report-table td {
-            padding: 10px 15px;
-            text-align: right;
-            border: 1px solid #eee;
-          }
-          
-          .loan-report-table tr:nth-child(even) {
-            background-color: #f9f9ff;
-          }
-          
-          .loan-report-footer {
-            margin-top: 50px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-            text-align: center;
-            color: #777;
-
-          }
-          
-          .status {
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-
-          }
-          
-          .status-pending {
-            background-color: rgba(52, 152, 219, 0.15);
-            color: #2980b9;
-          }
-          
-          .status-paid {
-            background-color: rgba(46, 204, 113, 0.15);
-            color: #27ae60;
-          }
-          
-          .print-btn {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            padding: 10px;
-            background: #6c5ce7;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-          }
-          
-          @media print {
-            body {
-              padding: 0;
-              margin: 0;
-            }
-            
-            .print-btn {
-              display: none;
-            }
-          }
-        </style>
-      </head>
-      <body>
-        <div class="loan-report-container">
-          <header class="loan-report-header">
-            <div class="loan-report-logo">
-<!--              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24">-->
-<!--                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>-->
-<!--              </svg>-->
-              <h1>تقرير القرض</h1>
-            </div>
-            <div class="loan-report-meta">
-              <div>تاريخ الطباعة: ${formatDate(new Date().toISOString())}</div>
-              <div>المرجع: #${loanData.id ? toArabicNumbers(loanData.id) : ''}</div>
-            </div>
-          </header>
-
-          <section class="loan-report-section">
-            <h2 class="loan-report-section-title">
-            
-            معلومات القرض
-            </h2>
-            
-            <div class="loan-report-grid">
-              <div class="loan-report-info-item">
-                <span>رقم القرض:</span>
-                <strong>#${loanData.id ? toArabicNumbers(loanData.id) : ''}</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>نوع القرض:</span>
-                <strong>${loanType}</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>قيمة القرض:</span>
-                <strong>${formatNumber(loanData.value)} ل.س</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>القسط الشهري:</span>
-                <strong>${formatNumber(loanData.monthly_installment)} ل.س</strong>
-              </div>
-              
-              
-              
-              <div class="loan-report-info-item">
-                <span>تاريخ البداية:</span>
-                <strong>${formatDate(loanData.date)}</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>تاريخ السداد الأخير:</span>
-                <strong>${formatDate(loanData.last_payment_date)}</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>الرصيد المتبقي:</span>
-                <strong>${formatNumber(loanData.remaining_balance)} ل.س</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>حالة القرض:</span>
-                <strong class="status ${statusInfo.class}">
-                  ${statusInfo.text}
-                </strong>
-              </div>
-            </div>
-          </section>
-
-          <section class="loan-report-section">
-            <h2 class="loan-report-section-title">
-             
-             
-              معلومات الموظف
-            </h2>
-            
-            <div class="loan-report-grid">
-              <div class="loan-report-info-item">
-                <span>رقم الموظف:</span>
-                <strong>${loanData.employee?.id ? '#' + toArabicNumbers(loanData.employee.id) : '-'}</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>الاسم الكامل:</span>
-                <strong>${loanData.employee?.full_name || '-'}</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>رقم الهاتف:</span>
-                <strong>${loanData.employee?.phone_number || '-'}</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>العنوان:</span>
-                <strong>${loanData.employee?.address || '-'}</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>الفرع:</span>
-                <strong>${loanData.employee?.branch || '-'}</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>الراتب الحالي:</span>
-                <strong>${formatNumber(loanData.employee?.current_gross_salary)} ل.س</strong>
-              </div>
-              
-              <div class="loan-report-info-item">
-                <span>تاريخ التعيين:</span>
-                <strong>${formatDate(loanData.employee?.participation_date)}</strong>
-              </div>
-            </div>
-          </section>
-
-   
-
-          <section class="loan-report-section">
-            <h2 class="loan-report-section-title">
-              
-              
-              سجل الدفعات
-            </h2>
-            
-            <table class="loan-report-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>تاريخ الدفع</th>
-                  <th>المبلغ</th>
+            <section style="margin-bottom: 15px;">
+                <h2 style="color: #111111; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 12px; font-size: 14px;">
+                    معلومات القرض
+                </h2>
                 
-                </tr>
-              </thead>
-              <tbody>
-                ${payments?.map(( payment, index ) => `
-                  <tr>
-                    <td>${toArabicNumbers(index + 1)}</td>
-                    <td>${formatDate(payment.date)}</td>
-                    <td>${formatNumber(payment.value)} ل.س</td>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 5px; margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">رقم القرض:</span>
+                        <strong>#${loanData.id ? toArabicNumbers(loanData.id) : ''}</strong>
+                    </div>
                     
-                  </tr>
-                `).join('')}
-                ${!payments || payments.length === 0 ? `
-                  <tr>
-                    <td colspan="5" style="text-align: center;">لا توجد مدفوعات مسجلة بعد</td>
-                  </tr>
-                ` : ''}
-              </tbody>
-            </table>
-          </section>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">نوع القرض:</span>
+                        <strong>${loanType}</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">قيمة القرض:</span>
+                        <strong>${formatNumber(loanData.value)} ل.س</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">القسط الشهري:</span>
+                        <strong>${formatNumber(loanData.monthly_installment)} ل.س</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">تاريخ البداية:</span>
+                        <strong>${formatDate(loanData.date)}</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">تاريخ السداد الأخير:</span>
+                        <strong>${formatDate(loanData.last_payment_date)}</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">الرصيد المتبقي:</span>
+                        <strong>${formatNumber(loanData.remaining_balance)} ل.س</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">حالة القرض:</span>
+                        <strong style="display: inline-block; padding: 3px 8px; border-radius: 15px; font-size: 10px; background-color: ${statusInfo.class === 'status-pending' ? 'rgba(52, 152, 219, 0.15)' : 'rgba(46, 204, 113, 0.15)'}; color: ${statusInfo.class === 'status-pending' ? '#2980b9' : '#27ae60'};">
+                            ${statusInfo.text}
+                        </strong>
+                    </div>
+                </div>
+            </section>
 
-          <footer class="loan-report-footer">
-            <div>تم إنشاء هذا التقرير تلقائياً بتاريخ ${formatDate(new Date().toISOString())}</div>
-            <div>جميع الحقوق محفوظة © ${new Date().getFullYear()}</div>
-          </footer>
+            <section style="margin-bottom: 15px;">
+                <h2 style="color: #111111; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 12px; font-size: 14px;">
+                    معلومات الموظف
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 5px; margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">رقم الموظف:</span>
+                        <strong>${loanData.employee?.id ? '#' + toArabicNumbers(loanData.employee.id) : '-'}</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">الاسم الكامل:</span>
+                        <strong>${loanData.employee?.full_name || '-'}</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">رقم الهاتف:</span>
+                        <strong>${loanData.employee?.phone_number || '-'}</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">العنوان:</span>
+                        <strong>${loanData.employee?.address || '-'}</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">الفرع:</span>
+                        <strong>${loanData.employee?.branch || '-'}</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">الراتب الحالي:</span>
+                        <strong>${formatNumber(loanData.employee?.current_gross_salary)} ل.س</strong>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 8px 10px; background-color: #f8f9ff; border-radius: 6px; font-size: 11px;">
+                        <span style="color: #0a0a0a;">تاريخ التعيين:</span>
+                        <strong>${formatDate(loanData.employee?.participation_date)}</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section style="margin-bottom: 15px;">
+                <h2 style="color: #111111; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 12px; font-size: 14px;">
+                    سجل الدفعات
+                </h2>
+                
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px;">
+                    <thead>
+                        <tr>
+                            <th style="background-color: #f0f0ff; padding: 8px 10px; text-align: right; color: #6c5ce7; border: 1px solid #ddd;">#</th>
+                            <th style="background-color: #f0f0ff; padding: 8px 10px; text-align: right; color: #6c5ce7; border: 1px solid #ddd;">تاريخ الدفع</th>
+                            <th style="background-color: #f0f0ff; padding: 8px 10px; text-align: right; color: #6c5ce7; border: 1px solid #ddd;">المبلغ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${payments?.map(( payment, index ) => `
+                            <tr style="${index % 2 === 0 ? 'background-color: #f9f9ff;' : ''}">
+                                <td style="padding: 6px 8px; text-align: right; border: 1px solid #eee;">${toArabicNumbers(index + 1)}</td>
+                                <td style="padding: 6px 8px; text-align: right; border: 1px solid #eee;">${formatDate(payment.date)}</td>
+                                <td style="padding: 6px 8px; text-align: right; border: 1px solid #eee;">${formatNumber(payment.value)} ل.س</td>
+                            </tr>
+                        `).join('')}
+                        ${!payments || payments.length === 0 ? `
+                            <tr>
+                                <td colspan="3" style="text-align: center; padding: 10px; border: 1px solid #eee;">لا توجد مدفوعات مسجلة بعد</td>
+                            </tr>
+                        ` : ''}
+                    </tbody>
+                </table>
+            </section>
+
+            <footer style="margin-top: 20px; padding-top: 10px; border-top: 1px solid #eee; text-align: center; color: #777; font-size: 10px;">
+                <div>تم إنشاء هذا التقرير تلقائياً بتاريخ ${formatDate(new Date().toISOString())}</div>
+                <div>جميع الحقوق محفوظة © ${new Date().getFullYear()}</div>
+            </footer>
         </div>
-        
-        <button class="print-btn" onclick="window.print()">
-          طباعة التقرير
-        </button>
-      </body>
-    </html>
-  `);
+    `;
+};
 
-    printWindow.document.close();
+
+export const downloadLoanReportPDF = async (loanData, payments) => {
+    try {
+
+        const tempDiv = document.createElement('div');
+        tempDiv.style.position = 'absolute';
+        tempDiv.style.left = '-9999px';
+        tempDiv.style.width = '900px';
+        tempDiv.innerHTML = generateLoanReportHTML(loanData, payments);
+
+        document.body.appendChild(tempDiv);
+
+
+        const canvas = await html2canvas(tempDiv, {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            width: 900,
+            windowWidth: 900
+        });
+
+
+        document.body.removeChild(tempDiv);
+
+
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const imgWidth = 210;
+        const imgHeight = canvas.height * imgWidth / canvas.width;
+
+
+        pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+
+
+        const fileName = `تقرير_القرض_${loanData.id}_${new Date().toISOString().slice(0, 10)}.pdf`;
+        pdf.save(fileName);
+
+        return true;
+    } catch (error) {
+        console.error('خطأ في إنشاء PDF:', error);
+        return false;
+    }
 };

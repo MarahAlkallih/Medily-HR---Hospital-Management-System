@@ -138,7 +138,7 @@ function App() {
                     {/* procedures */}
 
                     <Route path="procedures">
-                        <Route index element={<Navigate to={"job-titles"}/>} />
+                        <Route index element={<Navigate to={"statistic"}/>} />
                         <Route path="job-titles" element={<JobTitlesPage/>} />
                         <Route path={"classes"} element={<ClassesPage/>} />
                         <Route path={"academic-qualification"} element={<QualificationsPage/>} />
@@ -169,6 +169,7 @@ function App() {
 
                 <Route path="*" element={<Navigate to="/login" replace/>}/>
             </Routes>
+
             <ToastContainer position="top-left"/>
         </>
     );

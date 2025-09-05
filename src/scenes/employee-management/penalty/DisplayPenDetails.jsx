@@ -6,16 +6,7 @@ import { useEffect } from "react";
 import { FileText, User, DollarSign, Calendar, CheckCircle } from "lucide-react";
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
 import GppBadIcon from '@mui/icons-material/GppBad';
-import { useParams, useNavigate } from "react-router-dom";
-
-const formatDate = (dateString) => {
-  if (!dateString) return "غير محدد";
-  return new Date(dateString).toLocaleDateString("ar-EG", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-};
+import {formatDateTime} from "../../../components/utils/logsUtils.js";
 
 const PenaltyDetails = () => {
   const dispatch = useDispatch();

@@ -6,11 +6,14 @@ import {
     GridToolbarFilterButton,
     GridToolbarExport
 } from '@mui/x-data-grid';
-import {getSalaries, setFilters} from '../../../features/salary/salarySlice.js';
+import {
+    getSalaries
+} from '../../../features/salary/salarySlice.js';
 import './SalaryList.css';
 import { useNavigate } from "react-router-dom";
 import { getClasses } from "../../../features/classes/ClassSlice.js";
 import { getJobs } from "../../../features/job title/jobTitlesSlice.js";
+import EmployeeSelect from "../../../components/employee/EmployeeSelectModal.jsx";
 
 const CustomToolbar = () => (
     <GridToolbarContainer className="custom-toolbar">
@@ -21,16 +24,36 @@ const CustomToolbar = () => (
 
 export default function SalaryList() {
     const dispatch = useDispatch();
-    const { list, status, filters, error } = useSelector(state => state.salary);
+    const { list, status, pagination, error } = useSelector(state => state.salary);
     const { classes } = useSelector(state => state.classes);
     const { jobTitles } = useSelector(state => state.jobTitles);
     const navigate = useNavigate();
-    const [filterValues, setFilterValues] = useState({
-        name: '',
-        class_id: '',
-        job_title_id: ''
-    });
 
+
+    const defaultFilters = {
+        month: new Date().toISOString().slice(0, 7),
+        name: '',
+        classIds: '',
+        jobTitleIds: '',
+        page: 1,
+        limit: 10,
+        employee_id: null,
+    };
+
+    const [filters, setFilters] = useState(defaultFilters);
+
+    const handleEmployeeSelect = (employee) => {
+        setFilters(prev => ({
+            ...prev,
+            employee_id: employee.id,
+            page: 1,
+        }));
+    };
+
+
+    // const resetFilters = () => {
+    //     setFilters(defaultFilters);
+    // };
 
     const currentMonth = filters.month
         ? parseInt(filters.month.split('-')[1], 10)
@@ -38,66 +61,57 @@ export default function SalaryList() {
 
     const handleMonthChange = (e) => {
         const monthValue = e.target.value;
-        // Dispatch filter change with month number (will be converted to YYYY-MM in reducer)
-        dispatch(setFilters({ month: monthValue }));
+        const year = new Date().getFullYear();
+        const month = monthValue.toString().padStart(2, '0');
+
+        setFilters(prev => ({
+            ...prev,
+            month: `${year}-${month}`,
+            page: 1
+        }));
     };
 
-    const [filteredList, setFilteredList] = useState([]);
     const [validatedRows, setValidatedRows] = useState([]);
 
     useEffect(() => {
         dispatch(getClasses());
         dispatch(getJobs());
+    }, [dispatch]);
+
+    useEffect(() => {
         dispatch(getSalaries(filters));
     }, [dispatch, filters]);
 
+    const handlePageChange = (newPage) => {
+        setFilters(prev => ({
+            ...prev,
+            page: newPage + 1
+        }));
+    };
+
+    const handlePageSizeChange = (newPageSize) => {
+        setFilters(prev => ({
+            ...prev,
+            limit: newPageSize,
+            page: 1
+        }));
+    };
 
     const classOptions = useMemo(() => {
         return Array.isArray(classes)
-            ? classes.map(cls => ({ id: cls.id, name: cls.name }))
+            ? classes.map(cls => ({ id: +cls.id, name: cls.name }))
             : [];
     }, [classes]);
 
     const jobTitleOptions = useMemo(() => {
         return Array.isArray(jobTitles)
-            ? jobTitles.map(job => ({ id: job.id, name: job.name }))
+            ? jobTitles.map(job => ({ id: +job.id, name: job.name }))
             : [];
     }, [jobTitles]);
 
     useEffect(() => {
         if (Array.isArray(list)) {
-            const filtered = list.filter(item => {
-                const employee = item.employee || {};
-                const employeeClassName = employee.class?.name;
-                const employeeJobTitleName = employee.jobTitle?.name;
-
-                const selectedClass = classes.find(c => c.id.toString() === filterValues.class_id);
-                const selectedJob = jobTitles.find(j => j.id.toString() === filterValues.job_title_id);
-
-                const matchesName =
-                    filterValues.name === '' ||
-                    (employee.full_name &&
-                        employee.full_name.toLowerCase().includes(filterValues.name.toLowerCase()));
-
-                const matchesClass =
-                    filterValues.class_id === '' ||
-                    (employeeClassName && selectedClass && employeeClassName === selectedClass.name);
-
-                const matchesJob =
-                    filterValues.job_title_id === '' ||
-                    (employeeJobTitleName && selectedJob && employeeJobTitleName === selectedJob.name);
-
-                return matchesName && matchesClass && matchesJob;
-            });
-
-            setFilteredList(filtered);
-        }
-    }, [list, filterValues, classes, jobTitles]);
-
-
-    useEffect(() => {
-        if (Array.isArray(filteredList)) {
-            const validated = filteredList.map(item => ({
+            const validated = list.map(item => ({
                 id: item.id,
                 final_value: Number(item.final_value ?? 0),
                 full_name: item.employee?.full_name || 'غير معروف',
@@ -106,20 +120,21 @@ export default function SalaryList() {
             }));
             setValidatedRows(validated);
         }
-    }, [filteredList]);
+    }, [list]);
 
     const handleFilterChange = (e) => {
         const { name, value } = e.target;
-        setFilterValues(prev => ({
+        console.log(name, value)
+        setFilters(prev => ({
             ...prev,
-            [name]: value
+            [name]: value === '' ? '' : Number(value),
+            page: 1
         }));
     };
 
     const handleDetailsClick = (id) => {
         navigate(`/salaries/view/${id}`);
     };
-
 
     const columns = useMemo(() => [
         {
@@ -200,29 +215,31 @@ export default function SalaryList() {
                 <div className="filters-container">
                     <div className="filter-item">
                         <label htmlFor="name-filter">فلترة بالاسم:</label>
-                        <input
-                            type="text"
-                            id="name-filter"
-                            name="name"
-                            value={filterValues.name}
-                            onChange={handleFilterChange}
-                            placeholder="ابحث باسم الموظف"
+                        <EmployeeSelect
+                            onSelect={handleEmployeeSelect}
                         />
+                        {filters.employee_id && (
+                            <button
+                                onClick={() => setFilters(prev => ({ ...prev, employee_id: null, page: 1 }))}
+                                className="remove-filter-button"
+                            >
+                                إزالة التصفية
+                            </button>
+                        )}
                     </div>
 
                     <div className="filter-item">
                         <label htmlFor="class-filter">فلترة بالفئة:</label>
                         <select
                             id="class-filter"
-                            name="class_id"
-                            value={filterValues.class_id}
+                            name="classIds"
+                            value={filters.classIds}
                             onChange={handleFilterChange}
                         >
                             <option value="">جميع الفئات</option>
                             {classOptions.map(cls => (
-
                                 <option key={`class-${cls.id}`} value={cls.id}>
-                                     {cls.name}
+                                    {cls.name}
                                 </option>
                             ))}
                         </select>
@@ -232,15 +249,14 @@ export default function SalaryList() {
                         <label htmlFor="job-filter">فلترة بالمسمى:</label>
                         <select
                             id="job-filter"
-                            name="job_title_id"
-                            value={filterValues.job_title_id}
+                            name="jobTitleIds"
+                            value={filters.jobTitleIds}
                             onChange={handleFilterChange}
                         >
                             <option value="">جميع المسميات</option>
                             {jobTitleOptions.map(job => (
-
                                 <option key={`job-${job.id}`} value={job.id}>
-                                     {job.name}
+                                    {job.name}
                                 </option>
                             ))}
                         </select>
@@ -262,18 +278,39 @@ export default function SalaryList() {
                             ))}
                         </select>
                     </div>
+
+                    <div className="filter-item">
+                        <label htmlFor="limit-select">عدد العناصر:</label>
+                        <select
+                            id="limit-select"
+                            value={filters.limit}
+                            onChange={(e) => handlePageSizeChange(Number(e.target.value))}
+                        >
+                            <option value={10}>10</option>
+                            <option value={25}>25</option>
+                            <option value={50}>50</option>
+                        </select>
+                    </div>
+
+
                 </div>
             </div>
 
             <div className="summary-info">
                 <div className="summary-item">
                     <span className="summary-label">عدد الموظفين:</span>
-                    <span className="summary-value">{validatedRows.length}</span>
+                    <span className="summary-value">{pagination.total}</span>
                 </div>
                 <div className="summary-item">
                     <span className="summary-label">إجمالي الرواتب:</span>
                     <span className="summary-value">
                         {validatedRows.reduce((sum, item) => sum + item.final_value, 0).toLocaleString()} SYP
+                    </span>
+                </div>
+                <div className="summary-item">
+                    <span className="summary-label">الصفحة:</span>
+                    <span className="summary-value">
+                        {filters.page} من {pagination.totalPages}
                     </span>
                 </div>
             </div>
@@ -283,8 +320,13 @@ export default function SalaryList() {
                     autoHeight
                     rows={validatedRows}
                     columns={columns}
-                    pageSize={10}
+                    pageSize={filters.limit}
+                    page={filters.page - 1}
                     rowsPerPageOptions={[10, 25, 50]}
+                    rowCount={pagination.total}
+                    paginationMode="server"
+                    onPageChange={handlePageChange}
+                    onPageSizeChange={handlePageSizeChange}
                     loading={status === 'loading'}
                     rowHeight={100}
                     components={{ Toolbar: CustomToolbar }}
@@ -308,9 +350,14 @@ export default function SalaryList() {
                         filterPanelColumns: 'الأعمدة',
                         filterPanelInputLabel: 'القيمة',
                         filterPanelInputPlaceholder: 'قيمة الفلتر',
+                        MuiTablePagination: {
+                            labelRowsPerPage: 'عدد الصفوف في الصفحة:',
+                            labelDisplayedRows: ({ from, to, count }) =>
+                                `${from}-${to} من ${count !== -1 ? count : `أكثر من ${to}`}`,
+                        },
                     }}
                     sx={{
-                        width:'auto',
+                        width: 'auto',
                         direction: "rtl",
                         '& .MuiDataGrid-cell': {
                             textAlign: 'right',
@@ -321,6 +368,28 @@ export default function SalaryList() {
                         }
                     }}
                 />
+            </div>
+
+            <div className="pagination-controls">
+                <button
+                    className="pagination-button"
+                    disabled={filters.page === 1}
+                    onClick={() => setFilters(prev => ({ ...prev, page: prev.page - 1 }))}
+                >
+                    الصفحة السابقة
+                </button>
+
+                <span className="pagination-info">
+                    الصفحة {filters.page} من {pagination.totalPages}
+                </span>
+
+                <button
+                    className="pagination-button"
+                    disabled={filters.page === pagination.totalPages}
+                    onClick={() => setFilters(prev => ({ ...prev, page: prev.page + 1 }))}
+                >
+                    الصفحة التالية
+                </button>
             </div>
         </div>
     );

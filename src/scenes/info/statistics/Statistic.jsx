@@ -1,9 +1,11 @@
- function Statistic() {
-    return(
-        <>
-            statistic
-        </>
-    )
-}
+import React from 'react';
 
- export default Statistic;
+const Statistic = () => {
+    return (
+        <div>
+            statistic
+        </div>
+    );
+};
+
+export default Statistic;

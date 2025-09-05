@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import AsyncSelectPaginate from '../common/select/AsyncSelectPaginate.jsx';
 import { fetchEmp } from '../../features/employees/EmpSlice.js';
+import './empSelectModal.css';
 
 const EmployeeSelect = ({ onSelect, disabled, error }) => {
     const [selectedEmployee, setSelectedEmployee] = useState(null);
@@ -14,7 +15,7 @@ const EmployeeSelect = ({ onSelect, disabled, error }) => {
             const action = await dispatch(fetchEmp({
                 page,
                 limit,
-                name: inputValue  // Pass search parameter
+                name: inputValue
             }));
             const result = action.payload;
 
@@ -48,7 +49,7 @@ const EmployeeSelect = ({ onSelect, disabled, error }) => {
             placeholder="اختر موظفاً..."
             isDisabled={disabled}
             error={error}
-            debounceTimeout={300} // Set debounce to 300ms
+            debounceTimeout={300}
             renderOption={(e) => (
                 <div>
                     <strong>{e.full_name}</strong>

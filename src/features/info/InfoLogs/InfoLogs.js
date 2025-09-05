@@ -2,9 +2,9 @@ import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import api from "../../../app/Api.js";
 
 export const fetchAllInfoLogs = createAsyncThunk("infoLogs/fetch",
-    async ( {page = 1, limit = 10}, thunkAPI ) => {
+    async ( {page = 1, limit = 10, userId}, thunkAPI ) => {
         try {
-            const params = {page, limit};
+            const params = {page, limit,userId};
             const response = await api.get('/logs', {params});
 
             if (response.data && Array.isArray(response.data.data)) {

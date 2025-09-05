@@ -9,7 +9,8 @@ const LogsListPage = ({
                           fetchAction,
                           setPage,
                           setItemsPerPage,
-                          withPagination = true
+                          extraParams={},
+                          withPagination = true,
                       }) => {
     const dispatch = useDispatch();
     const { data, pagination, loading, error } = useSelector(sliceSelector);
@@ -20,8 +21,9 @@ const LogsListPage = ({
         dispatch(fetchAction({
             page: pagination.currentPage,
             limit: pagination.itemsPerPage,
+            ...extraParams,
         }));
-    }, [dispatch, pagination.currentPage, pagination.itemsPerPage]);
+    }, [dispatch, pagination.currentPage, pagination.itemsPerPage,extraParams]);
 
     const lastItemRef = useCallback((node) => {
         if (loading) return;
@@ -75,7 +77,6 @@ const LogsListPage = ({
     return (
         <div className="logs-container">
             <div className="logs-header">
-                <h1>{title}</h1>
 
                 {withPagination && (
                     <div className="log-controls">

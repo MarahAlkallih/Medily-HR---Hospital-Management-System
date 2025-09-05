@@ -103,13 +103,8 @@
     transition: var(--transition);
     animation: fadeIn 0.8s ease forwards;
     opacity: 0;
-    transform: translateY(20px);
 }
 
-.detail-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-}
 
 .card-title {
     display: flex;

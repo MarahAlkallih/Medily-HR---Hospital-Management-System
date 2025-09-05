@@ -1,32 +1,40 @@
-// features/auth/authSlice.js
+
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import LoginService from "./login/LoginService";
 import { setToken } from "../../app/Api.js";
 import api from '../../app/Api.js'
+import Cookies from "js-cookie";
+
 
 export const loginUser = createAsyncThunk(
     "auth/loginUser",
     async (form, { rejectWithValue }) => {
         try {
             const response = await LoginService(form);
-            const { token, name, username, role } = response;
+            const { token, name, username, role, permissions } = response;
             setToken(token);
-            return { token, name, username, role };
+            return { token, name, username, role, permissions };
         } catch (error) {
-            return rejectWithValue(error.response?.data?.message ||
+            return rejectWithValue(
+                error.response?.data?.message ||
                 error.response?.data?.error ||
-                error.message || "فشل تسجيل الدخول");
+                error.message ||
+                "فشل تسجيل الدخول"
+            );
         }
     }
 );
 
+
 export const checkAuth = createAsyncThunk(
     "auth/checkAuth",
     async (_, thunkAPI) => {
-        const token = localStorage.getItem("token");
+        const token = Cookies.get("token");
         if (token) {
             setToken(token);
-            return { token };
+
+            const response = await api.get("/auth/me");
+            return { token, ...response.data };
         } else {
             throw new Error("No token found");
         }
@@ -78,6 +86,7 @@ const authSlice = createSlice({
         name: "",
         role: "",
         error: null,
+        permissions: [],
         isAuthenticated: false,
         passwordChange: {
             loading: false,
@@ -106,10 +115,6 @@ const authSlice = createSlice({
             state.passwordReset.error = null;
             state.passwordReset.success = false;
 
-            localStorage.removeItem("token");
-            localStorage.removeItem("name");
-            localStorage.removeItem("username");
-            localStorage.removeItem("role");
 
             setToken(null);
         },
@@ -126,6 +131,7 @@ const authSlice = createSlice({
             state.passwordReset.success = false;
         }
     },
+
     extraReducers: (builder) => {
         builder
             .addCase(loginUser.pending, (state) => {
@@ -135,10 +141,12 @@ const authSlice = createSlice({
                 state.name = '';
                 state.username = '';
                 state.role = '';
+                state.permissions=[];
                 state.isAuthenticated = false;
             })
+
             .addCase(loginUser.fulfilled, (state, action) => {
-                const { token, name, username, role } = action.payload;
+                const { token, name, username, role, permissions } = action.payload;
 
                 state.loading = false;
                 state.token = token;
@@ -146,11 +154,8 @@ const authSlice = createSlice({
                 state.username = username;
                 state.role = role;
                 state.isAuthenticated = true;
+                state.permissions = [...permissions];
 
-                localStorage.setItem("token", token);
-                localStorage.setItem("name", name);
-                localStorage.setItem("username", username);
-                localStorage.setItem("role", role);
             })
             .addCase(loginUser.rejected, (state, action) => {
                 state.loading = false;
@@ -158,14 +163,16 @@ const authSlice = createSlice({
                 state.name = '';
                 state.username = '';
                 state.role = '';
+                state.permissions=[];
                 state.error = action.payload;
                 state.isAuthenticated = false;
             })
             .addCase(checkAuth.fulfilled, (state, action) => {
                 state.token = action.payload.token;
-                state.name = localStorage.getItem("name") || '';
-                state.username = localStorage.getItem("username") || '';
-                state.role = localStorage.getItem("role") || '';
+                state.name = action.payload.name;
+                state.username = action.payload.username;
+                state.role = action.payload.role;
+                state.permissions= action.payload.permissions;
                 state.isAuthenticated = true;
                 state.loading = false;
             })

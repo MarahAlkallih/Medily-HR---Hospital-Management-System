@@ -21,6 +21,8 @@ import {ToastContainer} from "react-toastify";
 import QualificationsPage from "./scenes/procedures/qualifications/QualificationsPage.jsx";
 import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
 import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
+import AddPenPage from "./scenes/employee-management/penalty/AddPenModal.jsx"
+import PenaltyDetails from './scenes/employee-management/penalty/DisplayPenDetails.jsx';
 // import SalaryModView from "./scenes/salaryMod/SalaryModView.jsx";
 // import AddSalaryMod from "./scenes/salaryMod/AddSalaryMod.jsx";
 // import EditSalaryMod from "./scenes/salaryMod/EditSalaryMod.jsx";
@@ -86,7 +88,8 @@ function App() {
                         <Route path="list" element={<DisplayEmployees/>}/>
                         <Route path="add" element={<AddEmployee/>}/>
                         <Route path=":id" element={<DisplayDetails/>}/>
-                        <Route path=":id/edit" element={<EditEmployee/>}/>
+                        <Route path=":id/add-pen" element={<AddPenPage/>}/>
+                        <Route path=":id/penalety/:penId" element={<PenaltyDetails/>}/>
                     </Route>
 
                     {/* salary */}

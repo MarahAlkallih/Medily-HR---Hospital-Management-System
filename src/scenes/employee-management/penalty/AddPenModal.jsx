@@ -1,13 +1,19 @@
 import React, { useEffect, useState } from "react";
-import "./AddpenMod.css";
+import "./AddPenMod.css";
 import InputField from "../../../components/FormField/InputField";
 import { useSelector, useDispatch } from "react-redux";
 import { createPen, resetStatus } from "../../../features/penalties/PenaltiesSlice";
 import { toast } from "react-toastify";
+import { useNavigate, useParams } from "react-router-dom";
+import { getErrorMessage } from "../../../components/utils/errorMessage";
 
-const Addpen = ({ onClose, isOpen, empId }) => {
+const AddPenPage = () => {
+  const { id } = useParams();
+  const numericEmpId = Number(id);
+
   const { addSuccess, error, loading } = useSelector((s) => s.penalties);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const [pen, setPen] = useState({
     title: "",
@@ -23,28 +29,22 @@ const Addpen = ({ onClose, isOpen, empId }) => {
     setPen((prev) => ({ ...prev, [field]: newValue }));
   };
 
-  const handleSubmit = () => {
-
-    const emptyFields = Object.entries(pen).filter(([key, val]) => val === "" || val === null);
+  const handleSubmit = async () => {
+ 
+    const emptyFields = Object.entries(pen).filter(([_, val]) => val === "" || val === null);
     if (emptyFields.length > 0) {
       toast.error("⚠️ جميع الحقول يجب أن تكون ممتلئة");
       return;
     }
 
-    const numericEmpId = Number(String(empId.id).trim());
     const penData = {
       ...pen,
       employee_id: numericEmpId,
     };
 
-    dispatch(createPen(penData));
-  };
-
-  // بعد نجاح الإضافة
-  useEffect(() => {
-    if (addSuccess) {
-      toast.success("✅ تمت إضافة العقوبة بنجاح");
-      // إعادة تعيين القيم
+    try {
+      await dispatch(createPen(penData)).unwrap(); 
+      toast.success(" تمت إضافة العقوبة بنجاح");
       setPen({
         title: "",
         add_date: "",
@@ -54,66 +54,74 @@ const Addpen = ({ onClose, isOpen, empId }) => {
         description: "",
       });
       dispatch(resetStatus());
-      onClose(); // إغلاق المودال تلقائيًا
+      navigate(-1);
+    } catch (err) {
+    
+      toast.error(getErrorMessage(err) || "❌ فشل إضافة العقوبة، تحقق من الاتصال بالشبكة");
+      dispatch(resetStatus());
     }
-  }, [addSuccess, dispatch, onClose]);
+  };
 
   useEffect(() => {
     if (error) {
-      toast.error(error);
+      toast.error(getErrorMessage(error));
       dispatch(resetStatus());
     }
   }, [error, dispatch]);
 
   return (
-    <div className={isOpen ? "pen-modal-overlay" : "pen-modal-overlay-closed"}>
-      <div className="card-container">
+    <div className="pen-page-container">
+      <div className="pen-form">
         <h3>إضافة عقوبة</h3>
 
-        <InputField
-          label="العنوان"
-          type="text"
-          value={pen.title}
-          onChange={(e) => handleChange("title", e.target.value)}
-        />
-        <InputField
-          label="تاريخ الإضافة"
-          type="date"
-          value={pen.add_date}
-          onChange={(e) => handleChange("add_date", e.target.value)}
-        />
-        <InputField
-          label="الغرامة"
-          type="number"
-          value={pen.value}
-          onChange={(e) => handleChange("value", e.target.value)}
-        />
-        <InputField
-          label="تاريخ البداية"
-          type="date"
-          value={pen.start_month}
-          onChange={(e) => handleChange("start_month", e.target.value)}
-        />
-        <InputField
-          label="عدد الأشهر"
-          type="number"
-          value={pen.months}
-          onChange={(e) => handleChange("months", e.target.value)}
-        />
-        <InputField
-          label="الوصف"
-          type="text"
-          value={pen.description}
-          onChange={(e) => handleChange("description", e.target.value)}
-        />
+        <div className="pen-fields">
+          <InputField
+            label="العنوان"
+            type="text"
+            value={pen.title}
+            onChange={(e) => handleChange("title", e.target.value)}
+          />
+          <InputField
+            label="تاريخ الإضافة"
+            type="date"
+            value={pen.add_date}
+            onChange={(e) => handleChange("add_date", e.target.value)}
+          />
+          <InputField
+            label="الغرامة"
+            type="number"
+            value={pen.value}
+            onChange={(e) => handleChange("value", e.target.value)}
+          />
+          <InputField
+            label="تاريخ البداية"
+            type="date"
+            value={pen.start_month}
+            onChange={(e) => handleChange("start_month", e.target.value)}
+          />
+          <InputField
+            label="عدد الأشهر"
+            type="number"
+            value={pen.months}
+            onChange={(e) => handleChange("months", e.target.value)}
+          />
+          <InputField
+            label="الوصف"
+            type="text"
+            value={pen.description}
+            onChange={(e) => handleChange("description", e.target.value)}
+          />
+        </div>
 
-        <button onClick={onClose} className="btnmod">إغلاق</button>
-        <button onClick={handleSubmit} className="btnmod" disabled={loading}>
-          {loading ? "جارٍ الإضافة..." : "إضافة"}
-        </button>
+        <div className="pen-actions">
+          <button onClick={() => navigate(-1)} className="btn-pen">رجوع</button>
+          <button onClick={handleSubmit} className="btn-pen" disabled={loading}>
+            {loading ? "جارٍ الإضافة..." : "إضافة"}
+          </button>
+        </div>
       </div>
     </div>
   );
 };
 
-export default Addpen;
+export default AddPenPage;

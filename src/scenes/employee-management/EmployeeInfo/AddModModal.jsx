@@ -3,57 +3,76 @@ import "./AddModModal.css";
 import SelectorField from "../../../components/FormField/SelectField.jsx";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllSalaryMod } from "../../../features/salary-modifications/CRUD/SalaryModSlice.js";
-import { addMods,getAllMods,resetStatus } from "../../../features/employees/SalaryMods/SalaryModsSlice.js";
+import { addMods, getAllMods, resetStatus } from "../../../features/employees/SalaryMods/SalaryModsSlice.js";
 import { useParams } from "react-router-dom";
-
 import { toast } from "react-toastify";
-const AddModModal = ({ onClose,empId,isOpen }) => {
+import { getErrorMessage } from "../../../components/utils/errorMessage.js";
+const AddModModal = ({ onClose, empId, isOpen }) => {
   const dispatch = useDispatch();
-  const [modType, setModType] = useState(""); 
-  const [selectedMod, setSelectedMod] = useState(""); 
+  const [modType, setModType] = useState("");
+  const [selectedMod, setSelectedMod] = useState("");
   const { salaryMods } = useSelector((state) => state.salaryMod);
-  
-  const {allMods,addSuccess,error}=useSelector((state)=>state.empSalaryModsSlice);
-const handleTypeChange = (e) => {
-  setModType(e.target.value);
-};
 
-useEffect(() => {
-  if (modType) {
-    dispatch(getAllSalaryMod(modType));
-  }
-}, [dispatch, modType]);
+  const { allMods, addSuccess, error } = useSelector(
+    (state) => state.empSalaryModsSlice
+  );
 
- 
+  const handleTypeChange = (e) => {
+    setModType(e.target.value);
+  };
 
- 
-  const modOptions = salaryMods?.map((mod) => ({
-    label: mod.name,
-    value: mod.id,
-  })) || [];
-const handleSubmit = (e) => {
-  e.preventDefault();
-  dispatch(addMods({ empId, id: { id: Number(selectedMod) } }));
-};
-useEffect(() => {
-  if (addSuccess) {
-    toast.success("تمت الإضافة بنجاح");
-    dispatch(getAllMods(empId)); 
-    dispatch(resetStatus());
-    onClose(); 
-  } else if (error) {
-    toast.error(`${error}`);
-    dispatch(resetStatus());
-  }
-}, [addSuccess, error]);
+  useEffect(() => {
+    if (modType) {
+      dispatch(getAllSalaryMod(modType));
+    }
+  }, [dispatch, modType]);
 
+  const modOptions =
+    salaryMods?.map((mod) => ({
+      label: mod.name,
+      value: mod.id,
+    })) || [];
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    
+    if (!modType || !selectedMod) {
+      toast.error("الرجاء ملء جميع الحقول قبل الحفظ");
+      return;
+    }
+
+    try {
+      await dispatch(addMods({ empId, id: { id: Number(selectedMod) } }));
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    }
+  };
+
+  useEffect(() => {
+    if (addSuccess) {
+      toast.success("تمت الإضافة بنجاح");
+      dispatch(getAllMods(empId));
+      dispatch(resetStatus());
+
+     
+      setModType("");
+      setSelectedMod("");
+
+      onClose();
+    } else if (error) {
+      toast.error(getErrorMessage(error));
+      dispatch(resetStatus());
+    }
+  }, [addSuccess, error, dispatch, empId, onClose]);
 
   return (
-    <div className={isOpen?"add-mod-modal-overlay":"add-mod-modal-overlay-closed"}>
-      <div className="add-mod-modal-content" style={{background:"white"}}>
+    <div
+      className={isOpen ? "add-mod-modal-overlay" : "add-mod-modal-overlay-closed"}
+    >
+      <div className="add-mod-modal-content" style={{ background: "white" }}>
         <h3>إضافة محدد جديد</h3>
-        <form>
+        <form onSubmit={handleSubmit}>
           <SelectorField
             label="نوع المحدد"
             value={modType}
@@ -64,7 +83,6 @@ useEffect(() => {
             ]}
           />
 
-    
           <SelectorField
             label="اختر المحدد"
             value={selectedMod}
@@ -73,9 +91,10 @@ useEffect(() => {
           />
 
           <div className="add-mod-modal-actions">
-            <button type="submit" className="add-mod-butn" onClick={handleSubmit}>حفظ</button>
-            <button type="button" className ="add-mod-butn"
-            onClick={onClose}>
+            <button type="submit" className="add-mod-butn">
+              حفظ
+            </button>
+            <button type="button" className="add-mod-butn" onClick={onClose}>
               إلغاء
             </button>
           </div>

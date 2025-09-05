@@ -1,16 +1,16 @@
- .salary-container{
+ .emp-salary-mod-container{
   direction: rtl;
    font-family: 'Cairo', sans-serif;
   
 }
- .header-container {
+ .emp-salary-mod-header-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
 }
 
-.btn {
+.emp-salary-mod-btn {
   font-family: 'Cairo', sans-serif;
   color: rgb(26, 25, 25);
   background-color: var(--lelac); 
@@ -22,22 +22,22 @@
   transition: background-color 0.3s ease;
 }
 
-.btn:hover {
+.emp-salary-mod-btn:hover {
   background-color: var(--purble);
 }
 
-.salary-container h3 {
+.emp-salary-mod-salary-container h3 {
   margin-bottom: 20px;
   color: #333;
   font-family: "Cairo", sans-serif;
 }
-.salary-container h4 {
+.emp-salary-mod-salary-container h4 {
   margin-bottom: 20px;
   color: #333;
   font-family: "Cairo", sans-serif;
 }
 
-.salary-table {
+.emp-salary-mod-salary-table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
@@ -45,26 +45,26 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.salary-table th,
-.salary-table td {
+.emp-salary-mod-salary-table th,
+.emp-salary-mod-salary-table td {
   border: 1px solid #ffffff;
   padding: 12px;
   text-align: center;
    font-family: "Cairo", sans-serif;
 }
 
-.salary-table th {
+.emp-salary-mod-salary-table th {
   background-color:#e8e7e7;
   color: #333;
 }
 
-.salary-table tbody tr:nth-child(even) {
+.emp-salary-mod-salary-table tbody tr:nth-child(even) {
   background-color: #ffffff;
 }
 
 
 
-.salary-table td .MuiSvgIcon-root {
+.emp-salary-mod-salary-table td .MuiSvgIcon-root {
   vertical-align: middle;
   cursor: pointer;
 }

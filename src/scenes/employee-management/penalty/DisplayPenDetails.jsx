@@ -5,14 +5,7 @@ import { useEffect } from "react";
 import { FileText, User, DollarSign, Calendar, CheckCircle } from "lucide-react";
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
 import GppBadIcon from '@mui/icons-material/GppBad';
-const formatDate = (dateString) => {
-  if (!dateString) return "غير محدد";
-  return new Date(dateString).toLocaleDateString("ar-EG", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-};
+import {formatDateTime} from "../../../components/utils/logsUtils.js";
 
 const PenaltyDetails = ({ id }) => {
   const dispatch = useDispatch();
@@ -45,11 +38,11 @@ const details = [
     value: penalty.pleated ? "تم الطي" : "غير مطوي", 
     icon: <GppBadIcon size={28} /> 
   },
-  { label: "تاريخ الترحيل", value: formatDate(penalty.pleated_date), icon: <Calendar size={28} /> },
-  { label: "تاريخ التدقيق", value: formatDate(penalty.verified_date), icon: <Calendar size={28} /> },
+  { label: "تاريخ الترحيل", value: formatDateTime(penalty.pleated_date), icon: <Calendar size={28} /> },
+  { label: "تاريخ التدقيق", value: formatDateTime(penalty.verified_date), icon: <Calendar size={28} /> },
  
-  { label: "تاريخ الإضافة", value: formatDate(penalty.add_date), icon: <Calendar size={28} /> },
-  { label: "بداية الشهر", value: formatDate(penalty.start_month), icon: <Calendar size={28} /> },
+  { label: "تاريخ الإضافة", value: formatDateTime(penalty.add_date), icon: <Calendar size={28} /> },
+  { label: "بداية الشهر", value: formatDateTime(penalty.start_month), icon: <Calendar size={28} /> },
 
 
 ];

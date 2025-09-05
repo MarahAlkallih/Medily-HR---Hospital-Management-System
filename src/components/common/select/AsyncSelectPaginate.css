@@ -2,6 +2,7 @@
     position: relative;
     width: 35%;
     direction: rtl;
+    min-width: 300px;
 }
 
 .select-error-message {

@@ -49,7 +49,7 @@ const EmployeeSelect = ({ onSelect, disabled, error }) => {
             placeholder="اختر موظفاً..."
             isDisabled={disabled}
             error={error}
-            debounceTimeout={300} // Set debounce to 300ms
+            debounceTimeout={300}
             renderOption={(e) => (
                 <div>
                     <strong>{e.full_name}</strong>

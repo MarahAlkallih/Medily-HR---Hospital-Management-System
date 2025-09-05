@@ -50,9 +50,6 @@ export default function EmployeeSalaryCalculation() {
         );
     }, [allEmployeesData, searchTerm]);
 
-    useEffect(() => {
-        dispatch(setPage(1));
-    }, [dispatch, searchTerm]);
 
     const handleEmployeeSelection = useCallback(( employeeId ) => {
         if (isCalculating) return;
@@ -79,15 +76,22 @@ export default function EmployeeSalaryCalculation() {
             return;
         }
 
+
+        const uniqueIds = [...new Set(selectedEmployees.map(id => Number(id)))].filter(Boolean);
+
+        if (uniqueIds.length === 0) {
+            notifyError('قائمة الموظفين المختارين غير صالحة');
+            return;
+        }
+
         setCalculationError(null);
         setIsCalculating(true);
-        notifyInfo('جاري احتساب الرواتب، الرجاء الانتظار...');
 
         try {
             await dispatch(calculateSalariesByEmployees({
-                ids: selectedEmployees,
-                recalculate: recalculate
-            }));
+                ids: uniqueIds,
+                recalculate
+            })).unwrap();
             notifySuccess('تم احتساب الرواتب بنجاح!');
         } catch (err) {
             const errorMsg = err.message || 'يرجى المحاولة مرة أخرى';
@@ -97,6 +101,7 @@ export default function EmployeeSalaryCalculation() {
             setIsCalculating(false);
         }
     };
+
 
     const getSelectedEmployeeNames = useCallback(() => {
         if (!allEmployeesData || allEmployeesData.length === 0) return '';

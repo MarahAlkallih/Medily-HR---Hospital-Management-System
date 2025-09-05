@@ -34,7 +34,6 @@ import { getRoles } from "../../../features/admins/roles/RoleSlice.js";
 import { toast } from "react-toastify";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { arEG } from "@mui/material/locale";
-import {getSalaries} from "../../../features/salary/salarySlice.js";
 import {useNavigate} from "react-router-dom";
 const ConfirmModal = React.lazy(() => import( "../../../components/global/ConfirmModal.jsx") );
 

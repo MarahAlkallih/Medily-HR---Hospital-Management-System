@@ -5,7 +5,7 @@ import {
   FaCalendarCheck, FaIdCard, FaBuilding,
   FaListOl, FaPercent, FaSpinner,
   FaExclamationTriangle, FaFile, FaPlus,
-  FaClock
+  FaClock, FaDownload
 } from 'react-icons/fa';
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from 'react-redux';
@@ -22,7 +22,7 @@ import { PaymentScheduleCard } from '../../../components/laon/oneLoan/PaymentSch
 import { PaymentHistoryCard } from '../../../components/laon/oneLoan/PaymentHistoryCard';
 import useToast from "../../../components/hooks/useToast.jsx";
 import {getErrorMessage} from "../../../components/utils/errorMessage.js";
-import { printLoanReport } from '../../../components/laon/report/LoanReport.jsx';
+import { downloadLoanReportPDF } from '../../../components/laon/report/LoanReport.jsx';
 import { toArabicNumbers, formatDate } from '../../../components/utils/formatters.js';
 
 const GetLoan = () => {
@@ -38,6 +38,7 @@ const GetLoan = () => {
 
   const [paymentValue, setPaymentValue] = useState('');
   const [loadingPayment, setLoadingPayment] = useState(false);
+  const [downloadingPDF, setDownloadingPDF] = useState(false);
   const {notifySuccess, notifyError} = useToast();
 
   const handleAddPayment = async () => {
@@ -62,13 +63,28 @@ const GetLoan = () => {
     }
   };
 
-  const handlePrint = () => {
-    if (loanData && payments) {
-      printLoanReport(loanData, payments);
-    } else {
-      notifyError("لا توجد بيانات متاحة للطباعة");
+  const handleDownloadPDF = async () => {
+    if (!loanData || !payments) {
+      notifyError("لا توجد بيانات متاحة للتحميل");
+      return;
+    }
+
+    setDownloadingPDF(true);
+    try {
+      const success = await downloadLoanReportPDF(loanData, payments);
+      if (success) {
+        notifySuccess('تم تحميل التقرير بنجاح');
+      } else {
+        notifyError('فشل في تحميل التقرير');
+      }
+    } catch (error) {
+      notifyError('حدث خطأ أثناء تحميل التقرير: ' + getErrorMessage(error));
+    } finally {
+      setDownloadingPDF(false);
     }
   };
+
+
 
   useEffect(() => {
     if (id) {
@@ -117,13 +133,17 @@ const GetLoan = () => {
             <h1>تفاصيل القرض {loanData.id ? `#${toArabicNumbers(loanData.id)}` : ''}</h1>
           </div>
 
-          <button
-              className="btn btn-primary"
-              onClick={handlePrint}
-              disabled={!loanData || !payments}
-          >
-            <FaFile /> طباعة التقرير
-          </button>
+          <div className="header-actions">
+
+            <button
+                className="btn btn-success"
+                onClick={handleDownloadPDF}
+                disabled={!loanData || !payments || downloadingPDF}
+            >
+              {downloadingPDF ? <FaSpinner className="spinner-icon" /> : <FaDownload />}
+              {downloadingPDF ? 'جاري التحميل...' : 'تحميل PDF'}
+            </button>
+          </div>
         </div>
 
         <div className="loan-details-content">

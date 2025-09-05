@@ -3,16 +3,22 @@ import api from '../../app/Api.js';
 
 export const fetchSalaries = async (filters) => {
     const params = new URLSearchParams();
+
+
     if (filters.month) params.append('month', filters.month);
-    if (filters.classIds && filters.classIds.length > 0)
-        params.append('classIds', filters.classIds.join(','));
-    if (filters.jobTitleIds && filters.jobTitleIds.length > 0)
-        params.append('jobTitleIds', filters.jobTitleIds.join(','));
 
-   // use the query parameters in the request
+    if (filters.classIds) params.append('classIds', filters.classIds);
+
+    if (filters.jobTitleIds) params.append('jobTitleIds', filters.jobTitleIds);
+
+    if (filters.employee_id) params.append('employee_id', filters.employee_id);
+
+
+
+    if (filters.limit) params.append('limit', filters.limit);
+    if (filters.page) params.append('page', filters.page);
+
     const response = await api.get(`/salaries?${params.toString()}`);
-
-
     return response.data;
 };
 
@@ -32,7 +38,7 @@ export const calculateByJobTitles = async ( {jobTitleIds, recalculate}) => {
     return response.data;
 };
 
-export const calculateByEmployees = async ({ids,recalculate}) => {
+export const calculateByEmployees = async ( ids, recalculate ) => {
     try {
         const response = await api.post(`/salaries/employees`, { ids: ids , recalculate:recalculate });
 

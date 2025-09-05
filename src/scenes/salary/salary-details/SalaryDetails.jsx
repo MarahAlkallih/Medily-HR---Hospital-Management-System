@@ -20,10 +20,6 @@ export default function SalaryDetails() {
     const reportRef = useRef();
 
 
-    const { employee_full_name, final_value, allowances, deductions, month, current_gross_salary, message } = salary;
-    const parsedAllowances = typeof allowances === 'string' ? JSON.parse(allowances) : allowances || {};
-    const parsedDeductions = typeof deductions === 'string' ? JSON.parse(deductions) : deductions || {};
-    const formattedMonth = formatMonth(month);
 
 
     useEffect(() => {
@@ -149,6 +145,13 @@ export default function SalaryDetails() {
         );
     }
 
+
+    const { employee_full_name, final_value, allowances, deductions, month, current_gross_salary, message } = salary;
+    const parsedAllowances = typeof allowances === 'string' ? JSON.parse(allowances) : allowances || {};
+    const parsedDeductions = typeof deductions === 'string' ? JSON.parse(deductions) : deductions || {};
+    const formattedMonth = formatMonth(month);
+
+
     return (
         <div className="salary-details-page">
             <div className="salary-details-actions">
@@ -172,7 +175,7 @@ export default function SalaryDetails() {
                 <h2 className="salary-details-title">بيان راتب الموظف</h2>
 
                 <div className="salary-info">
-                    <p><strong>اسم الموظف:</strong> {employee_full_name}</p>
+                    {/*<p><strong>اسم الموظف:</strong> {employee_full_name}</p>*/}
                     <p><strong>الشهر:</strong> {formattedMonth}</p>
                     <p><strong>الراتب الأساسي:</strong> {current_gross_salary?.toLocaleString()} ل.س</p>
                     <p><strong>رقم البيان:</strong> SAL-{id.padStart(5, '0')}</p>

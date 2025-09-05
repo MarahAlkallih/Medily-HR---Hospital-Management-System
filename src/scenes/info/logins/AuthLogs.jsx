@@ -3,14 +3,16 @@ import { fetchAllLoginLogs, setPage, setItemsPerPage } from "../../../features/i
 
 const LoginLogsPage = () => {
     return (
-        <LogsListPage
-            title="سجلات الدخول"
-            sliceSelector={(state) => state.loginLogs}
-            fetchAction={fetchAllLoginLogs}
-            setPage={setPage}
-            setItemsPerPage={setItemsPerPage}
-            withPagination={false}
-        />
+        <>
+            <LogsListPage
+                title="سجلات الدخول"
+                sliceSelector={(state) => state.loginLogs}
+                fetchAction={fetchAllLoginLogs}
+                setPage={setPage}
+                setItemsPerPage={setItemsPerPage}
+                withPagination={false}
+            />
+        </>
     );
 };
 

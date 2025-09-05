@@ -1,4 +1,3 @@
-// App.jsx
 import React, {useEffect, useState} from 'react';
 import './App.css';
 import {Navigate, Route, Routes} from "react-router-dom";
@@ -21,12 +20,7 @@ import {ToastContainer} from "react-toastify";
 import QualificationsPage from "./scenes/procedures/qualifications/QualificationsPage.jsx";
 import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
 import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
-// import SalaryModView from "./scenes/salaryMod/SalaryModView.jsx";
-// import AddSalaryMod from "./scenes/salaryMod/AddSalaryMod.jsx";
-// import EditSalaryMod from "./scenes/salaryMod/EditSalaryMod.jsx";
-// import SalaryList from "./scenes/salary/SalaryList.jsx";
-// import SalaryDetails from "./scenes/salary/SalaryDetails.jsx"
-// import SalaryCalculation from "./scenes/salary/SalaryCalculation.jsx";
+
 import PenaltiesList from './scenes/penalties/PenaltiesList.jsx';
 import SalaryModView from "./scenes/salaryMod/salary-mod-view/SalaryModView.jsx";
 import AddSalaryMod from "./scenes/salaryMod/add-salary-mod/AddSalaryMod.jsx";
@@ -46,14 +40,30 @@ import AuthLogs from "./scenes/info/logins/AuthLogs.jsx";
 import Logs from "./scenes/info/InfoLogs/Logs.jsx";
 import ProfilePage from "./scenes/profile-page/ProfilePage.jsx";
 
+import {getDefaultRoute} from './components/utils/app/defaultRoute.js';
+
 function App() {
     const [splash, setSplash] = useState(true);
     const [showConnectionMessage, setShowConnectionMessage] = useState(false);
+    const [isAuthChecked, setIsAuthChecked] = useState(false);
     const dispatch = useDispatch();
-    const {loading} = useSelector(( state ) => state.auth);
+
+    // استيراد الحقول المنفصلة من الحالة
+    const { loading, role, permissions, isAuthenticated } = useSelector((state) => state.auth);
 
     useEffect(() => {
-        dispatch(checkAuth());
+        const initializeApp = async () => {
+            try {
+                await dispatch(checkAuth()).unwrap();
+            } catch (error) {
+                console.error("فشل في التحقق من المصادقة:", error);
+            } finally {
+                setIsAuthChecked(true);
+                setSplash(false);
+            }
+        };
+
+        initializeApp();
 
         const timer = setTimeout(() => {
             setShowConnectionMessage(true);
@@ -62,7 +72,14 @@ function App() {
         return () => clearTimeout(timer);
     }, [dispatch]);
 
-    if (loading || splash) {
+
+    const user = {
+        role,
+        permission: permissions
+    };
+
+
+    if (loading || splash || !isAuthChecked) {
         return (
             <SplashScreen onFinish={() => setSplash(false)}>
                 {showConnectionMessage && (
@@ -113,7 +130,7 @@ function App() {
                         <Route path="edit/:id" element={<EditSalaryMod modType="allowance"/>}/>
                         <Route path="view/:id" element={<SalaryModView modType="allowance"/>}/>
                     </Route>
-                    {/*//---penalties*/}
+                    {/*penalties*/}
 
                     <Route path="penalties">
                         <Route index element={<Navigate to="list"/>}/>
@@ -155,14 +172,16 @@ function App() {
                         </Route>
                     </Route>
 
-                    {/* info */}
 
 
-                    <Route index element={<Navigate to="/employees/list" replace/>}/>
+                    <Route
+                        index
+                        element={<Navigate to={getDefaultRoute(user)} replace />}
+                    />
+
                     <Route path={'profile'} element={<ProfilePage/>}/>
 
                 </Route>
-
 
                 <Route path="*" element={<Navigate to="/login" replace/>}/>
             </Routes>

@@ -37,7 +37,7 @@ export const useSideBarData = () => {
             title: "إدارة الموظفين",
             icon: <People fontSize="small" />,
             link: "/employees",
-            requiredPermissions: ["إدارة الموظفين"],
+            requiredPermissions: ["تعديل الموظفين"],
         },
         {
             title: "إدارة الخصومات",

@@ -1,6 +1,9 @@
 
 export const formatNumber = (num) => {
-    return new Intl.NumberFormat('ar-SY').format(num || 0);
+    return new Intl.NumberFormat('ar-SY', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+    }).format(num || 0);
 };
 
 export const formatCurrency = (amount) => {

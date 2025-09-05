@@ -9,7 +9,7 @@ const LogsListPage = ({
                           fetchAction,
                           setPage,
                           setItemsPerPage,
-                          extraParams={},
+                          extraParams = null,
                           withPagination = true,
                       }) => {
     const dispatch = useDispatch();

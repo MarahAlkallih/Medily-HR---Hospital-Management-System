@@ -1,39 +1,78 @@
-.pen-details {
-  margin: 10px auto;
-  max-width: 100%;
-  width: 100%;
+
+.penalty-details-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 15px;
   box-sizing: border-box;
-  display: flex;
-  justify-content: center; /* توسيط كل الشبكة */
 }
-.pen-grid {
+
+.penalty-details-title {
+  text-align: center;
+  font-size: 32px;
+  margin: 20px;
+  color: #414141;
+  font-family: 'Cairo', sans-serif;
+}
+
+.penalty-details-btn-back {
+  display: inline-block;
+  margin: 20px;
+  padding: 8px 16px;
+  background-color: var(--purble);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+  font-family: 'Cairo', sans-serif;
+}
+.penalty-details-btn-back:hover {
+  background-color: #4453ac;
+}
+
+.penalty-details-pen-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 20px;
-  max-width: 600px; /* بتحكمي بالعرض الأقصى للكروت */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 40px;
 }
 
-
-.pen-item {
+.penalty-details-pen-item {
   background: #fff;
   border-radius: 12px;
-  padding: 15px;
+  padding: 20px;
   text-align: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+.penalty-details-pen-item:hover {
+  transform: translateY(-4px);
 }
 
-.pen-icon {
-  margin-bottom: 8px;
-  color: #3f51b5;
+.penalty-details-pen-icon {
+  margin-bottom: 10px;
+  color:  #8C80BF;
 }
 
-.pen-label {
+.penalty-details-pen-label {
   font-weight: bold;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   color: #333;
+   font-family: 'Cairo', sans-serif;
 }
 
-.pen-value {
+.penalty-details-pen-value {
   color: #555;
-  font-size: 14px;
+  font-size:14px;
+   font-family: 'Cairo', sans-serif;
+}
+
+.penalty-details-pen-loading,  .penalty-details-pen-error {
+ font-family: 'Cairo', sans-serif;
+ text-align: center;
+  direction: rtl;
+  color: #281b1a;
+ 
+  font-size: 24px;
+  margin-top: 20px;
 }

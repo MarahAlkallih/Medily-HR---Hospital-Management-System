@@ -1,45 +1,32 @@
 import "./PenaltiesList.css";
-import { fetchAllPen, resetStatus, verifyPen, platePen } from "../../features/penalties/PenaltiesSlice";
+import {
+  fetchAllPen,
+  resetStatus,
+  verifyPen,
+  platePen,
+} from "../../features/penalties/PenaltiesSlice";
 import { useEffect, useMemo, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { DataGrid } from "@mui/x-data-grid";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import CancelIcon from "@mui/icons-material/Cancel";
+import BookmarkRemoveIcon from "@mui/icons-material/BookmarkRemove";
 import ConfirmModal from "../../components/global/ConfirmModal";
-import BookmarkRemoveIcon from '@mui/icons-material/BookmarkRemove';
+import { getErrorMessage } from "../../components/utils/errorMessage";
+
 const PenaltiesList = () => {
   const dispatch = useDispatch();
-  const { penalties, loading, error, success,verfySuccess,plateSuccess } = useSelector((state) => state.penalties);
+  const { penalties, loading, error } = useSelector(
+    (state) => state.penalties
+  );
 
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
-  const [actionType, setActionType] = useState(null); 
+  const [actionType, setActionType] = useState(null);
 
   useEffect(() => {
     dispatch(fetchAllPen());
   }, [dispatch]);
-
-  useEffect(() => {
-  if (verfySuccess) {
-    toast.success("✅ تم تأكيد العقوبة بنجاح");
-    dispatch(resetStatus()); // تفريغ بعد إظهار toast
-  }
-}, [verfySuccess, dispatch]);
-
-useEffect(() => {
-  if (plateSuccess) {
-    toast.success("📌 تم طي العقوبة بنجاح");
-    dispatch(resetStatus());
-  }
-}, [plateSuccess, dispatch]);
-
-useEffect(() => {
-  if (error) {
-    toast.error(error);
-    dispatch(resetStatus());
-  }
-}, [error, dispatch]);
 
   const rowsSource = useMemo(() => {
     if (Array.isArray(penalties)) return penalties;
@@ -53,18 +40,27 @@ useEffect(() => {
     setConfirmOpen(true);
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!selectedId || !actionType) return;
 
-    if (actionType === "verify") {
-      dispatch(verifyPen({  "penalty_id": selectedId }));
-    } else if (actionType === "plate") {
-      dispatch(platePen({  "penalty_id": selectedId }));
-    }
+    try {
+      if (actionType === "verify") {
+        await dispatch(verifyPen({ penalty_id: selectedId })).unwrap();
+        toast.success(" تم تأكيد العقوبة بنجاح");
+      } else if (actionType === "plate") {
+        await dispatch(platePen({ penalty_id: selectedId })).unwrap();
+        toast.success(" تم طي العقوبة بنجاح");
+      }
 
-    setConfirmOpen(false);
-    setSelectedId(null);
-    setActionType(null);
+      dispatch(fetchAllPen());
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      dispatch(resetStatus());
+      setConfirmOpen(false);
+      setSelectedId(null);
+      setActionType(null);
+    }
   };
 
   const handleCancel = () => {
@@ -93,20 +89,39 @@ useEffect(() => {
       headerName: "الإجراءات",
       sortable: false,
       flex: 1,
-      renderCell: (params) => (
-        <div style={{ display: "flex", gap: 10, margin: "20px" }}>
-          <CheckCircleIcon
-            style={{ cursor: "pointer",color:"#E38EE9" }}
-            titleAccess="تأكيد العقوبة"
-            onClick={() => handleOpenConfirm(params.row.id, "verify")}
-          />
-          <BookmarkRemoveIcon
-            style={{ cursor: "pointer",color:"#8C80BF" }}
-            titleAccess="طي العقوبة"
-            onClick={() => handleOpenConfirm(params.row.id, "plate")}
-          />
-        </div>
-      ),
+      renderCell: (params) => {
+        const { pleated, verified, id } = params.row;
+
+        if (pleated) {
+          if (verified) return <span>تم التأكيد والطي</span>;
+          return <span>تم الطي</span>;
+        }
+
+        if (verified) {
+          return (
+            <BookmarkRemoveIcon
+              style={{ cursor: "pointer", color: "#8C80BF" }}
+              titleAccess="طي العقوبة"
+              onClick={() => handleOpenConfirm(id, "plate")}
+            />
+          );
+        }
+
+        return (
+          <div style={{ display: "flex", gap: 10, margin: "20px" }}>
+            <CheckCircleIcon
+              style={{ cursor: "pointer", color: "#E38EE9" }}
+              titleAccess="تأكيد العقوبة"
+              onClick={() => handleOpenConfirm(id, "verify")}
+            />
+            <BookmarkRemoveIcon
+              style={{ cursor: "pointer", color: "#8C80BF" }}
+              titleAccess="طي العقوبة"
+              onClick={() => handleOpenConfirm(id, "plate")}
+            />
+          </div>
+        );
+      },
     },
   ];
 
@@ -118,9 +133,14 @@ useEffect(() => {
         title: pen.title ?? "",
         pay_status: pen.pay_status ?? "",
         pleated: Boolean(pen.pleated),
-        add_date: pen.add_date ? new Date(pen.add_date).toLocaleDateString("ar-EG") : "",
+        verified: Boolean(pen.verified), 
+        add_date: pen.add_date
+          ? new Date(pen.add_date).toLocaleDateString("ar-EG")
+          : "",
         value: pen.value ?? "",
-        start_month: pen.start_month ? new Date(pen.start_month).toLocaleDateString("ar-EG") : "",
+        start_month: pen.start_month
+          ? new Date(pen.start_month).toLocaleDateString("ar-EG")
+          : "",
         months: pen.months ?? "",
       })),
     [rowsSource]
@@ -128,29 +148,46 @@ useEffect(() => {
 
   return (
     <div className="penlties-list" style={{ height: 520, width: "100%" }}>
-      <h2 >العقوبات</h2>
-      <DataGrid
-        rows={rows}
-        columns={columns}
-        loading={loading}
-        disableRowSelectionOnClick
-        pageSizeOptions={[5, 10, 25]}
-        initialState={{
-          pagination: { paginationModel: { pageSize: 10, page: 0 } },
-        }}
-        localeText={{
-          noRowsLabel: "لا توجد بيانات",
-          footerRowSelected: (count) => `${count} صفوف محددة`,
-        }}
-        sx={{
-          direction: "rtl",
-          fontFamily: "'Cairo', sans-serif",
-          "& .MuiDataGrid-cell": { textAlign: "right" },
-          "& .MuiDataGrid-columnHeaderTitle": { textAlign: "right", fontWeight: "bold" },
-          "& .MuiDataGrid-columnHeaders": { backgroundColor: "#f5f5f5" },
-          "& .MuiDataGrid-row": { minHeight: 40 },
-        }}
-      />
+      
+
+      {error ? (
+        <div
+          style={{
+            textAlign: "center",
+            padding: "50px",
+            color: "red",
+            fontWeight: "bold",
+          }}
+        >
+          خطأ في الاتصال بالخادم
+        </div>
+      ) : (
+        <DataGrid
+          rows={rows}
+          columns={columns}
+          loading={loading}
+          disableRowSelectionOnClick
+          pageSizeOptions={[5, 10, 25]}
+          initialState={{
+            pagination: { paginationModel: { pageSize: 10, page: 0 } },
+          }}
+          localeText={{
+            noRowsLabel: "لا توجد بيانات",
+            footerRowSelected: (count) => `${count} صفوف محددة`,
+          }}
+          sx={{
+            direction: "rtl",
+            fontFamily: "'Cairo', sans-serif",
+            "& .MuiDataGrid-cell": { textAlign: "right" },
+            "& .MuiDataGrid-columnHeaderTitle": {
+              textAlign: "right",
+              fontWeight: "bold",
+            },
+            "& .MuiDataGrid-columnHeaders": { backgroundColor: "#f5f5f5" },
+            "& .MuiDataGrid-row": { minHeight: 40 },
+          }}
+        />
+      )}
 
       <ConfirmModal
         isOpen={confirmOpen}

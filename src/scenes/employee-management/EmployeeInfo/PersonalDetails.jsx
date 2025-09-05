@@ -16,7 +16,7 @@ import { getJobs } from "../../../features/job title/jobTitlesSlice.js";
 import { getAQ } from "../../../features/academic qualifications/aqSlice.js";
 import { editEmp, fetchByID } from "../../../features/employees/EmpSlice";
 import { toast } from "react-toastify";
-
+import {getErrorMessage} from "../../../components/utils/errorMessage.ts"
 const PersonalDetails = ({ details }) => {
   const [editingField, setEditingField] = useState(null);
 
@@ -169,30 +169,38 @@ const handleSave = async (field, newValue,setError) => {
     const key = fieldMap[field];
     if (!key) return;
 
-    let formattedValue = newValue;
+ let formattedValue = newValue;
 
- if (key === "phone_number") {
-  const regex = /^[0-9]+$/;
+for (const [key, field] of Object.entries(field)) {
+  const newValue = formData[key]?.trim() || "";
 
-  // التحقق من أرقام فقط
-  if (!regex.test(newValue)) {
-    setError(`${field} يجب أن يحتوي على أرقام فقط`);
+  if (newValue === "") {
+    setError(`${field} لا يمكن أن يكون فارغًا`);
     return false;
   }
 
-  // التحقق من الطول بين 10 و 15
-  if (newValue.length < 10 || newValue.length > 15) {
-    setError(`${field} يجب أن يكون بين 10 و 15 رقم`);
-    return false;
+  if (key === "phone_number") {
+    const regex = /^[0-9]+$/;
+
+    if (!regex.test(newValue)) {
+      setError(`${field} يجب أن يحتوي على أرقام فقط`);
+      return false;
+    }
+
+    if (newValue.length < 10 || newValue.length > 15) {
+      setError(`${field} يجب أن يكون بين 10 و 15 رقم`);
+      return false;
+    }
   }
-}
 
-if (key === "national_number") {
-  const regex = /^[0-9]+$/;
+  // شرط الرقم الوطني
+  if (key === "national_number") {
+    const regex = /^[0-9]+$/;
 
-  if (!regex.test(newValue)) {
-    setError(`${field} يجب أن يحتوي على أرقام فقط`);
-    return false;
+    if (!regex.test(newValue)) {
+      setError(`${field} يجب أن يحتوي على أرقام فقط`);
+      return false;
+    }
   }
 }
 
@@ -215,10 +223,10 @@ if (["job_title_id", "ce_id", "sp_id", "subs_id", "class_id"].includes(key)) {
     await dispatch(editEmp(payload)).unwrap();
     dispatch(fetchByID(details.id));
     toast.success("تم التعديل بنجاح");
-    return true; // نجح التعديل
+    return true; 
   } catch (error) {
     console.error(error);
-    toast.error("فشل التعديل");
+    toast.error(getErrorMessage(error));
     return false;
   }
 };

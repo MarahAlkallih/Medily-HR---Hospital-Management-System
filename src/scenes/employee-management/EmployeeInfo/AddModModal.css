@@ -19,7 +19,7 @@
 
 .add-mod-modal-content {
   background: var('white');
-  margin-right: 12px;
+  margin: 12px;
   border-radius: 12px;
   width: 400px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
@@ -33,7 +33,7 @@
 
 .add-mod-modal-content form>div {
   margin-bottom: 12px;
-  margin-right: 12px;
+  margin: 12px;
 }
 
 
@@ -48,7 +48,7 @@
 
 .add-mod-modal-actions {
   display: flex;
-  gap: 10px;
+  gap: 20px;
   justify-content: center;
 }
 
@@ -59,4 +59,8 @@
   width: 64px;
   font-weight: bold;
   color: #ffffff;
+
+}
+.add-mod-modal-actions .add-mod-butn :hover{
+  cursor: pointer;
 }

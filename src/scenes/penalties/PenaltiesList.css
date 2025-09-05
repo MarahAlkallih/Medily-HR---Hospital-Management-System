@@ -3,7 +3,9 @@
     margin: 20px;
     
 }
-
+.penalties-list h2{
+color: aqua;
+}
 .penalties-table{
   width: 100%;
   border-collapse: collapse;

@@ -1,7 +1,8 @@
 import axios from "axios";
 import Cookies from "js-cookie";
 
-const url = import.meta.env.VITE_BASE_URL;
+const url = "https://mongrel-adapted-hopefully.ngrok-free.app/";
+// import.meta.env.VITE_BASE_URL;
 
 const api = axios.create({
     baseURL: url,

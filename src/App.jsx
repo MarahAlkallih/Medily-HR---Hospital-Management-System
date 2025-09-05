@@ -21,6 +21,14 @@ import QualificationsPage from "./scenes/procedures/qualifications/Qualification
 import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
 import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
 
+import AddPenPage from "./scenes/employee-management/penalty/AddPenModal.jsx"
+import PenaltyDetails from './scenes/employee-management/penalty/DisplayPenDetails.jsx';
+// import SalaryModView from "./scenes/salaryMod/SalaryModView.jsx";
+// import AddSalaryMod from "./scenes/salaryMod/AddSalaryMod.jsx";
+// import EditSalaryMod from "./scenes/salaryMod/EditSalaryMod.jsx";
+// import SalaryList from "./scenes/salary/SalaryList.jsx";
+// import SalaryDetails from "./scenes/salary/SalaryDetails.jsx"
+// import SalaryCalculation from "./scenes/salary/SalaryCalculation.jsx";
 import PenaltiesList from './scenes/penalties/PenaltiesList.jsx';
 import SalaryModView from "./scenes/salaryMod/salary-mod-view/SalaryModView.jsx";
 import AddSalaryMod from "./scenes/salaryMod/add-salary-mod/AddSalaryMod.jsx";
@@ -39,16 +47,15 @@ import Statistic from "./scenes/info/statistics/Statistic.jsx";
 import AuthLogs from "./scenes/info/logins/AuthLogs.jsx";
 import Logs from "./scenes/info/InfoLogs/Logs.jsx";
 import ProfilePage from "./scenes/profile-page/ProfilePage.jsx";
+import EditPenPage from './scenes/employee-management/penalty/EditPenModal.jsx';
 
 import {getDefaultRoute} from './components/utils/app/defaultRoute.js';
 
 function App() {
     const [splash, setSplash] = useState(true);
     const [showConnectionMessage, setShowConnectionMessage] = useState(false);
-    const [isAuthChecked, setIsAuthChecked] = useState(false);
     const dispatch = useDispatch();
 
-    // استيراد الحقول المنفصلة من الحالة
     const { loading, role, permissions, isAuthenticated } = useSelector((state) => state.auth);
 
     useEffect(() => {
@@ -103,7 +110,9 @@ function App() {
                         <Route path="list" element={<DisplayEmployees/>}/>
                         <Route path="add" element={<AddEmployee/>}/>
                         <Route path=":id" element={<DisplayDetails/>}/>
-                        <Route path=":id/edit" element={<EditEmployee/>}/>
+                        <Route path=":id/add-pen" element={<AddPenPage/>}/>
+                        <Route path=":id/penalety/:penId" element={<PenaltyDetails/>}/>
+                        <Route path=":id/penalety/:penId/edit" element={<EditPenPage/>}/>
                     </Route>
 
                     {/* salary */}

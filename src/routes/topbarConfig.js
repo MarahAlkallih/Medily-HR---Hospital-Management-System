@@ -37,6 +37,32 @@ const topbarConfig = {
     ],
 },
 
+"/employees/:id/add-pen": {
+    sectionTitle: "إضافة عقوبة",
+    paths: ["الموظفين", "تفاصيل الموظف", "إضافة عقوبة"],
+    tabs: [
+        { label: "تفاصيل الموظف", path: "/employees/:id" },
+      
+        { label: "إضافة عقوبة", path: "/employees/:id/add-pen" },
+    ],
+},
+"/employees/:id/penalety/:penId": {
+    sectionTitle: "عرض العقوبة",
+    paths: ["الموظفين", "تفاصيل الموظف", "عرض العقوبة"],
+    tabs: [
+        { label: "تفاصيل الموظف", path: "/employees/:id" },
+      
+    ],
+},
+"/employees/:id/penalety/:penId/edit": {
+    sectionTitle: "تعديل العقوبة",
+    paths: ["الموظفين", "تفاصيل الموظف", "عرض العقوبة"],
+    tabs: [
+        { label: "تفاصيل الموظف", path: "/employees/:id" },
+       
+    ],
+},
+
     // ================== salary ==================
     "/salaries/list": {
         sectionTitle: "عرض الرواتب",

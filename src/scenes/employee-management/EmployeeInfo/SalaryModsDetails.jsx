@@ -8,6 +8,7 @@ import ConfirmModal from "../../../components/global/ConfirmModal.jsx";
 import AddModModal from "./AddModModal";
 import "./SalaryModsDetails.css";
 import { toast } from "react-toastify";
+import { getErrorMessage } from "../../../components/utils/errorMessage.js";
 
 const SalaryModsDetails = () => {
   const dispatch = useDispatch();
@@ -47,7 +48,7 @@ const handleDelet = async ({ empId, modID }) => {
     dispatch(getAllMods(empId));
   } catch (err) {
  
-    toast.error(err?.message || "فشل الحذف");
+    toast.error(getErrorMessage(err));
     setModToDelete(null);
   } finally {
   

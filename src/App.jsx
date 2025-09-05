@@ -47,7 +47,7 @@ import Statistic from "./scenes/info/statistics/Statistic.jsx";
 import AuthLogs from "./scenes/info/logins/AuthLogs.jsx";
 import Logs from "./scenes/info/InfoLogs/Logs.jsx";
 import ProfilePage from "./scenes/profile-page/ProfilePage.jsx";
-
+import EditPenPage from './scenes/employee-management/penalty/EditPenModal.jsx';
 function App() {
     const [splash, setSplash] = useState(true);
     const [showConnectionMessage, setShowConnectionMessage] = useState(false);
@@ -90,6 +90,7 @@ function App() {
                         <Route path=":id" element={<DisplayDetails/>}/>
                         <Route path=":id/add-pen" element={<AddPenPage/>}/>
                         <Route path=":id/penalety/:penId" element={<PenaltyDetails/>}/>
+                        <Route path=":id/penalety/:penId/edit" element={<EditPenPage/>}/>
                     </Route>
 
                     {/* salary */}

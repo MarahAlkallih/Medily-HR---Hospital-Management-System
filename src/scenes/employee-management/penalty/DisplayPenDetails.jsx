@@ -7,7 +7,8 @@ import { FileText, User, DollarSign, Calendar, CheckCircle } from "lucide-react"
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
 import GppBadIcon from '@mui/icons-material/GppBad';
 import {formatDateTime} from "../../../components/utils/logsUtils.js";
-
+import { useNavigate,useParams } from "react-router-dom";
+import { getErrorMessage } from "../../../components/utils/errorMessage.js";
 const PenaltyDetails = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -21,9 +22,9 @@ const PenaltyDetails = () => {
     }
   }, [dispatch, id, penId]);
 
-  if (loading) return <p className="pen-loading">جاري التحميل...</p>;
-  if (!penalty) return <p className="pen-error">لا يوجد بيانات لعرضها</p>;
-
+  if (loading) return <p className="penalty-details-pen-loading">جاري التحميل...</p>;
+  if (!penalty) return <p className="penalty-details-pen-error">لا يوجد بيانات لعرضها</p>;
+  if(error) return <p className="penalty-details-pen-error">{getErrorMessage(error) || "خطأ أثناء التحميل "}</p>
   const details = [
     { label: "العنوان", value: penalty.title, icon: <FileText size={28} /> },
     { label: "الوصف", value: penalty.description, icon: <FileText size={28} /> },
@@ -33,10 +34,10 @@ const PenaltyDetails = () => {
     { label: "حالة الدفع", value: penalty.pay_status, icon: <CheckCircle size={28} /> },
     { label: "حالة التأكيد", value: penalty.verified ? "تم التأكيد" : "غير مؤكد", icon: <VerifiedUserIcon size={28} /> },
     { label: "حالة الطي", value: penalty.pleated ? "تم الطي" : "غير مطوي", icon: <GppBadIcon size={28} /> },
-    { label: "تاريخ الترحيل", value: formatDate(penalty.pleated_date), icon: <Calendar size={28} /> },
-    { label: "تاريخ التدقيق", value: formatDate(penalty.verified_date), icon: <Calendar size={28} /> },
-    { label: "تاريخ الإضافة", value: formatDate(penalty.add_date), icon: <Calendar size={28} /> },
-    { label: "بداية الشهر", value: formatDate(penalty.start_month), icon: <Calendar size={28} /> },
+    { label: "تاريخ الترحيل", value: formatDateTime(penalty.pleated_date), icon: <Calendar size={28} /> },
+    { label: "تاريخ التدقيق", value: formatDateTime(penalty.verified_date), icon: <Calendar size={28} /> },
+    { label: "تاريخ الإضافة", value: formatDateTime(penalty.add_date), icon: <Calendar size={28} /> },
+    { label: "بداية الشهر", value: formatDateTime(penalty.start_month), icon: <Calendar size={28} /> },
   ];
 
   return (

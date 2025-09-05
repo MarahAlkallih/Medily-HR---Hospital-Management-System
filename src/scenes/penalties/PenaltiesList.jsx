@@ -12,7 +12,6 @@ import { DataGrid } from "@mui/x-data-grid";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import BookmarkRemoveIcon from "@mui/icons-material/BookmarkRemove";
 import ConfirmModal from "../../components/global/ConfirmModal";
-import { get } from "lodash";
 import { getErrorMessage } from "../../components/utils/errorMessage";
 
 const PenaltiesList = () => {
@@ -25,7 +24,6 @@ const PenaltiesList = () => {
   const [selectedId, setSelectedId] = useState(null);
   const [actionType, setActionType] = useState(null);
 
-  // تحميل البيانات أول مرة
   useEffect(() => {
     dispatch(fetchAllPen());
   }, [dispatch]);
@@ -91,20 +89,39 @@ const PenaltiesList = () => {
       headerName: "الإجراءات",
       sortable: false,
       flex: 1,
-      renderCell: (params) => (
-        <div style={{ display: "flex", gap: 10, margin: "20px" }}>
-          <CheckCircleIcon
-            style={{ cursor: "pointer", color: "#E38EE9" }}
-            titleAccess="تأكيد العقوبة"
-            onClick={() => handleOpenConfirm(params.row.id, "verify")}
-          />
-          <BookmarkRemoveIcon
-            style={{ cursor: "pointer", color: "#8C80BF" }}
-            titleAccess="طي العقوبة"
-            onClick={() => handleOpenConfirm(params.row.id, "plate")}
-          />
-        </div>
-      ),
+      renderCell: (params) => {
+        const { pleated, verified, id } = params.row;
+
+        if (pleated) {
+          if (verified) return <span>تم التأكيد والطي</span>;
+          return <span>تم الطي</span>;
+        }
+
+        if (verified) {
+          return (
+            <BookmarkRemoveIcon
+              style={{ cursor: "pointer", color: "#8C80BF" }}
+              titleAccess="طي العقوبة"
+              onClick={() => handleOpenConfirm(id, "plate")}
+            />
+          );
+        }
+
+        return (
+          <div style={{ display: "flex", gap: 10, margin: "20px" }}>
+            <CheckCircleIcon
+              style={{ cursor: "pointer", color: "#E38EE9" }}
+              titleAccess="تأكيد العقوبة"
+              onClick={() => handleOpenConfirm(id, "verify")}
+            />
+            <BookmarkRemoveIcon
+              style={{ cursor: "pointer", color: "#8C80BF" }}
+              titleAccess="طي العقوبة"
+              onClick={() => handleOpenConfirm(id, "plate")}
+            />
+          </div>
+        );
+      },
     },
   ];
 
@@ -116,6 +133,7 @@ const PenaltiesList = () => {
         title: pen.title ?? "",
         pay_status: pen.pay_status ?? "",
         pleated: Boolean(pen.pleated),
+        verified: Boolean(pen.verified), 
         add_date: pen.add_date
           ? new Date(pen.add_date).toLocaleDateString("ar-EG")
           : "",
@@ -130,7 +148,7 @@ const PenaltiesList = () => {
 
   return (
     <div className="penlties-list" style={{ height: 520, width: "100%" }}>
-      <h2>العقوبات</h2>
+      
 
       {error ? (
         <div
@@ -141,7 +159,7 @@ const PenaltiesList = () => {
             fontWeight: "bold",
           }}
         >
-           خطأ في الاتصال بالخادم
+          خطأ في الاتصال بالخادم
         </div>
       ) : (
         <DataGrid

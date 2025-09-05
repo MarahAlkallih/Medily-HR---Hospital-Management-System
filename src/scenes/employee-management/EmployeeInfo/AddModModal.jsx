@@ -36,7 +36,6 @@ const AddModModal = ({ onClose, empId, isOpen }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    
     if (!modType || !selectedMod) {
       toast.error("الرجاء ملء جميع الحقول قبل الحفظ");
       return;
@@ -44,63 +43,88 @@ const AddModModal = ({ onClose, empId, isOpen }) => {
 
     try {
       await dispatch(addMods({ empId, id: { id: Number(selectedMod) } }));
-    } catch (err) {
-      toast.error(getErrorMessage(err));
+    } catch (error) {
+      console.log("err", error);
+      toast.error(getErrorMessage(error));
     }
+  };
+  useEffect(() => {
+  if (isOpen) {
+    resetForm();
+  }
+}, [isOpen]);
+
+
+
+  const resetForm = () => {
+    setModType("");
+    setSelectedMod("");
+    dispatch(resetStatus());
+  };
+
+  const handleCancel = () => {
+    resetForm();
+    onClose();
   };
 
   useEffect(() => {
     if (addSuccess) {
       toast.success("تمت الإضافة بنجاح");
       dispatch(getAllMods(empId));
-      dispatch(resetStatus());
-
-     
-      setModType("");
-      setSelectedMod("");
-
+      resetForm();
       onClose();
     } else if (error) {
       toast.error(getErrorMessage(error));
-      dispatch(resetStatus());
+      console.log("error", error);
+      resetForm();
+      onClose(); 
     }
   }, [addSuccess, error, dispatch, empId, onClose]);
 
-  return (
+ return (
+  <div
+    className={isOpen ? "add-mod-modal-overlay" : "add-mod-modal-overlay-closed"}
+  >
     <div
-      className={isOpen ? "add-mod-modal-overlay" : "add-mod-modal-overlay-closed"}
+      className="add-mod-modal-content"
+      style={{ background: "white" }}
+      key={isOpen ? "open" : "closed"} // 🔹 بيجبر React يعيد الرندر
     >
-      <div className="add-mod-modal-content" style={{ background: "white" }}>
-        <h3>إضافة محدد جديد</h3>
-        <form onSubmit={handleSubmit}>
-          <SelectorField
-            label="نوع المحدد"
-            value={modType}
-            onChange={handleTypeChange}
-            options={[
-              { label: "خصم", value: "deduction" },
-              { label: "مستحقات", value: "allowance" },
-            ]}
-          />
+      <h3>إضافة محدد جديد</h3>
+      <form onSubmit={handleSubmit}>
+        <SelectorField
+          label="نوع المحدد"
+          value={modType}
+          onChange={handleTypeChange}
+          options={[
+            { label: "خصم", value: "deduction" },
+            { label: "مستحقات", value: "allowance" },
+          ]}
+        />
 
-          <SelectorField
-            label="اختر المحدد"
-            value={selectedMod}
-            onChange={(e) => setSelectedMod(e.target.value)}
-            options={modOptions}
-          />
+        <SelectorField
+          label="اختر المحدد"
+          value={selectedMod}
+          onChange={(e) => setSelectedMod(e.target.value)}
+          options={modOptions}
+        />
 
-          <div className="add-mod-modal-actions">
-            <button type="submit" className="add-mod-butn">
-              حفظ
-            </button>
-            <button type="button" className="add-mod-butn" onClick={onClose}>
-              إلغاء
-            </button>
-          </div>
-        </form>
-      </div>
+        <div className="add-mod-modal-actions">
+          <button type="submit" className="add-mod-butn">
+            حفظ
+          </button>
+          <button
+            type="button"
+            className="add-mod-butn"
+            onClick={handleCancel}
+          >
+            إلغاء
+          </button>
+        </div>
+      </form>
     </div>
-  );
+  </div>
+);
+
 };
 export default AddModModal;

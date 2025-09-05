@@ -1,16 +1,29 @@
+// EditPenPage.jsx
 import React, { useEffect, useState } from "react";
-import "./AddpenMod.css";
+import "./EditPenPage.css";
 import { updatePen } from "../../../features/penalties/PenaltiesSlice";
 import { useDispatch, useSelector } from "react-redux";
 import InputField from "../../../components/FormField/InputField";
 import { toast } from "react-toastify";
 import { getErrorMessage } from "../../../components/utils/errorMessage";
+import { useParams, useNavigate } from "react-router-dom";
 
-const EditPenModal = ({ isOpen, onClose, penalty }) => {
+const EditPenPage = () => {
+  const { penId } = useParams(); 
+  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { loading } = useSelector((s) => s.penalties);
+  const { penalties, loading } = useSelector((s) => s.penalties);
 
-  const [formData, setFormData] = useState({});
+  const penalty = penalties.find((p) => p.id === Number(penId));
+
+  const [formData, setFormData] = useState({
+    title: "",
+    add_date: "",
+    value: "",
+    start_month: "",
+    months: "",
+    description: "",
+  });
 
   useEffect(() => {
     if (penalty) {
@@ -37,45 +50,26 @@ const EditPenModal = ({ isOpen, onClose, penalty }) => {
     }));
   };
 
-  const getChangedFields = () => {
-    const changes = {};
-    for (let key in formData) {
-      if (formData[key] !== (penalty[key] || "")) {
-        changes[key] = formData[key];
-      }
-    }
-    return changes;
-  };
-
   const handleSubmit = async () => {
-    const changes = getChangedFields();
-    if (Object.keys(changes).length === 0) {
-      toast.info("⚠️ لم يتم إجراء أي تعديل", { toastId: "no-changes" });
-      return;
-    }
-
     try {
       const resultAction = await dispatch(
-        updatePen({ id: penalty.id, data: changes })
+        updatePen({ id: penalty.id, data: formData })
       );
 
       if (updatePen.fulfilled.match(resultAction)) {
-        toast.success("✅ تم تعديل العقوبة بنجاح", { toastId: "update-success" });
-        onClose();
-      } 
+        toast.success("تم تعديل العقوبة بنجاح");
+        navigate(-1); 
+      }
     } catch (error) {
-      toast.error(getErrorMessage(error), { toastId: "update-error" });
-      onClose();
+      toast.error(getErrorMessage(error));
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div className="pen-modal-overlay">
-      <div className="card-container">
-        <h3>تعديل العقوبة</h3>
+    <div className="edit-pen-page">
+      <h2>تعديل العقوبة</h2>
 
+      <div className="edit-form-grid">
         <InputField
           label="العنوان"
           type="text"
@@ -112,22 +106,18 @@ const EditPenModal = ({ isOpen, onClose, penalty }) => {
           value={formData.description}
           onChange={(e) => handleChange("description", e.target.value)}
         />
+      </div>
 
-        <div>
-          <button onClick={onClose} className="btnmod">
-            إغلاق
-          </button>
-          <button
-            onClick={handleSubmit}
-            className="btnmod"
-            disabled={loading}
-          >
-            {loading ? "جارٍ الحفظ..." : "حفظ التغييرات"}
-          </button>
-        </div>
+      <div className="edit-pen-actions">
+        <button onClick={() => navigate(-1)} className="edit-pen-btnmod">
+          إلغاء
+        </button>
+        <button onClick={handleSubmit} className="edit-pen-btnmod" disabled={loading}>
+          {loading ? "جارٍ الحفظ..." : "حفظ التغييرات"}
+        </button>
       </div>
     </div>
   );
 };
 
-export default EditPenModal;
+export default EditPenPage;

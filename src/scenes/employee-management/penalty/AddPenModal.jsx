@@ -55,19 +55,19 @@ const AddPenPage = () => {
       });
       dispatch(resetStatus());
       navigate(-1);
-    } catch (err) {
+    } catch (error) {
     
-      toast.error(getErrorMessage(err) || "❌ فشل إضافة العقوبة، تحقق من الاتصال بالشبكة");
+      toast.error(getErrorMessage(error) || "❌ فشل إضافة العقوبة، تحقق من الاتصال بالشبكة");
       dispatch(resetStatus());
     }
   };
 
-  useEffect(() => {
-    if (error) {
-      toast.error(getErrorMessage(error));
-      dispatch(resetStatus());
-    }
-  }, [error, dispatch]);
+  // useEffect(() => {
+  //   if (error) {
+  //     toast.error(getErrorMessage(error));
+  //     dispatch(resetStatus());
+  //   }
+  // }, [error, dispatch]);
 
   return (
     <div className="pen-page-container">

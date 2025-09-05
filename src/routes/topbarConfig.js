@@ -51,7 +51,15 @@ const topbarConfig = {
     paths: ["الموظفين", "تفاصيل الموظف", "عرض العقوبة"],
     tabs: [
         { label: "تفاصيل الموظف", path: "/employees/:id" },
-        { label: "إضافة عقوبة", path: "/employees/:id/add-pen" },
+      
+    ],
+},
+"/employees/:id/penalety/:penId/edit": {
+    sectionTitle: "تعديل العقوبة",
+    paths: ["الموظفين", "تفاصيل الموظف", "عرض العقوبة"],
+    tabs: [
+        { label: "تفاصيل الموظف", path: "/employees/:id" },
+       
     ],
 },
 

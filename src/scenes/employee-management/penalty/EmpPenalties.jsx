@@ -89,10 +89,7 @@ const EmpPenList = () => {
             ) : (
               <IconButton
                 color="secondary"
-                onClick={() => {
-                  setEditPenalty(params.row);
-                  setIsEditOpen(true);
-                }}
+                 onClick={() => navigate(`/employees/${params.row.empId}/penalety/${params.row.id}/edit`)}
               >
                 <EditIcon />
               </IconButton>
@@ -152,11 +149,7 @@ const EmpPenList = () => {
         </div>
       )}
 
-      <EditPenModal
-        isOpen={isEditOpen}
-        onClose={() => setIsEditOpen(false)}
-        penalty={editPenalty}
-      />
+  
     </div>
   );
 };

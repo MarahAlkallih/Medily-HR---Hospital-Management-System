@@ -58,16 +58,21 @@
   font-weight: bold;
   margin-bottom: 6px;
   color: #333;
+   font-family: 'Cairo', sans-serif;
 }
 
 .penalty-details-pen-value {
   color: #555;
-  font-size:16px;
+  font-size:14px;
+   font-family: 'Cairo', sans-serif;
 }
 
-.penalty-details-pen-loading, .penalty-details-pen-error {
-  text-align: center;
-  color: #f44336;
-  font-weight: bold;
+.penalty-details-pen-loading,  .penalty-details-pen-error {
+ font-family: 'Cairo', sans-serif;
+ text-align: center;
+  direction: rtl;
+  color: #281b1a;
+ 
+  font-size: 24px;
   margin-top: 20px;
 }

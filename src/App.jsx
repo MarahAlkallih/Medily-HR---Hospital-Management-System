@@ -21,7 +21,6 @@ import QualificationsPage from "./scenes/procedures/qualifications/Qualification
 import ClassesPage from "./scenes/procedures/classes/ClassesPage.jsx";
 import RolesPage from "./scenes/procedures/roles/RolesPage.jsx";
 
-import PenaltiesList from './scenes/penalties/PenaltiesList.jsx';
 import SalaryModView from "./scenes/salaryMod/salary-mod-view/SalaryModView.jsx";
 import AddSalaryMod from "./scenes/salaryMod/add-salary-mod/AddSalaryMod.jsx";
 import EditSalaryMod from "./scenes/salaryMod/edit-salary-mod/EditSalaryMod.jsx";
@@ -41,6 +40,10 @@ import Logs from "./scenes/info/InfoLogs/Logs.jsx";
 import ProfilePage from "./scenes/profile-page/ProfilePage.jsx";
 
 import {getDefaultRoute} from './components/utils/app/defaultRoute.js';
+import UnverifiedPenalties from "./scenes/penalties/unverified/UnverifiedPenalties.jsx";
+import VerifiedPenalties from "./scenes/penalties/verified/VerifiedPenalties.jsx";
+import PleatedPenalties from "./scenes/penalties/pleated/PleatedPenalties.jsx";
+import AddPenPage from "./scenes/employee-management/penalty/AddPenModal.jsx";
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -131,12 +134,14 @@ function App() {
                         <Route path="edit/:id" element={<EditSalaryMod modType="allowance"/>}/>
                         <Route path="view/:id" element={<SalaryModView modType="allowance"/>}/>
                     </Route>
-                    {/*//---penalties*/}
+                    {/* penalties */}
 
                     <Route path="penalties">
-                        <Route index element={<Navigate to="list"/>}/>
-                        <Route path="list" element={<PenaltiesList/>}/>
-                        {/* <Route path="add" element={<AddPenalties />} /> */}
+                        <Route index element={<Navigate to="unverified"/>}/>
+                        <Route path={"unverified"} element={<UnverifiedPenalties/>} />
+                        <Route path={"verified"} element={<VerifiedPenalties/>} />
+                        <Route path={"pleated"} element={<PleatedPenalties/>} />
+                        <Route path={"add"} element={<AddPenPage />} />
 
                     </Route>
 
@@ -175,7 +180,7 @@ function App() {
 
                     {/* info */}
 
-                    {/* التوجيه إلى الصفحة الافتراضية */}
+
                     <Route
                         index
                         element={<Navigate to={getDefaultRoute(user)} replace />}

@@ -28,16 +28,21 @@ export const fetchPenById=createAsyncThunk ("penalties/fetch",async (id,thunkAPI
     }
 });
 
-export const fetchAllPen= createAsyncThunk("penalties/fetachall",async (_,thunkAPI)=>{
-    try{
-        return await GetAllPenalties();
-
-    }catch(error){
-    return thunkAPI.rejectWithValue(error.response?.data?.message ||
-            error.response?.data?.error ||
-            error.message);
+export const fetchAllPen = createAsyncThunk(
+    "penalties/fetchall",
+    async (params = {}, thunkAPI) => {
+        try {
+            return await GetAllPenalties(params);
+        } catch (error) {
+            return thunkAPI.rejectWithValue(
+                error.response?.data?.message ||
+                error.response?.data?.error ||
+                error.message
+            );
+        }
     }
-});
+);
+
 export const updatePen= createAsyncThunk(
   "penalties/update",
   async ({id,data}, thunkAPI) => {
@@ -94,7 +99,13 @@ const penaltiesSlice=createSlice({
         updateSuccess:false,
         addSuccess:false,
         verfySuccess:false,
-        plateSuccess:false
+        plateSuccess:false,
+        pagination: {
+            page: 1,
+            limit: 10,
+            total: 0,
+            totalPages: 0,
+        },
     },
      reducers: {
         resetStatus: (state) => {
@@ -109,18 +120,18 @@ const penaltiesSlice=createSlice({
     extraReducers:(builder)=>{
         builder
         .addCase(createPen.pending,(state)=>{
-            state.loading=true,
-            state.error=null,
+            state.loading=true
+            state.error=null
             state.addSuccess=false
         })
         .addCase(createPen.fulfilled,(state,action)=>{
-            state.loading=false,
+            state.loading=false
             state.penalties.push(action.payload.penalty)
             state.addSuccess=true
 
         })
         .addCase(createPen.rejected,(state,action)=>{
-            state.loading=false,
+            state.loading=false
             state.error=action.payload
             state.addSuccess=false
 
@@ -150,25 +161,31 @@ const penaltiesSlice=createSlice({
         state.error = action.payload;
       })
         .addCase(fetchAllPen.pending,(state)=>{
-            state.loading=true,
-            state.error=null,
+            state.loading=true
+            state.error=null
             state.success=false
         })
-        .addCase(fetchAllPen.fulfilled,(state,action)=>{
-            state.loading=false,
-            state.penalties=action.payload,
-            state.success=true
+            .addCase(fetchAllPen.fulfilled, (state, action) => {
+                state.loading = false;
+                state.penalties = action.payload;
+                state.pagination = {
+                    page: action.payload.page,
+                    limit: action.payload.limit,
+                    total: action.payload.total,
+                    totalPages: action.payload.totalPages,
+                };
+                state.success = true;
+            })
 
-        })
         .addCase(fetchAllPen.rejected,(state,action)=>{
-            state.loading=false,
+            state.loading=false
             state.error=action.payload
             state.success=false
 
         })
         .addCase(updatePen.pending,(state)=>{
-            state.loading=true,
-            state.error=null,
+            state.loading=true
+            state.error=null
             state.updateSuccess=false
         })
         .addCase(updatePen.fulfilled,(state,action)=>{
@@ -179,14 +196,14 @@ const penaltiesSlice=createSlice({
 
         })
         .addCase(updatePen.rejected,(state,action)=>{
-            state.loading=false,
+            state.loading=false
             state.error=action.payload
             state.updateSuccess=false
 
         })
           .addCase(verifyPen.pending,(state)=>{
-            state.loading=true,
-            state.error=null,
+            state.loading=true
+            state.error=null
             state.verfySuccess=false
         })
         .addCase(verifyPen.fulfilled,(state,action)=>{
@@ -197,14 +214,14 @@ const penaltiesSlice=createSlice({
 
         })
         .addCase(verifyPen.rejected,(state,action)=>{
-            state.loading=false,
+            state.loading=false
             state.error=action.payload
             state.verfySuccess=false
 
         })
         .addCase(platePen.pending,(state)=>{
-            state.loading=true,
-            state.error=null,
+            state.loading=true
+            state.error=null
             state.success=false
         })
         .addCase(platePen.fulfilled,(state,action)=>{
@@ -215,14 +232,14 @@ const penaltiesSlice=createSlice({
 
         })
         .addCase(platePen.rejected,(state,action)=>{
-            state.loading=false,
+            state.loading=false
             state.error=action.payload
             state.plateSuccess=false
 
         })
         .addCase(deletePen.pending,(state)=>{
-            state.loading=true,
-            state.error=null,
+            state.loading=true
+            state.error=null
             state.success=false
         })
         .addCase(deletePen.fulfilled,(state,action)=>{
@@ -232,7 +249,7 @@ const penaltiesSlice=createSlice({
 
         })
         .addCase(deletePen.rejected,(state,action)=>{
-            state.loading=false,
+            state.loading=false
             state.error=action.payload
             state.success=false
 

@@ -3,8 +3,7 @@ import "./AddModModal.css";
 import SelectorField from "../../../components/FormField/SelectField.jsx";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllSalaryMod } from "../../../features/salary-modifications/CRUD/SalaryModSlice.js";
-import { addMods, getAllMods, resetStatus } from "../../../features/employees/SalaryMods/SalaryModsSlice.js";
-import { useParams } from "react-router-dom";
+import { addMods, getAllMods, resetStatus } from "../../../features/employees/SalaryMods/EmpSalaryModsSlice.js";
 import { toast } from "react-toastify";
 import { getErrorMessage } from "../../../components/utils/errorMessage.js";
 const AddModModal = ({ onClose, empId, isOpen }) => {
@@ -13,8 +12,8 @@ const AddModModal = ({ onClose, empId, isOpen }) => {
   const [selectedMod, setSelectedMod] = useState("");
   const { salaryMods } = useSelector((state) => state.salaryMod);
 
-  const { allMods, addSuccess, error } = useSelector(
-    (state) => state.empSalaryModsSlice
+  const {  addSuccess, error } = useSelector(
+    (state) => state.empSalaryMods
   );
 
   const handleTypeChange = (e) => {
@@ -42,10 +41,20 @@ const AddModModal = ({ onClose, empId, isOpen }) => {
     }
 
     try {
-      await dispatch(addMods({ empId, id: { id: Number(selectedMod) } }));
+
+
+      await dispatch(addMods({ empId, id: Number(selectedMod) })).unwrap();
+
+      toast.success("تمت الإضافة بنجاح");
+      dispatch(getAllMods(empId));
     } catch (error) {
-      console.log("err", error);
+      console.log("error", error);
       toast.error(getErrorMessage(error));
+    } finally {
+      resetForm();
+      onClose();
+      setModType("");
+      setSelectedMod("");
     }
   };
   useEffect(() => {
@@ -67,20 +76,6 @@ const AddModModal = ({ onClose, empId, isOpen }) => {
     onClose();
   };
 
-  useEffect(() => {
-    if (addSuccess) {
-      toast.success("تمت الإضافة بنجاح");
-      dispatch(getAllMods(empId));
-      resetForm();
-      onClose();
-    } else if (error) {
-      toast.error(getErrorMessage(error));
-      console.log("error", error);
-      resetForm();
-      onClose(); 
-    }
-  }, [addSuccess, error, dispatch, empId, onClose]);
-
  return (
   <div
     className={isOpen ? "add-mod-modal-overlay" : "add-mod-modal-overlay-closed"}
@@ -88,7 +83,7 @@ const AddModModal = ({ onClose, empId, isOpen }) => {
     <div
       className="add-mod-modal-content"
       style={{ background: "white" }}
-      key={isOpen ? "open" : "closed"} // 🔹 بيجبر React يعيد الرندر
+      key={isOpen ? "open" : "closed"}
     >
       <h3>إضافة محدد جديد</h3>
       <form onSubmit={handleSubmit}>

@@ -1,256 +1,250 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
-import { getAllMods, deleteModsForEmp, resetStatus } from "../../../features/employees/SalaryMods/SalaryModsSlice.js";
-import { getAllSalaryMod } from "../../../features/salary-modifications/CRUD/SalaryModSlice.js";
+import {
+    getAllMods,
+    getDirectMods,
+    deleteModsForEmp,
+    resetStatus,
+    clearError,
+} from "../../../features/employees/SalaryMods/EmpSalaryModsSlice.js";
 import DeleteIcon from "@mui/icons-material/Delete";
+import AddIcon from "@mui/icons-material/Add";
+import RefreshIcon from "@mui/icons-material/Refresh";
 import ConfirmModal from "../../../components/global/ConfirmModal.jsx";
 import AddModModal from "./AddModModal";
+import LoadingSpinner from "../../../components/global/LoadingSpinner.jsx";
 import "./SalaryModsDetails.css";
 import { toast } from "react-toastify";
 import { getErrorMessage } from "../../../components/utils/errorMessage.js";
 
 const SalaryModsDetails = () => {
-  const dispatch = useDispatch();
-  const [addMod, setAddMod] = useState(null);
-  const [modType, setModType] = useState("deduction");
-  const { allMods, loading, error, success, deleteSuccess } = useSelector(
-    (state) => state.empSalaryModsSlice
-  );
-  const { salaryMods } = useSelector((state) => state.salaryMod);
-  const [modToDelete, setModToDelete] = useState(null);
-  const { id } = useParams();
+    const dispatch = useDispatch();
+    const { id } = useParams();
 
-useEffect(() => {
-  dispatch(getAllMods(id));
-  dispatch(getAllSalaryMod(modType));
-}, [dispatch, id, modType]);
-
-  const empMods = [...(allMods?.employee_mods || [])];
-  const classMods = [...(allMods?.class?.class_mods || [])];
-  const jobMods = [...(allMods?.jobTitle?.job_title_mods || [])];
-  const certificateMods = [...(allMods?.Certificate?.salary_modifications || [])];
+    const [addMod, setAddMod] = useState(false);
+    const [modToDelete, setModToDelete] = useState(null);
+    const [isRefreshing, setIsRefreshing] = useState(false);
 
 
-  const empDeductions = empMods.filter((mod) => mod.mod_type === "deduction");
-  const empAllowances = empMods.filter((mod) => mod.mod_type === "allowance");
+    const {
+        generalAllowances,
+        generalDeductions,
+        directAllowances,
+        directDeductions,
+        employeeInfo,
+        loading,
+        error,
+        addSuccess,
+        deleteSuccess,
+    } = useSelector((state) => state.empSalaryMods);
 
-const handleDelet = async ({ empId, modID }) => {
-  try {
-   
-    await dispatch(deleteModsForEmp({ empId, id: { id: modID } })).unwrap();
+    useEffect(() => {
+        loadMods();
+        console.log(id);
+    }, [dispatch, id]);
 
+    const loadMods = async () => {
+        try {
+            setIsRefreshing(true);
+            await Promise.all([
+                dispatch(getAllMods(Number(id))),
+                dispatch(getDirectMods(Number(id)))
+            ]);
+        } catch (err) {
+            console.error("Failed to load mods:", err);
+            toast.error("فشل في تحميل البيانات");
+        } finally {
+            setIsRefreshing(false);
+        }
+    };
 
-    toast.success("تم الحذف بنجاح");
-    setModToDelete(null);
+    const handleRefresh = async () => {
+        await loadMods();
+    };
 
+    const handleDelete = async ({ empId, id: modID, modType }) => {
+        try {
+            await dispatch(deleteModsForEmp({ empId, id: modID, modType })).unwrap();
+            toast.success("تم الحذف بنجاح");
+            setModToDelete(null);
 
-    dispatch(getAllMods(empId));
-  } catch (err) {
- 
-    toast.error(getErrorMessage(err));
-    setModToDelete(null);
-  } finally {
-  
-    dispatch(resetStatus());
-  }
-};
+            dispatch(getDirectMods(empId));
+        } catch (err) {
+            toast.error(getErrorMessage(err));
+        }
+    };
 
+    const handleCloseError = () => {
+        dispatch(clearError());
+    };
 
+    const renderTable = (mods, typeLabel, showActions = false) => {
+        if (!mods || mods.length === 0) {
+            return (
+                <div className="no-data-message">
+                    <p>لا يوجد {typeLabel}</p>
+                </div>
+            );
+        }
 
-  const handleOpenAddForm = () => {
-    setAddMod(true);
-  };
-
-  return (
-    <div className="emp-salary-mod-container">
-      <div className="emp-salary-mod-header-container">
-        <h3>تفاصيل الراتب</h3>
-        <button className="emp-salary-mod-btn" onClick={handleOpenAddForm}>
-          إضافة محدد
-        </button>
-      </div>
-
-      {loading && <p style={{ alignItems: "center", fontFamily: "Cairo, sans-serif" }}>جاري التحميل...</p>}
-      {error && <h2 style={{ color: "red" }}>{error}</h2>}
-
-      {success && (
-        <div>
-       
-          <h4>الحسميات الخاصة بالموظف</h4>
-          {empDeductions.length === 0 ? (
-            <p>لا يوجد حسميات خاصة</p>
-          ) : (
-            <table className="emp-salary-mod-salary-table">
-              <thead>
-                <tr>
-                  <th>الرقم</th>
-                  <th>الاسم</th>
-                  <th>النوع</th>
-                  <th>القيمة</th>
-                  <th>العملية</th>
-                  <th>اجراءات</th>
-                </tr>
-              </thead>
-              <tbody>
-                {empDeductions.map((mod, index) => (
-                  <tr key={mod.id}>
-                    <td>{index + 1}</td>
-                    <td>{mod.name}</td>
-                    <td>{mod.cal_type === "ratio" ? "نسبة" : "مبلغ ثابت"}</td>
-                    <td>{mod.cal_type === "ratio" ? `${mod.value}%` : `${mod.value} ل.س`}</td>
-                    <td>خصم</td>
-                    <td>
-                      <DeleteIcon
-                        onClick={() =>
-                          setModToDelete({ empId: id, modID: mod.id, name: mod.name })
-                        }
-                        style={{ color: "red", marginRight: "8px", cursor: "pointer" }}
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-
-    
-          <h4>المستحقات الخاصة بالموظف</h4>
-          {empAllowances.length === 0 ? (
-            <p>لا يوجد مستحقات خاصة</p>
-          ) : (
-            <table className="emp-salary-mod-salary-table">
-              <thead>
-                <tr>
-                  <th>الرقم</th>
-                  <th>الاسم</th>
-                  <th>النوع</th>
-                  <th>القيمة</th>
-                  <th>العملية</th>
-                  <th>اجراءات</th>
-                </tr>
-              </thead>
-              <tbody>
-                {empAllowances.map((mod, index) => (
-                  <tr key={mod.id}>
-                    <td>{index + 1}</td>
-                    <td>{mod.name}</td>
-                    <td>{mod.cal_type === "ratio" ? "نسبة" : "مبلغ ثابت"}</td>
-                    <td>{mod.cal_type === "ratio" ? `${mod.value}%` : `${mod.value} ل.س`}</td>
-                    <td>إضافة</td>
-                    <td>
-                      <DeleteIcon
-                        onClick={() =>
-                          setModToDelete({ empId: id, modID: mod.id, name: mod.name })
-                        }
-                        style={{ color: "green", marginRight: "8px", cursor: "pointer" }}
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-
-      
-          <h4>حسميات حسب الفئة</h4>
-          {classMods.length === 0 ? (
-            <p>لا يوجد بيانات</p>
-          ) : (
-            <table className="emp-salary-mod-salary-table">
-              <thead>
-                <tr>
-                  <th>الرقم</th>
-                  <th>الاسم</th>
-                  <th>النوع</th>
-                  <th>القيمة</th>
-                  <th>العملية</th>
-                </tr>
-              </thead>
-              <tbody>
-                {classMods.map((mod, index) => (
-                  <tr key={mod.id}>
-                    <td>{index + 1}</td>
-                    <td>{mod.name}</td>
-                    <td>{mod.cal_type === "ratio" ? "نسبة" : "مبلغ ثابت"}</td>
-                    <td>{mod.cal_type === "ratio" ? `${mod.value}%` : `${mod.value} ل.س`}</td>
-                    <td>{mod.mod_type === "deduction" ? "خصم" : "إضافة"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-
-          {/* حسميات حسب المسمى */}
-          {jobMods.length > 0 && (
-            <div>
-              <h4>حسميات حسب المسمى الوظيفي</h4>
-              <table className="emp-salary-mod-salary-table">
-                <thead>
-                  <tr>
-                    <th>الرقم</th>
-                    <th>الاسم</th>
-                    <th>النوع</th>
-                    <th>القيمة</th>
-                    <th>العملية</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {jobMods.map((mod, index) => (
-                    <tr key={mod.id}>
-                      <td>{index + 1}</td>
-                      <td>{mod.name}</td>
-                      <td>{mod.cal_type === "ratio" ? "نسبة" : "مبلغ ثابت"}</td>
-                      <td>{mod.cal_type === "ratio" ? `${mod.value}%` : `${mod.value} ل.س`}</td>
-                      <td>{mod.mod_type === "deduction" ? "خصم" : "إضافة"}</td>
+        return (
+            <div className="table-container">
+                <table className="emp-salary-mod-salary-table">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>الاسم</th>
+                        <th>طريقة الحساب</th>
+                        <th>القيمة</th>
+                        <th>نوع المحدد</th>
+                        {showActions && <th>إجراءات</th>}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                    </thead>
+                    <tbody>
+                    {mods.map((mod, index) => (
+                        <tr key={`${mod.id}-${mod.mod_type}-${index}`}>
+                            <td>{index + 1}</td>
+                            <td>{mod.name}</td>
+                            <td>{mod.cal_type === "ratio" ? "نسبة" : "مبلغ ثابت"}</td>
+                            <td>
+                                {mod.cal_type === "ratio"
+                                    ? `${mod.value}%`
+                                    : `${mod.value?.toLocaleString?.() || mod.value} ل.س`}
+                            </td>
+                            <td>
+                                <span className={`mod-type-badge ${mod.mod_type}`}>
+                                    {mod.mod_type === "deduction" ? "خصم" : "إضافة"}
+                                </span>
+                            </td>
+                            {showActions && (
+                                <td>
+                                    <DeleteIcon
+                                        className="delete-icon"
+                                        onClick={() =>
+                                            setModToDelete({
+                                                empId: id,
+                                                id: mod.id,
+                                                modType: mod.mod_type,
+                                                name: mod.name,
+                                            })
+                                        }
+                                    />
+                                </td>
+                            )}
+                        </tr>
+                    ))}
+                    </tbody>
+                </table>
             </div>
-          )}
+        );
+    };
 
-          {certificateMods.length > 0 && (
-            <div>
-              <h4>حسميات حسب الشهادة</h4>
-              <table className="emp-salary-mod-salary-table">
-                <thead>
-                  <tr>
-                    <th>الرقم</th>
-                    <th>الاسم</th>
-                    <th>النوع</th>
-                    <th>القيمة</th>
-                    <th>العملية</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {certificateMods.map((mod, index) => (
-                    <tr key={mod.id}>
-                      <td>{index + 1}</td>
-                      <td>{mod.name}</td>
-                      <td>{mod.cal_type === "ratio" ? "نسبة" : "مبلغ ثابت"}</td>
-                      <td>{mod.cal_type === "ratio" ? `${mod.value}%` : `${mod.value} ل.س`}</td>
-                      <td>{mod.mod_type === "deduction" ? "خصم" : "إضافة"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+    if (loading && !isRefreshing) {
+        return <LoadingSpinner message="جاري تحميل محددات الراتب..." />;
+    }
+
+    return (
+        <div className="emp-salary-mod-container">
+            <div className="emp-salary-mod-header-container">
+                <div className="emp-salary-header-info">
+                    <h3>تفاصيل محددات الراتب</h3>
+                    {employeeInfo && (
+                        <p className="employee-name">الموظف: {employeeInfo.full_name}</p>
+                    )}
+                </div>
+
+                <div className="header-actions">
+                    <button
+                        className="emp-salary-mod-btn refresh-btn"
+                        onClick={handleRefresh}
+                        disabled={isRefreshing}
+                    >
+                        <RefreshIcon className={isRefreshing ? "spinning" : ""} />
+                        تحديث
+                    </button>
+
+                    <button
+                        className="emp-salary-mod-btn add-btn"
+                        onClick={() => setAddMod(true)}
+                    >
+                        <AddIcon />
+                        إضافة محدد
+                    </button>
+                </div>
             </div>
-          )}
+
+            {error && (
+                <div className="error-alert">
+                    <span>{error}</span>
+                    <button onClick={handleCloseError}>✕</button>
+                </div>
+            )}
+
+            <div className="mods-sections-container">
+                <section className="mods-section general-mods-section">
+                    <h4>المحددات العامة</h4>
+                    <p className="section-description">هذه المحددات عامة ولا يمكن حذفها</p>
+
+                    <div className="general-mods-content">
+                        <div className="mods-subsection">
+                            <h5>الخصومات العامة</h5>
+
+                            {renderTable(generalDeductions, "خصومات عامة", false)}
+                        </div>
+
+                        <div className="mods-subsection">
+                            <h5>المستحقات العامة</h5>
+
+                            {renderTable(generalAllowances, "مستحقات عامة", false)}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="mods-section direct-mods-section">
+                    <h4>المحددات المباشرة</h4>
+                    <p className="section-description">
+                        هذه المحددات مضافة مباشرة للموظف ويمكن حذفها
+                    </p>
+
+                    <div className="direct-mods-content">
+                        <div className="mods-subsection">
+                            <h5>الخصومات المباشرة</h5>
+
+                            {renderTable(directDeductions, "خصومات مباشرة", true)}
+                        </div>
+
+                        <div className="mods-subsection">
+                            <h5>المستحقات المباشرة</h5>
+
+                            {renderTable(directAllowances, "مستحقات مباشرة", true)}
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <ConfirmModal
+                isOpen={!!modToDelete}
+                title="تأكيد الحذف"
+                message={`هل أنت متأكد من أنك تريد حذف "${modToDelete?.name}"؟`}
+                onConfirm={() => handleDelete(modToDelete)}
+                onCancel={() => setModToDelete(null)}
+                confirmText="حذف"
+                cancelText="إلغاء"
+                variant="danger"
+            />
+
+            <AddModModal
+                isOpen={addMod}
+                empId={id}
+                onClose={() => setAddMod(false)}
+                onSuccess={() => {
+                    setAddMod(false);
+                    dispatch(getDirectMods(id));
+                }}
+            />
         </div>
-      )}
-
-      <ConfirmModal
-        isOpen={!!modToDelete}
-        title="تأكيد الحذف"
-        message={`هل تريد حذف ${modToDelete?.name}؟`}
-        onConfirm={() => handleDelet(modToDelete)}
-        onCancel={() => setModToDelete(null)}
-      />
-
-      <AddModModal isOpen={addMod} empId={id} onClose={() => setAddMod(false)} />
-    </div>
-  );
+    );
 };
 
 export default SalaryModsDetails;

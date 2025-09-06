@@ -23,7 +23,6 @@ const topbarConfig = {
     paths: ["الموظفين", "تفاصيل الموظف"],
     tabs: [
         { label: "تفاصيل الموظف", path: "/employees/:id" },
-        { label: "تعديل ", path: "/employees/:id/edit" },
         { label:  'عرض الموظفين' , path: "/employees/list" },
     ],
 },
@@ -32,7 +31,6 @@ const topbarConfig = {
     paths: ["الموظفين", "تعديل"],
     tabs: [
         { label: "تفاصيل الموظف", path: "/employees/:id" },
-        { label: "تعديل ", path: "/employees/:id/edit" },
         { label:  'عرض الموظفين' , path: "/employees/list" },
     ],
 },
@@ -353,21 +351,40 @@ const topbarConfig = {
 
 
       // ================== penalties ==================
-        "/penalties/list": {
-        sectionTitle: "عرض العقوبات",
+        "/penalties/unverified": {
+        sectionTitle: "عرض العقوبات المطوية",
         paths: ["العقوبات","عرض العقوبات"],
         tabs: [
-            { label: "عرض العقوبات", path: "/penalties/list" },
-            // { label: "إضافة عقوبة", path: "/penalties/add" },
+            { label: "عرض العقوبات", path: "/penalties/unverified" },
+            { label: "العقوبات المؤكدة",path:"/penalties/verified" },
+            { label: "العقوبات المطوية", path:"/penalties/pleated" },
         ],
     },
 
-// ================== info ==================
+    "/penalties/verified": {
+        sectionTitle: "عرض العقوبات المطوية",
+        paths: ["العقوبات","العقوبات المؤكدة"],
+        tabs: [
+            { label: "عرض العقوبات", path: "/penalties/unverified" },
+            { label: "العقوبات المؤكدة",path:"/penalties/verified" },
+            { label: "العقوبات المطوية", path:"/penalties/pleated" },
+        ],
+    },
 
+    "/penalties/pleated": {
+        sectionTitle: "عرض العقوبات المطوية",
+        paths: ["العقوبات","العقوبات المطوية"],
+        tabs: [
+            { label: "عرض العقوبات", path: "/penalties/unverified" },
+            { label: "العقوبات المؤكدة",path:"/penalties/verified" },
+            { label: "العقوبات المطوية", path:"/penalties/pleated" },
+        ],
+    },
 
 
 
     // ======================= profile =======================
+
     "/profile":{
         sectionTitle: "معلومات الملف الشخصي",
         paths: ['الملف الشخصي'],

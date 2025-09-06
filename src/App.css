@@ -31,6 +31,53 @@ html, body, #root {
 }
 
 
+
+
+
+.loading-container, .error-container, .no-data-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  text-align: center;
+}
+
+.loading-content, .error-content, .no-data-content {
+  max-width: 600px;
+  padding: 40px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.spinner-icon {
+  color: var(--purble);
+  animation: spin 1.5s linear infinite;
+  margin-bottom: 20px;
+}
+
+.error-icon, .no-data-icon {
+  color: #e74c3c;
+  margin-bottom: 20px;
+}
+
+.error-container h2, .no-data-container h2 {
+  color: #e74c3c;
+  margin-bottom: 15px;
+}
+
+.error-container p {
+  margin-bottom: 25px;
+  color: #666;
+}
+
+
+
+
+
+
+
+
 /*==============  cairo  ==============*/
 /* Cairo Regular */
 
@@ -77,4 +124,5 @@ html, body, #root {
   font-weight: 500;
   src: url('../fonts/noto-kufi-arabic-v24-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
+
 

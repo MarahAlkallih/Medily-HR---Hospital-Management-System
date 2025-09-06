@@ -17,7 +17,6 @@ export const useSideBarData = () => {
 
 
 
-    console.table(permissions);
     const superItem = {
         title: "المشرفين",
         icon: <AdminPanelSettings fontSize="small" />,
@@ -84,7 +83,7 @@ export const useSideBarData = () => {
 
 
         if (role === 'super') return [superItem, adminItem, ...baseItems];
-        if (role === 'admin') return filterByPermissions([adminItem, ...baseItems]);
+        if (role === 'admin' || "مشرف") return filterByPermissions([adminItem, ...baseItems]);
         return filterByPermissions(baseItems);
     }, [role, permissions]);
 };

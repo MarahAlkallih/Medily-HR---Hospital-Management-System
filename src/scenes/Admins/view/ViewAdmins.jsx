@@ -124,7 +124,7 @@ const ViewAdmins = () => {
                     const icon =
                         roleName === "super" ? (
                             <Security color="error" />
-                        ) : roleName === "admin" ? (
+                        ) : (roleName === "admin" || roleName ==="مشرف") ? (
                             <AdminPanelSettings color="primary" />
                         ) : (
                             <Person color="info" />

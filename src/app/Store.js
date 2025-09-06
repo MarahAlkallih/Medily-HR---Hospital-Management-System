@@ -13,12 +13,12 @@ import permissionSlice from "../features/permissions/PermissionSlice.js";
 import salaryModSlice from "../features/salary-modifications/CRUD/SalaryModSlice.js";
 import salaryModRelationSlice from "../features/salary-modifications/relation/SalaryModRelationSlice.js";
 import  salaryReducer from "../features/salary/salarySlice.js"
-import EmpSalaryModsSlice from "../features/SalaryMods/SalaryModsSlice.js";
+import empSalaryModsSlice from "../features/employees/SalaryMods/EmpSalaryModsSlice.js";
 import loanSlice from "../features/loan/crud/LoanSlice.js";
 import penaltiesSlice from "../features/penalties/PenaltiesSlice.js"
 import infoLogsSlice from "../features/info/InfoLogs/InfoLogs.js"
 import loginLogsSlice from "../features/info/logins/AuthLogsSlice.js";
-import statisticsSlice from "../features/statistic/statisticSlice.js"
+import statisticsSlice from "../features/statistic/statisticSlice.js";
 
  const store= configureStore({
  reducer:{
@@ -36,7 +36,7 @@ import statisticsSlice from "../features/statistic/statisticSlice.js"
      salary: salaryReducer,
      salaryMod:salaryModSlice,
      salaryModRelations:salaryModRelationSlice,
-     empSalaryModsSlice:EmpSalaryModsSlice,
+     empSalaryMods:empSalaryModsSlice,
      loan:loanSlice,
      penalties:penaltiesSlice,
      infoLogs:infoLogsSlice,

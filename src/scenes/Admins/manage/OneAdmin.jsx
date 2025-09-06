@@ -204,7 +204,7 @@ export const OneAdmin = () => {
                                 onChange={(e) => handleRoleChange(e.target.value)}
                                 className="one-admin-role-select"
                             >
-                                {roles && roles.map(role => (
+                                {roles && roles.filter((r) => r.name !=="super").map(role => (
                                     <option key={role.id} value={role.id}>
                                         {role.name}
                                     </option>

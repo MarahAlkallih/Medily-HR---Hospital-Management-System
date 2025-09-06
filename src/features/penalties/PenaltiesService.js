@@ -8,10 +8,12 @@ export const EmployeePenalties = async (empId)=>{
     const res=await api.get(`/penalties/employee/${empId}`);
     return res.data;
 }
-export const GetAllPenalties=async()=>{
-    const res=await api.get("/penalties");
+
+export const GetAllPenalties = async (params = {}) => {
+    const res = await api.get("/penalties", { params });
     return res.data;
-}
+};
+
 export const GetById=async(id)=>{
     const res=await api.get(`/penalties/${id}`);
     return res.data;

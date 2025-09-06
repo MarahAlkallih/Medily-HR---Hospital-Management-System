@@ -12,7 +12,7 @@ export const getDefaultRoute = (user) => {
         return "/admins";
     }
 
-    if (user.role === "admin") {
+    if (user.role === "admin" || user.role === "مشرف") {
         console.log("توجيه admin إلى /procedures");
         return "/procedures";
     }

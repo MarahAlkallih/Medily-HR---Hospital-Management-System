@@ -4,8 +4,8 @@ export const CreatePenalty = async (data) => {
     return req.data;
 }
 
-export const EmployeePenalties = async (empId)=>{
-    const res=await api.get(`/penalties/employee/${empId}`);
+export const EmployeePenalties = async (empId , params)=>{
+    const res=await api.get(`/penalties/employee/${empId}` , {params});
     return res.data;
 }
 
@@ -31,6 +31,7 @@ export const PatchPleat=async (data)=>{
     const res=await api.patch("/penalties/pleat",data);
     return res.data;
 }
+
 export const DeletePenalties=async (id)=>{
     const res=await api.delete(`/penalties/${id}`);
     return res.data;

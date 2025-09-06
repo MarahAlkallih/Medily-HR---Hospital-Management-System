@@ -44,6 +44,8 @@ import UnverifiedPenalties from "./scenes/penalties/unverified/UnverifiedPenalti
 import VerifiedPenalties from "./scenes/penalties/verified/VerifiedPenalties.jsx";
 import PleatedPenalties from "./scenes/penalties/pleated/PleatedPenalties.jsx";
 import AddPenPage from "./scenes/employee-management/penalty/AddPenModal.jsx";
+import AddPenalty from "./scenes/employee-management/penalty/addPenaleties/AddPenalty.jsx";
+import EditPenalty from "./scenes/employee-management/penalty/editPenaleties/EditPenalty.jsx";
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -107,7 +109,9 @@ function App() {
                         <Route path="list" element={<DisplayEmployees/>}/>
                         <Route path="add" element={<AddEmployee/>}/>
                         <Route path=":id" element={<DisplayDetails/>}/>
-                        <Route path=":id/edit" element={<EditEmployee/>}/>
+                        <Route path=":id/add-pen" element={<AddPenalty />} />
+                        <Route path=":id/penalety/:penId/edit" element={<EditPenalty />} />
+
                     </Route>
 
                     {/* salary */}
@@ -134,6 +138,7 @@ function App() {
                         <Route path="edit/:id" element={<EditSalaryMod modType="allowance"/>}/>
                         <Route path="view/:id" element={<SalaryModView modType="allowance"/>}/>
                     </Route>
+
                     {/* penalties */}
 
                     <Route path="penalties">

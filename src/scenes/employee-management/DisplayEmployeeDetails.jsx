@@ -6,7 +6,7 @@ import './EmployeeDetails.css';
 import EditModal from "../../components/Modal/editModal/EditModal.jsx";
 import PersonalDetails from "./EmployeeInfo/PersonalDetails";
 import SalaryModsDetails from "./EmployeeInfo/SalaryModsDetails";
-import EmpPenList from "./penalty/empPenalties.jsx";
+import EmpPenList from "./penalty/EmpPenalties.jsx";
 const DisplayDetails = () => {
   const [activeTab, setActiveTab] = useState('personal');
   const [editField, setEditField] = useState(null);

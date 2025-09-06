@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { DataGrid } from "@mui/x-data-grid";
@@ -14,7 +13,6 @@ import {
     platePen,
 } from "../../features/penalties/PenaltiesSlice";
 import './PenaltiesTable.css';
-
 import { getErrorMessage } from "../utils/errorMessage";
 
 const PenaltiesTable = ({ type }) => {
@@ -35,7 +33,6 @@ const PenaltiesTable = ({ type }) => {
     const [actionType, setActionType] = useState(null);
 
     useEffect(() => {
-        console.log(type);
         setFilters((prev) => ({ ...prev, type }));
     }, [type]);
 
@@ -93,14 +90,37 @@ const PenaltiesTable = ({ type }) => {
     };
 
     const columns = [
-        { field: "full_name", headerName: "اسم الموظف", flex: 1, minWidth: 150 },
-        { field: "title", headerName: "العنوان", flex: 1, minWidth: 120 },
-        { field: "pay_status", headerName: "حالة الدفع", flex: 0.8, minWidth: 110 },
+        {
+            field: "full_name",
+            headerName: "اسم الموظف",
+            flex: 1,
+            minWidth: 150,
+            headerAlign: 'center',
+            align: 'center'
+        },
+        {
+            field: "title",
+            headerName: "العنوان",
+            flex: 1,
+            minWidth: 120,
+            headerAlign: 'center',
+            align: 'center'
+        },
+        {
+            field: "pay_status",
+            headerName: "حالة الدفع",
+            flex: 0.8,
+            minWidth: 110,
+            headerAlign: 'center',
+            align: 'center'
+        },
         {
             field: "pleated",
             headerName: "مطوية",
             flex: 0.6,
             minWidth: 90,
+            headerAlign: 'center',
+            align: 'center',
             renderCell: (params) => (
                 <span
                     className={
@@ -113,15 +133,46 @@ const PenaltiesTable = ({ type }) => {
         </span>
             ),
         },
-        { field: "add_date", headerName: "تاريخ الإضافة", flex: 0.9, minWidth: 120 },
-        { field: "value", headerName: "القيمة", flex: 0.7, minWidth: 100 },
-        { field: "start_month", headerName: "بداية الشهر", flex: 0.9, minWidth: 120 },
-        { field: "months", headerName: "عدد الأشهر", flex: 0.6, minWidth: 90 },
+        {
+            field: "add_date",
+            headerName: "تاريخ الإضافة",
+            flex: 0.9,
+            minWidth: 120,
+            headerAlign: 'center',
+            align: 'center'
+        },
+        {
+            field: "value",
+            headerName: "القيمة",
+            flex: 0.7,
+            minWidth: 100,
+            headerAlign: 'center',
+            align: 'center'
+        },
+        {
+            field: "start_month",
+            headerName: "بداية الشهر",
+            flex: 0.9,
+            minWidth: 120,
+            headerAlign: 'center',
+            align: 'center'
+        },
+        {
+            field: "months",
+            headerName: "عدد الأشهر",
+            flex: 0.6,
+            minWidth: 90,
+            headerAlign: 'center',
+            align: 'center'
+        },
         {
             field: "actions",
             headerName: "الإجراءات",
             sortable: false,
             flex: 1,
+            minWidth: 150,
+            headerAlign: 'center',
+            align: 'center',
             renderCell: (params) => {
                 const { pleated, verified, id } = params.row;
 
@@ -133,16 +184,18 @@ const PenaltiesTable = ({ type }) => {
 
                 if (verified) {
                     return (
-                        <BookmarkRemoveIcon
-                            className="penalties-list-action-icon penalties-list-plate-icon"
-                            titleAccess="طي العقوبة"
-                            onClick={() => handleOpenConfirm(id, "plate")}
-                        />
+                        <div className="action-buttons-container">
+                            <BookmarkRemoveIcon
+                                className="penalties-list-action-icon penalties-list-plate-icon"
+                                titleAccess="طي العقوبة"
+                                onClick={() => handleOpenConfirm(id, "plate")}
+                            />
+                        </div>
                     );
                 }
 
                 return (
-                    <div style={{ display: "flex", gap: 10 }}>
+                    <div className="action-buttons-container">
                         <CheckCircleIcon
                             className="penalties-list-action-icon penalties-list-verify-icon"
                             titleAccess="تأكيد العقوبة"
@@ -161,7 +214,7 @@ const PenaltiesTable = ({ type }) => {
 
     const rows = useMemo(
         () =>
-            penalties?.data?.map((pen) => ({
+            (Array.isArray(penalties) ? penalties : []).map((pen) => ({
                 id: pen.id,
                 full_name: pen.employee?.full_name || "",
                 title: pen.title ?? "",
@@ -176,7 +229,7 @@ const PenaltiesTable = ({ type }) => {
                     ? new Date(pen.start_month).toLocaleDateString("ar-EG")
                     : "",
                 months: pen.months ?? "",
-            })) || [],
+            })),
         [penalties]
     );
 
@@ -184,15 +237,21 @@ const PenaltiesTable = ({ type }) => {
         <div className="penalties-list-container">
             <div className="penalties-list-filters">
                 <div className="penalties-list-filter-item">
-                    <label>الموظف:</label>
+                    <label className="penalties-list-filter-label">الموظف:</label>
                     <EmployeeSelect onSelect={handleEmployeeSelect} />
                     {filters.employee_id && (
-                        <button onClick={resetEmployeeFilter}>إزالة التصفية</button>
+                        <button
+                            className="penalties-list-remove-button"
+                            onClick={resetEmployeeFilter}
+                        >
+                            إزالة التصفية
+                        </button>
                     )}
                 </div>
-                <div className="filter-item">
-                    <label>عدد العناصر:</label>
+                <div className="penalties-list-filter-item">
+                    <label className="penalties-list-filter-label">عدد العناصر:</label>
                     <select
+                        className="penalties-list-filter-select"
                         value={filters.limit}
                         onChange={(e) =>
                             setFilters((prev) => ({
@@ -208,6 +267,7 @@ const PenaltiesTable = ({ type }) => {
                     </select>
                 </div>
             </div>
+
             <div className="summary-info">
                 <div className="summary-item">
                     <span className="summary-label">عدد العقوبات: </span>
@@ -218,12 +278,16 @@ const PenaltiesTable = ({ type }) => {
                     <span className="summary-value">{filters.page} من {pagination?.totalPages || 1}</span>
                 </div>
             </div>
+
             <div className="penalties-list-grid-container">
                 {error ? (
-                    <div>
-                        <h3>خطأ في تحميل البيانات</h3>
-                        <p>{error}</p>
-                        <button onClick={() => dispatch(fetchAllPen(filters))}>
+                    <div className="penalties-list-error-container">
+                        <h3 className="penalties-list-error-title">خطأ في تحميل البيانات</h3>
+                        <p className="penalties-list-error-message">{error}</p>
+                        <button
+                            className="penalties-list-retry-button"
+                            onClick={() => dispatch(fetchAllPen(filters))}
+                        >
                             إعادة المحاولة
                         </button>
                     </div>
@@ -242,6 +306,19 @@ const PenaltiesTable = ({ type }) => {
                         onPageSizeChange={(newSize) =>
                             setFilters((prev) => ({ ...prev, limit: newSize, page: 1 }))
                         }
+                        className="penalties-list-data-grid"
+                        sx={{
+                            '& .MuiDataGrid-cell': {
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                            },
+                            '& .MuiDataGrid-columnHeader': {
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                            },
+                        }}
                     />
                 )}
             </div>

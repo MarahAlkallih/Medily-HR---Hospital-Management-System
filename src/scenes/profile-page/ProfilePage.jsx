@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { changePassword, resetPasswordChangeState } from '../../features/auth/authSlice';
+import { changePassword, resetPasswordChangeState } from '../../features/auth/AuthSlice.js';
 import useToast from '../../components/hooks/useToast.jsx';
 import { getErrorMessage } from "../../components/utils/errorMessage.js";
 import VisibilityIcon from '@mui/icons-material/Visibility';

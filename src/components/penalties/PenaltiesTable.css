@@ -119,6 +119,7 @@
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     margin-bottom: 25px;
+    height: 600px;
 }
 
 .penalties-list-error-container {
@@ -198,27 +199,46 @@
     font-size: 16px;
 }
 
-
-
 .penalties-list-data-grid {
     border: none !important;
+    font-family: 'Cairo', sans-serif !important;
 }
 
 .penalties-list-data-grid .MuiDataGrid-columnHeaders {
     background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
     border-bottom: 2px solid #e2e8f0;
+    min-height: 60px !important;
+}
+
+.penalties-list-data-grid .MuiDataGrid-columnHeader {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
 }
 
 .penalties-list-data-grid .MuiDataGrid-columnHeaderTitle {
     font-weight: 700 !important;
     color: #2d3748 !important;
     font-size: 14px !important;
+    text-align: center;
+    white-space: normal !important;
+    line-height: 1.4 !important;
 }
 
 .penalties-list-data-grid .MuiDataGrid-cell {
     border-bottom: 1px solid #e2e8f0;
     font-size: 14px;
     color: #4a5568;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center;
+    padding: 8px;
+}
+
+.penalties-list-data-grid .MuiDataGrid-row {
+    min-height: 50px !important;
+    max-height: 50px !important;
 }
 
 .penalties-list-data-grid .MuiDataGrid-row:hover {
@@ -230,6 +250,61 @@
     background: #f7fafc;
 }
 
+.action-buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+}
+
+.penalties-list-action-icon {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 22px !important;
+}
+
+.penalties-list-action-icon:hover {
+    transform: scale(1.2);
+}
+
+.penalties-list-verify-icon {
+    color: #e38ee9 !important;
+}
+
+.penalties-list-verify-icon:hover {
+    color: #d53f8c !important;
+}
+
+.penalties-list-plate-icon {
+    color: #8C80BF !important;
+}
+
+.penalties-list-plate-icon:hover {
+    color: #6b46c1 !important;
+}
+
+.penalties-list-status-verified {
+    color: #38a169;
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+}
+
+.penalties-list-status-pending {
+    color: #d69e2e;
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+}
+
+.penalties-list-status-plated {
+    color: #6b46c1;
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+}
 
 @media (max-width: 1024px) {
     .penalties-list-filters {
@@ -268,6 +343,14 @@
     .penalties-list-filter-item {
         min-width: 100%;
     }
+
+    .penalties-list-data-grid .MuiDataGrid-columnHeaderTitle {
+        font-size: 12px !important;
+    }
+
+    .penalties-list-data-grid .MuiDataGrid-cell {
+        font-size: 12px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -284,46 +367,12 @@
         min-width: 100px;
         font-size: 14px;
     }
-}
 
+    .action-buttons-container {
+        gap: 8px;
+    }
 
-.penalties-list-action-icon {
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.penalties-list-action-icon:hover {
-    transform: scale(1.2);
-}
-
-.penalties-list-verify-icon {
-    color: #e38ee9 !important;
-}
-
-.penalties-list-verify-icon:hover {
-    color: #d53f8c !important;
-}
-
-.penalties-list-plate-icon {
-    color: #8C80BF !important;
-}
-
-.penalties-list-plate-icon:hover {
-    color: #6b46c1 !important;
-}
-
-
-.penalties-list-status-verified {
-    color: #38a169;
-    font-weight: 600;
-}
-
-.penalties-list-status-pending {
-    color: #d69e2e;
-    font-weight: 600;
-}
-
-.penalties-list-status-plated {
-    color: #6b46c1;
-    font-weight: 600;
+    .penalties-list-action-icon {
+        font-size: 18px !important;
+    }
 }

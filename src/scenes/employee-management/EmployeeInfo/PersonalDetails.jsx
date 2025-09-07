@@ -57,7 +57,6 @@ const PersonalDetails = ({ details }) => {
       fields: [
         { label: "الاسم الأول", value: details.first_name, type: "text", icon: <User /> },
         { label: "الاسم الأخير", value: details.last_name, type: "text", icon: <User /> },
-        { label: "الاسم الكامل", value: details.full_name, type: "text", icon: <User /> },
         { label: "تاريخ الميلاد", value: details.birth_date, type: "date", icon: <Calendar /> },
         { label: "مكان الميلاد", value: details.birthplace, type: "text", icon: <PlaceIcon /> },
         {
@@ -146,7 +145,6 @@ const PersonalDetails = ({ details }) => {
       const fieldMap = {
         "الاسم الأول": "first_name",
         "الاسم الأخير": "last_name",
-        "الاسم الكامل": "full_name",
         "تاريخ الميلاد": "birth_date",
         "مكان الميلاد": "birthplace",
         "الجنس": "gender",

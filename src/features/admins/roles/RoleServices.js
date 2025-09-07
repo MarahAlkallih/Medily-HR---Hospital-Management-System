@@ -12,7 +12,7 @@ export const createRole = async (data) => {
 };
 
 export const updateRole = async (id, data) => {
-    const response = await api.put(`/roles/${id}`, data);
+    const response = await api.patch(`/roles/${id}`, data);
     return response.data;
 };
 

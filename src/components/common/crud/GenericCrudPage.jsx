@@ -287,14 +287,6 @@ export default function GenericCrudPage({
                               <td>
                                 <div className="generic-actions">
                                   <button
-                                      onClick={() => toast.info(`عرض: ${item.name}`)}
-                                      className="generic-icon-button generic-icon-purple"
-                                      title="عرض التفاصيل"
-                                      disabled={submitting}
-                                  >
-                                    <Eye size={18} />
-                                  </button>
-                                  <button
                                       onClick={() => handleEdit(item)}
                                       className="generic-icon-button generic-icon-green"
                                       title="تعديل"

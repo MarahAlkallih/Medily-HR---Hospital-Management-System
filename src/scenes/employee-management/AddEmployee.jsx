@@ -8,11 +8,11 @@ import { addEmp, resetSuccess } from "../../features/employees/EmpSlice.js";
 import { useDispatch, useSelector } from "react-redux";
 import useToast from "../../components/hooks/useToast.jsx";
 import "./Employee.css";
+import {getErrorMessage} from "../../components/utils/errorMessage.js";
 
 const initialFormState = {
     first_name: "",
     last_name: "",
-    full_name: "",
     participation_date: "",
     birth_date: "",
     phone_number: "",
@@ -37,7 +37,7 @@ const formGroups = [
     {
         id: 'personal',
         title: 'المعلومات الشخصية',
-        fields: ['first_name', 'last_name', 'full_name', 'national_number', 'gender', 'nationality'],
+        fields: ['first_name', 'last_name',  'national_number', 'gender', 'nationality'],
         required: true
     },
     {
@@ -144,7 +144,7 @@ const AddEmployee = () => {
             try {
                 await dispatch(addEmp(formEmp));
             } catch (err) {
-                notifyError("حدث خطأ أثناء إرسال البيانات");
+                notifyError(getErrorMessage(err));
                 setIsSubmitting(false);
             }
         } else {
@@ -260,7 +260,6 @@ const AddEmployee = () => {
                 const labels = {
                     first_name: "الاسم الأول",
                     last_name: "الاسم الأخير",
-                    full_name: "الاسم الكامل",
                     nationality: "الجنسية",
                     birthplace: "مكان الولادة",
                     address: "الإقامة",

@@ -28,18 +28,23 @@ export const loginUser = createAsyncThunk(
 
 export const checkAuth = createAsyncThunk(
     "auth/checkAuth",
-    async (_, thunkAPI) => {
+    async (_, { rejectWithValue }) => {
         const token = Cookies.get("token");
-        if (token) {
-            setToken(token);
+        if (!token) {
 
+            return rejectWithValue("NO_TOKEN");
+        }
+
+        try {
+            setToken(token);
             const response = await api.get("/auth/me");
             return { token, ...response.data };
-        } else {
-            throw new Error("No token found");
+        } catch (error) {
+            return rejectWithValue(error.response?.data?.message || "فشل التحقق من المصادقة");
         }
     }
 );
+
 
 
 export const changePassword = createAsyncThunk(
@@ -176,11 +181,19 @@ const authSlice = createSlice({
                 state.isAuthenticated = true;
                 state.loading = false;
             })
-            .addCase(checkAuth.rejected, (state) => {
-                state.token = null;
-                state.isAuthenticated = false;
-                state.loading = false;
+            .addCase(checkAuth.rejected, (state, action) => {
+                if (action.payload === "NO_TOKEN") {
+                    state.token = null;
+                    state.isAuthenticated = false;
+                    state.loading = false;
+                } else {
+                    state.error = action.payload;
+                    state.token = null;
+                    state.isAuthenticated = false;
+                    state.loading = false;
+                }
             })
+
 
             .addCase(changePassword.pending, (state) => {
                 state.passwordChange.loading = true;

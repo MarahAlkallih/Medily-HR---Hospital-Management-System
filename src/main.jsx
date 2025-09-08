@@ -1,3 +1,8 @@
+import "@fontsource/cairo/400.css"; // Regular
+import "@fontsource/cairo/600.css"; // Semi-Bold
+import "@fontsource/cairo/700.css"; // Bold
+
+
 import { StrictMode } from 'react'
 import * as React from 'react';
 import { createRoot } from 'react-dom/client'

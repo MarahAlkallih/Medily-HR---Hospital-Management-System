@@ -28,7 +28,7 @@ export const useSideBarData = () => {
         title: "الإجراءات",
         icon: <ListAlt fontSize="small" />,
         link: "/procedures",
-        requiredPermissions: [],
+        requiredPermissions: ["تعديل اجراءات"],
     };
 
     const baseItems = [

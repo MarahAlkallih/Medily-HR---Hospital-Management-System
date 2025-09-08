@@ -59,7 +59,12 @@ const Statistic = () => {
         </div>
     );
 
-    const { general, employeesByClass, salaryTrends, salaryDistribution } = data;
+    const {
+        general = {},
+        employeesByClass = [],
+        salaryTrends = [],
+        salaryDistribution = {}
+    } = data;
 
 
     const classChartData = {
@@ -222,7 +227,7 @@ const Statistic = () => {
             y: {
                 beginAtZero: false,
                 min: 1000000,
-                max: 4000000,
+                max: 12000000,
                 ticks: {
                     stepSize: 500000,
                     callback: function(value) {

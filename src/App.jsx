@@ -75,7 +75,7 @@ function App() {
         }, 3000);
 
         return () => clearTimeout(timer);
-    }, [dispatch]);
+    }, []);
 
 
     const user = {

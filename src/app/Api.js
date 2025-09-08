@@ -17,7 +17,10 @@ const api = axios.create({
 
 export const setToken = (token) => {
     if (token) {
-        Cookies.set("token", token, { secure: true, sameSite: "Strict" });
+        Cookies.set("token", token, {
+            secure: window.location.protocol === "https:",
+            sameSite: "Strict"
+        });
         api.defaults.headers.common["Authorization"] = "Bearer " + token;
     } else {
         Cookies.remove("token");

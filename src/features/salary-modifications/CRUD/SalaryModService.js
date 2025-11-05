@@ -17,7 +17,7 @@ export const createSalaryMod = async (salaryMod) => {
 }
 
 export const updateSalaryMod = async (id,salaryMod) => {
-    const response = await api.patch('/salary-modifications/' + id);
+    const response = await api.patch('/salary-modifications/' + id, salaryMod);
     return response.data;
 }
 

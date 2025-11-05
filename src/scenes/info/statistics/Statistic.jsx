@@ -17,6 +17,7 @@ import {
 } from 'chart.js';
 import { Bar, Line, Doughnut } from 'react-chartjs-2';
 import {formatNumber} from "../../../components/utils/formatters.js";
+import { barOptions, doughnutOptions, lineOptions } from '../../../components/utils/statistic/setting.js';
 
 ChartJS.register(
     CategoryScale,
@@ -52,27 +53,30 @@ const Statistic = () => {
         </div>
     );
 
-    if (!data) return (
-        <div className="dashboard-statistic-no-data">
-            <i className="fas fa-database"></i>
-            <p>لا توجد بيانات متاحة</p>
-        </div>
-    );
+    // التحقق من وجود data وخصائصها بشكل آمن
+    if (!data || !data.general || !data.employeesByClass || !data.salaryTrends || !data.salaryDistribution) {
+        return (
+            <div className="dashboard-statistic-no-data">
+                <i className="fas fa-database"></i>
+                <p>لا توجد بيانات متاحة</p>
+            </div>
+        );
+    }
 
     const {
-        general = {},
-        employeesByClass = [],
-        salaryTrends = [],
-        salaryDistribution = {}
+        general,
+        employeesByClass,
+        salaryTrends,
+        salaryDistribution
     } = data;
 
-
+    // استخدام القيم الافتراضية للبيانات لتجنب الأخطاء
     const classChartData = {
-        labels: employeesByClass.map(item => item.class_name),
+        labels: (employeesByClass || []).map(item => item?.class_name || ''),
         datasets: [
             {
                 label: 'عدد الموظفين',
-                data: employeesByClass.map(item => item.count),
+                data: (employeesByClass || []).map(item => item?.count || 0),
                 backgroundColor: [
                     'rgba(227, 142, 233, 0.8)',
                     'rgba(142, 128, 191, 0.8)',
@@ -94,9 +98,8 @@ const Statistic = () => {
         ],
     };
 
-
     const salaryDistData = {
-        labels: Object.keys(salaryDistribution).map(key => {
+        labels: Object.keys(salaryDistribution || {}).map(key => {
             const ranges = {
                 "<100000": "أقل من 100,000",
                 "100000-200000": "100,000 - 200,000",
@@ -109,7 +112,7 @@ const Statistic = () => {
         datasets: [
             {
                 label: 'عدد الموظفين',
-                data: Object.values(salaryDistribution),
+                data: Object.values(salaryDistribution || {}),
                 backgroundColor: [
                     'rgba(227, 142, 233, 0.8)',
                     'rgba(142, 128, 191, 0.8)',
@@ -130,16 +133,16 @@ const Statistic = () => {
         ],
     };
 
-
     const salaryTrendData = {
-        labels: salaryTrends.map(item => {
+        labels: (salaryTrends || []).map(item => {
+            if (!item?.month) return '';
             const date = new Date(item.month);
             return date.toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' });
         }),
         datasets: [
             {
                 label: 'إجمالي الرواتب',
-                data: salaryTrends.map(item => item.total),
+                data: (salaryTrends || []).map(item => item?.total || 0),
                 borderColor: 'rgba(142, 128, 191, 1)',
                 backgroundColor: 'rgba(142, 128, 191, 0.1)',
                 fill: true,
@@ -151,113 +154,6 @@ const Statistic = () => {
                 pointHoverRadius: 7,
             },
         ],
-    };
-
-
-    const commonChartOptions = {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                rtl: true,
-                labels: {
-                    font: {
-                        family: "'Cairo', sans-serif",
-                        size: 12
-                    },
-                    padding: 20,
-                    boxWidth: 15,
-                    usePointStyle: true,
-                }
-            },
-        },
-    };
-
-
-    const doughnutOptions = {
-        ...commonChartOptions,
-        plugins: {
-            ...commonChartOptions.plugins,
-            legend: {
-                ...commonChartOptions.plugins.legend,
-                position: 'bottom',
-                labels: {
-                    ...commonChartOptions.plugins.legend.labels,
-                    boxWidth: 12,
-                    padding: 15,
-                }
-            },
-        },
-        cutout: '65%'
-    };
-
-
-    const barOptions = {
-        ...commonChartOptions,
-        plugins: {
-            ...commonChartOptions.plugins,
-            legend: {
-                ...commonChartOptions.plugins.legend,
-                position: 'top',
-                labels: {
-                    ...commonChartOptions.plugins.legend.labels,
-                    boxWidth: 15,
-                }
-            },
-        },
-        scales: {
-            y: {
-                beginAtZero: true,
-                grid: {
-                    color: 'rgba(0, 0, 0, 0.05)'
-                }
-            },
-            x: {
-                grid: {
-                    display: false
-                }
-            }
-        }
-    };
-
-
-    const lineOptions = {
-        ...commonChartOptions,
-        scales: {
-            y: {
-                beginAtZero: false,
-                min: 1000000,
-                max: 12000000,
-                ticks: {
-                    stepSize: 500000,
-                    callback: function(value) {
-                        return formatNumber(value) + ' ر.س';
-                    }
-                },
-                grid: {
-                    color: 'rgba(0, 0, 0, 0.05)'
-                }
-            },
-            x: {
-                grid: {
-                    display: false
-                }
-            }
-        },
-        plugins: {
-            ...commonChartOptions.plugins,
-            legend: {
-                ...commonChartOptions.plugins.legend,
-                position: 'top',
-            },
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        return `إجمالي الرواتب: ${formatNumber(context.raw)} ر.س`;
-                    }
-                }
-            }
-        }
     };
 
     return (
@@ -335,7 +231,6 @@ const Statistic = () => {
                     <div className="dashboard-statistic-card-badge">نشطة</div>
                 </div>
             </div>
-
 
             <div className="dashboard-statistic-charts-grid">
                 <div className="dashboard-statistic-chart-container">

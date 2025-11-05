@@ -23,8 +23,6 @@ const initialFormState = {
     gender: "",
     nationality: "",
     family_situation: "",
-    current_situation: "",
-    branch: "",
     contract_type: "",
     class_id: null,
     job_title_id: null,
@@ -49,13 +47,13 @@ const formGroups = [
     {
         id: 'employment',
         title: 'المعلومات الوظيفية',
-        fields: ['current_situation', 'job_title_id', 'participation_date', 'contract_type', 'initial_gross_salary'],
+        fields: ['job_title_id', 'participation_date', 'contract_type', 'initial_gross_salary'],
         required: true
     },
     {
         id: 'qualifications',
         title: 'المؤهلات والتصنيف',
-        fields: ['class_id', 'branch'],
+        fields: ['class_id'],
         required: true
     },
     {
@@ -192,6 +190,22 @@ const AddEmployee = () => {
         { label: "أنثى", value: "female" }
     ];
 
+    const familySituationOptions = [
+        { label: "عازب", value: "single" },
+        { label: "متزوج", value: "married" }
+    ];
+
+    const contractTypeOptions = [
+        { label: "دائم", value: "permanent" },
+        { label: "مؤقت", value: "temporary" },
+        { label: "جزئي", value: "part_time" }
+    ];
+
+    const nationalityOptions = [
+        { label: "سوري", value: "syrian" },
+        { label: "سوري فلسطيني", value: "syrian_palestinian" }
+    ];
+
     const getFieldComponent = (name) => {
         const value = formEmp[name];
         const error = formErrors[name];
@@ -208,6 +222,15 @@ const AddEmployee = () => {
         switch(name) {
             case 'gender':
                 return <SelectorField label="الجنس" options={genderOptions} {...commonProps} />;
+
+            case 'nationality':
+                return <SelectorField label="الجنسية" options={nationalityOptions} {...commonProps} />;
+
+            case 'family_situation':
+                return <SelectorField label="الوضع العائلي" options={familySituationOptions} {...commonProps} />;
+
+            case 'contract_type':
+                return <SelectorField label="نوع العقد" options={contractTypeOptions} {...commonProps} />;
 
             case 'job_title_id':
                 return <SelectorField label="المسمى الوظيفي" options={jobsOptions} {...commonProps} />;
@@ -260,13 +283,8 @@ const AddEmployee = () => {
                 const labels = {
                     first_name: "الاسم الأول",
                     last_name: "الاسم الأخير",
-                    nationality: "الجنسية",
                     birthplace: "مكان الولادة",
-                    address: "الإقامة",
-                    family_situation: "الوضع العائلي",
-                    current_situation: "الوضع الحالي",
-                    contract_type: "نوع العقد",
-                    branch: "الفرع"
+                    address: "الإقامة"
                 };
 
                 return <InputField label={labels[name] || name} type="text" {...commonProps} />;

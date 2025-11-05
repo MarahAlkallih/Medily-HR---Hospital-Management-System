@@ -225,6 +225,8 @@ const topbarConfig = {
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
             { label: "المعلومات و الاحصاءات", path: "/procedures/statistic"},
+            { label: "عقود العمل", path: "/procedures/contracts"},
+
 
         ],
 
@@ -238,6 +240,8 @@ const topbarConfig = {
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
             {label: "المعلومات و الاحصاءات", path: "/procedures/statistic"},
+            { label: "عقود العمل", path: "/procedures/contracts"},
+
 
         ],
 
@@ -250,6 +254,8 @@ const topbarConfig = {
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
             {label: "المعلومات و الاحصاءات", path: "/procedures/statistic"},
+            { label: "عقود العمل", path: "/procedures/contracts"},
+
         ],
 
     },
@@ -262,6 +268,20 @@ const topbarConfig = {
             { label: "وظائف العمل", path: "/procedures/job-titles" },
             { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
             { label: "المعلومات و الاحصاءات", path: "/procedures/statistic"},
+            { label: "عقود العمل", path: "/procedures/contracts"},
+
+        ],
+    },
+
+    "/procedures/contracts": {
+        sectionTitle: "عقود العمل",
+        paths: ["عقود العمل"],
+        tabs: [
+            { label: "فئات الموظفين", path: "/procedures/classes" },
+            { label: "وظائف العمل", path: "/procedures/job-titles" },
+            { label: "المؤهلات الوظيفية", path: "/procedures/academic-qualification" },
+            { label: "المعلومات و الاحصاءات", path: "/procedures/statistic"},
+            { label: "عقود العمل", path: "/procedures/contracts"},
         ],
     },
 

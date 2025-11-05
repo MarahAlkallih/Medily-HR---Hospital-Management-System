@@ -130,7 +130,8 @@ export default function EditSalaryMod({ modType }) {
                 value: Number(form.value),
                 mod_type: modType
             };
-            await dispatch(editSalaryMod({ id: numericId, ...data })).unwrap();
+
+            await dispatch(editSalaryMod({ id: numericId, data })).unwrap();
             notifySuccess('تم تعديل المعلومات بنجاح');
         } catch (err) {
             notifyError('فشل تعديل المعلومات');

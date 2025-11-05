@@ -46,6 +46,7 @@ import PleatedPenalties from "./scenes/penalties/pleated/PleatedPenalties.jsx";
 import AddPenPage from "./scenes/employee-management/penalty/AddPenModal.jsx";
 import AddPenalty from "./scenes/employee-management/penalty/addPenaleties/AddPenalty.jsx";
 import EditPenalty from "./scenes/employee-management/penalty/editPenaleties/EditPenalty.jsx";
+import ContractsPage from './scenes/procedures/contracts/ContractPage.jsx';
 
 function App() {
     const [splash, setSplash] = useState(true);
@@ -168,6 +169,7 @@ function App() {
                         <Route path={"classes"} element={<ClassesPage/>} />
                         <Route path={"academic-qualification"} element={<QualificationsPage/>} />
                         <Route path={"statistic"} element={<Statistic/>} />
+                        <Route path={'contracts'} element={<ContractsPage/>} />
                     </Route>
 
                     {/* admins */}

@@ -19,6 +19,7 @@ import penaltiesSlice from "../features/penalties/PenaltiesSlice.js"
 import infoLogsSlice from "../features/info/InfoLogs/InfoLogs.js"
 import loginLogsSlice from "../features/info/logins/AuthLogsSlice.js";
 import statisticsSlice from "../features/statistic/statisticSlice.js";
+import ContractSlice from "../features/contracts/ContractSlice.js";
 
  const store= configureStore({
  reducer:{
@@ -42,6 +43,8 @@ import statisticsSlice from "../features/statistic/statisticSlice.js";
      infoLogs:infoLogsSlice,
      loginLogs:loginLogsSlice,
      statistics: statisticsSlice,
+     contracts: ContractSlice,
+
  }
 });
 
